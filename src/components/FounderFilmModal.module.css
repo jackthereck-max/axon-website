@@ -1,0 +1,206 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-m);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(9 11 13 / 0.82);
+  backdrop-filter: blur(6px);
+  animation: fade var(--dur-base) var(--ease-out) both;
+}
+
+.panel {
+  position: relative;
+  width: min(72rem, 100%);
+  max-height: min(90dvh, 60rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(var(--space-m), 3vw, var(--space-xl));
+  background: var(--graphite);
+  color: var(--porcelain);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  animation: rise var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: var(--space-m);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--step-2);
+  letter-spacing: var(--tracking-tight);
+}
+
+.close {
+  min-height: var(--tap);
+  padding-inline: var(--space-s);
+  font-size: var(--step--1);
+  color: var(--alloy);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.close:hover {
+  color: var(--porcelain);
+  border-color: var(--porcelain);
+}
+
+.player {
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* --- Storyboard placeholder ---------------------------------------------- */
+
+.storyboard {
+  display: grid;
+  align-content: center;
+  gap: var(--space-s);
+  height: 100%;
+  padding: clamp(var(--space-m), 3vw, var(--space-xl));
+  overflow-y: auto;
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgb(184 121 111 / 0.12), transparent 60%),
+    linear-gradient(160deg, #101418, #0a0c0e);
+}
+
+.storyboardHeading {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: var(--weight-medium);
+  color: var(--porcelain);
+}
+
+.storyboardBody {
+  margin: 0;
+  max-width: 54ch;
+  font-size: var(--step--1);
+  color: var(--alloy);
+}
+
+.shots {
+  display: grid;
+  gap: var(--space-3xs);
+  margin: var(--space-2xs) 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.shot {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-s);
+  padding-block: var(--space-2xs);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--step--1);
+}
+
+.shotTime {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--signal);
+}
+
+.shotText {
+  color: var(--alloy);
+}
+
+/* --- Transcript ----------------------------------------------------------- */
+
+.transcript {
+  display: grid;
+  gap: var(--space-2xs);
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--line);
+}
+
+.transcriptHeading {
+  margin: 0;
+  font-size: var(--step-0);
+  font-weight: var(--weight-medium);
+}
+
+.transcriptNote {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--alloy);
+}
+
+.transcriptBody {
+  margin: 0;
+  max-width: var(--measure);
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  line-height: var(--leading-loose);
+  color: var(--porcelain);
+}
+
+@media (max-width: 47.9375rem) {
+  .overlay {
+    padding: 0;
+  }
+
+  .panel {
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border: none;
+    border-radius: 0;
+    padding-bottom: calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xs);
+  }
+
+  .shot {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--space-2xs);
+  }
+}

@@ -1,0 +1,118 @@
+.film {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--ink);
+  opacity: 1;
+  transition: opacity 480ms var(--ease-out);
+}
+
+.film[data-leaving='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The pack resolves out of the quieted field rather than cutting in. */
+.object {
+  position: relative;
+  height: min(62vh, 480px);
+  opacity: 0;
+  transform: scale(0.965);
+  filter: blur(9px);
+  transition:
+    opacity 1400ms var(--ease-out),
+    transform 1800ms var(--ease-out),
+    filter 1200ms var(--ease-out);
+}
+
+.film[data-phase='object'] .object,
+.film[data-phase='copy'] .object {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.copy {
+  position: absolute;
+  bottom: clamp(2rem, 8vh, 5rem);
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-s);
+  padding-inline: var(--gutter);
+  text-align: center;
+  color: var(--porcelain);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 620ms var(--ease-out),
+    transform 620ms var(--ease-out);
+}
+
+.film[data-phase='copy'] .copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.line {
+  max-width: 30ch;
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+  color: var(--alloy);
+  /* The line follows the wordmark rather than arriving with it. */
+  transition-delay: 260ms;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-m) var(--gutter) calc(var(--space-m) + env(safe-area-inset-bottom, 0px));
+}
+
+.skip {
+  min-height: var(--tap);
+  padding-inline: var(--space-m);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+  color: var(--alloy);
+  background: transparent;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.skip:hover {
+  color: var(--porcelain);
+  border-color: var(--porcelain);
+}
+
+@media (max-width: 47.9375rem) {
+  .object {
+    height: min(46vh, 340px);
+  }
+}

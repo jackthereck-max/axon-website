@@ -1,0 +1,150 @@
+/* AXON design tokens.
+   Quiet Signal: the site opens in darkness and resolves into mineral light. */
+
+:root {
+  /* --- Palette ---------------------------------------------------------- */
+  --ink: #090b0d;
+  --graphite: #171b1f;
+  --mineral: #eceae5;
+  --porcelain: #f7f6f2;
+  --alloy: #a7afb7;
+  --signal: #6f9eff;
+  --warmth: #b8796f;
+
+  /* Derived steps. Kept few on purpose, and each one is a contrast decision:
+     the raw palette is beautiful and several of its members cannot legally
+     carry text, so these are the readable equivalents.
+
+       --alloy-dim  secondary text on mineral/porcelain  5.2:1 on #ECEAE5
+       --alloy-mid  secondary text on ink/graphite       5.1:1 on #090B0D
+       --signal-dim signal blue that can carry text      5.3:1 on #ECEAE5 */
+  --ink-raised: #101417;
+  --graphite-soft: #21262b;
+  --alloy-dim: #5a6169;
+  --alloy-mid: #7c848c;
+  --mineral-shade: #dedbd4;
+  --signal-dim: #2f5bb7;
+
+  /* --- Semantic: dark surfaces (default) --------------------------------- */
+  --surface: var(--ink);
+  --surface-raised: var(--graphite);
+  --text: var(--porcelain);
+  /* #a7afb7 on #090b0d is 8.1:1. Safe for body text. */
+  --text-muted: var(--alloy);
+  /* Hairlines only. Never used for text. */
+  --line: rgb(167 175 183 / 0.18);
+  --line-strong: rgb(167 175 183 / 0.34);
+  --accent: var(--signal);
+  --accent-text: var(--signal);
+
+  /* --- Typography -------------------------------------------------------- */
+  --font-sans:
+    'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Newsreader Variable', 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+
+  /* Fluid scale, 360px to 1440px viewport. Conservative maximums so the
+     hero word never outgrows a narrow screen. */
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-0: clamp(0.9375rem, 0.9rem + 0.19vw, 1.0625rem);
+  --step-1: clamp(1.0625rem, 0.99rem + 0.33vw, 1.25rem);
+  --step-2: clamp(1.25rem, 1.11rem + 0.63vw, 1.625rem);
+  --step-3: clamp(1.5rem, 1.24rem + 1.17vw, 2.25rem);
+  --step-4: clamp(1.875rem, 1.4rem + 2.1vw, 3.125rem);
+  --step-5: clamp(2.25rem, 1.4rem + 3.78vw, 4.5rem);
+  --step-6: clamp(2.625rem, 1.32rem + 5.8vw, 6rem);
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.18;
+  --leading-body: 1.55;
+  --leading-loose: 1.7;
+
+  --tracking-display: -0.028em;
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-wordmark: 0.22em;
+  --tracking-eyebrow: 0.16em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* --- Space ------------------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.25rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 5rem;
+  --space-3xl: 7.5rem;
+  --section-y: clamp(4.5rem, 3rem + 7vw, 10rem);
+
+  /* --- Layout ------------------------------------------------------------ */
+  --measure: 62ch;
+  --measure-tight: 44ch;
+  --shell-max: 82.5rem;
+  --gutter: clamp(1.25rem, 0.9rem + 1.8vw, 3.5rem);
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-pill: 999px;
+  --tap: 44px;
+
+  /* --- Motion ------------------------------------------------------------ */
+  /* Long deceleration, no overshoot. Nothing here bounces. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 520ms;
+  --dur-reveal: 620ms;
+  --dur-film: 900ms;
+
+  /* --- Elevation --------------------------------------------------------- */
+  --shadow-soft: 0 1px 2px rgb(9 11 13 / 0.06), 0 8px 24px rgb(9 11 13 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(9 11 13 / 0.08), 0 18px 48px rgb(9 11 13 / 0.1);
+
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-header: 60;
+  --z-menu: 70;
+  --z-modal: 80;
+  --z-intro: 90;
+
+  color-scheme: dark;
+}
+
+/* Mineral light sections. Applied per section, not per page, so the site can
+   travel from darkness into light without a theme switch. */
+.on-light {
+  --surface: var(--mineral);
+  --surface-raised: var(--porcelain);
+  --text: var(--ink);
+  /* The palette alloy is far too light to carry text on mineral, so light
+     sections use the dimmed step for every muted string. */
+  --text-muted: var(--alloy-dim);
+  --line: rgb(23 27 31 / 0.14);
+  --line-strong: rgb(23 27 31 / 0.28);
+  /* Signal blue at full brightness fails AA on mineral, so light sections use
+     the dimmed step for anything that carries meaning. */
+  --accent: var(--signal);
+  --accent-text: var(--signal-dim);
+
+  color-scheme: light;
+}
+
+.on-dark {
+  --surface: var(--ink);
+  --surface-raised: var(--graphite);
+  --text: var(--porcelain);
+  --text-muted: var(--alloy);
+  --line: rgb(167 175 183 / 0.18);
+  --line-strong: rgb(167 175 183 / 0.34);
+  --accent: var(--signal);
+  --accent-text: var(--signal);
+
+  color-scheme: dark;
+}

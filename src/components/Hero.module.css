@@ -1,0 +1,174 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(72px + var(--space-2xl)) var(--space-2xl);
+  background: var(--ink);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* A slow lift out of the darkness the intro left behind. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(to bottom, transparent, rgb(9 11 13 / 0.85));
+  pointer-events: none;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  mask-image: radial-gradient(120% 80% at 50% 55%, #000 20%, transparent 78%);
+}
+
+.inner {
+  position: relative;
+  z-index: var(--z-content);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(var(--space-l), 4vw, var(--space-3xl));
+  width: 100%;
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 34rem;
+}
+
+/* Each element arrives on its own beat once the intro has handed over. */
+.eyebrow,
+.headline,
+.body,
+.actions,
+.status {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+}
+
+.hero[data-ready='true'] .eyebrow {
+  opacity: 1;
+  transform: none;
+}
+
+.hero[data-ready='true'] .headline {
+  opacity: 1;
+  transform: none;
+  transition-delay: 90ms;
+}
+
+.hero[data-ready='true'] .body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.hero[data-ready='true'] .actions {
+  opacity: 1;
+  transform: none;
+  transition-delay: 260ms;
+}
+
+.hero[data-ready='true'] .status {
+  opacity: 1;
+  transform: none;
+  transition-delay: 340ms;
+}
+
+.headline {
+  margin: 0;
+  max-width: 15ch;
+}
+
+.body {
+  margin: 0;
+  max-width: 42ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-2xs);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0;
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.statusRule {
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+  flex: none;
+}
+
+.product {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 30rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Compact                                                                    */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 63.9375rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+
+  /* On a phone the pack leads and the copy sits under it, rather than the
+     desktop split being squeezed into one column. */
+  .product {
+    order: -1;
+    max-width: 20rem;
+  }
+
+  .copy {
+    max-width: none;
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .hero {
+    min-height: auto;
+    padding-block: calc(72px + var(--space-l)) var(--space-xl);
+  }
+
+  .product {
+    max-width: 16rem;
+  }
+
+  .headline {
+    max-width: 18ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,
+  .headline,
+  .body,
+  .actions,
+  .status {
+    opacity: 1;
+    transform: none;
+  }
+}
