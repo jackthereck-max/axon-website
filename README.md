@@ -1,15 +1,14 @@
 # AXON
 
-Pre-launch concept website for AXON, a one-step face moisturiser in development.
+Pre-launch website for AXON, a one-step daily face moisturiser in development in
+Australia.
 
-This is a **client-ready design prototype**, not a shop. There is no checkout, no
-payment provider, no database and no live email service. The early access form
-validates and responds locally and sends nothing anywhere.
+The site has one job: **capturing early-access email signups**. Everything else
+serves that. There are three email forms, all posting to the same list, and the
+first one is in the hero above the fold.
 
-The creative concept is **Quiet Signal**: one clear signal resolves a noisy
-category into one considered daily step. It is abstract brand language taken
-from the brand name. Nothing on this site suggests the product acts on nerves,
-the brain or any neurological pathway.
+This is a client preview, not a shop. There is no checkout, no payment provider
+and no product for sale.
 
 ---
 
@@ -23,181 +22,331 @@ npm install
 npm run dev
 ```
 
-The dev server prints its URL, normally **http://localhost:5173**.
+The dev server prints its URL, normally **http://localhost:5173**. Requires Node
+20 or newer.
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Development server with hot reload |
-| `npm run build` | Type-check and produce the production build in `dist/` |
+| `npm run build` | Type-check, build, then prerender the homepage into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | ESLint across the project |
+| `npm run typecheck` | TypeScript only |
 
-Requires Node 20 or newer.
-
-### Useful URLs while reviewing
-
-| URL | Purpose |
-|---|---|
-| `/` | Normal visit. The intro plays once, then is remembered |
-| `/?intro=1` | Force the opening film to replay, for demonstrations |
-| `/?intro=0` | Skip straight to the hero, the repeat-visit experience |
-| `/?review=1` | Outline every `placeholder` and `provisional` statement |
+**Review the production build, not the dev server**, when checking anything to
+do with rendering without JavaScript, form markup or performance. The dev server
+does not prerender.
 
 ---
 
 ## What is here
 
-One long-form page, in this order:
+One scrolling page plus four standalone pages.
 
-1. **Opening film** first visit only, under ten seconds, skippable from the first frame
-2. **Hero** the line, the pack, and what stage the product is at
-3. **The problem is complexity** many anonymous silhouettes resolve into one
-4. **The brief** what the product is being developed to do, written as intent
-5. **The object** the pack, large, turnable through a limited arc
-6. **Founder** why the project exists, plus the film and the interest disclosure
-7. **Open development** the three stages, with the current one stated
-8. **Evidence promise** the four things AXON will publish before it claims anything
-9. **Early access** a form that deliberately does not submit
-10. **Footer**
+The homepage, in order: hero with inline email capture, the product (feature
+grid, ingredient table, the one-step ritual), the process (build-in-public
+timeline), the founder, early access, FAQ, trust row, footer.
+
+| Route | File | Notes |
+|---|---|---|
+| `/` | `index.html` + React app | Prerendered to static HTML at build time |
+| `/privacy` | `privacy.html` | Plain HTML. Draft, awaiting legal review |
+| `/terms` | `terms.html` | Plain HTML. Draft, awaiting legal review |
+| `/thank-you` | `thank-you.html` | Post-signup confirmation and referral share block |
+| anything else | `404.html` | Real 404 status, not an SPA fallback |
 
 ---
 
-## The content truth system
+## It works without JavaScript
 
-**Every public sentence on this site lives in `src/content/axonContent.ts`.**
-Components hold no copy of their own. Each statement carries a status:
+This is a hard requirement, not a nice-to-have, and it is easy to break.
 
-| Status | Meaning | Rendering |
+The homepage is **prerendered at build time**: `scripts/prerender.mjs` renders
+the React app to a string and inlines it into `dist/index.html`, then React
+hydrates that markup instead of creating it. So all copy and structure exist in
+the served HTML. This matters for SEO, for resilience, for load performance, and
+because Netlify's form detector scans the deployed HTML at build time and cannot
+find a form that only exists after JavaScript runs.
+
+Two consequences worth knowing:
+
+- **The FAQ ships fully expanded.** It collapses on mount. That way the no-JS
+  experience is the readable one. See `FaqSection.tsx`.
+- **The email forms are real HTML forms** with an `action`, so they submit and
+  redirect without JavaScript. The JavaScript path intercepts, validates inline,
+  shows a busy state and posts in the background.
+
+To verify, disable JavaScript in DevTools and load the **production preview**.
+Every section, every form and every link must still work.
+
+---
+
+## The design token system
+
+**All colour, type, space and motion values live in `src/styles/tokens.css`.**
+Components reference the token names and never hardcode a hex value. Change a
+token there and it changes everywhere.
+
+The direction is warm apothecary dark: a base that is warm rather than pure
+black, a warm off-white for text (never `#FFFFFF`, which halates on a dark
+base), and exactly one accent, a muted clay, used sparingly on CTAs, active
+states and small rules.
+
+| Token | Value | Role |
 |---|---|---|
-| `confirmed` | Supplied and approved by the business | Renders as plain fact |
-| `provisional` | Strategic direction | Renders, and the copy itself is written as a goal |
-| `requiresEvidence` | Not substantiated | **Never renders.** `publicClaim()` blocks it |
-| `placeholder` | Missing name, credential, asset or policy | Renders, visibly flagged in review mode |
+| `--base` | `#14110F` | Page background |
+| `--surface` | `#1C1815` | Elevated sections and cards |
+| `--text` | `#F4EFE9` | Primary text |
+| `--text-muted` | `#A79E94` | Secondary text |
+| `--accent` | `#C4785C` | The single accent. CTAs, active states, rules |
+| `--hairline` | `rgb(244 239 233 / 0.10)` | Borders |
 
-`publicClaim()` (aliased as `t`) is the only gate between the content file and
-the DOM. A `requiresEvidence` claim returns an empty string and logs an error in
-development, so an unsubstantiated benefit cannot reach a visitor even if
-someone wires it into a component by mistake.
+Measured contrast, and the one rule that follows from it:
 
-The claims the brand may want one day and cannot make now are kept in
-`withheldClaims` in the same file, with the test each one would need. They are
-parked there on purpose, so they are not quietly reinvented in a component.
+| Pair | Ratio | |
+|---|---|---|
+| `--text` on `--base` | 16.45:1 | pass |
+| `--text` on `--surface` | 15.43:1 | pass |
+| `--text-muted` on `--base` | 7.13:1 | pass |
+| `--text-muted` on `--surface` | 6.69:1 | pass |
+| `--accent` on `--base` | 5.54:1 | pass |
+| `--accent` on `--surface` | 5.20:1 | pass |
+| `--base` on `--accent` | 5.54:1 | pass, filled buttons |
+| `--text` on `--accent` | 2.97:1 | **fails** |
 
-### Rules this prototype holds to
+**Never put the warm off-white on the clay.** Filled controls use `--base` for
+their label. This is the only failing pair in the system and it is the one
+mistake the palette makes easy.
 
-- no invented ingredients, credentials, partners, statistics, reviews or testing
-- no price is displayed anywhere, and none is in the DOM
-- no purchase button, countdown, scarcity cue or fabricated social proof
-- no em dashes in public copy, and Australian English throughout
-- the founder's medical background is a reason the project began, never evidence
-- the interest disclosure is in the reading flow, not hidden in small print
+**Type:** Fraunces for display, Inter for body, both self-hosted as variable
+fonts from `public/fonts/` with `font-display: swap`. Sizes are a fluid
+`clamp()` scale; Fraunces optical size is set per level via
+`--fraunces-display`, `-heading` and `-small`.
+
+Neither font is preloaded, and each has a metric-matched fallback declared in
+`src/styles/fonts.css`. Both decisions were measured rather than assumed, and
+both are explained in the performance section below.
+
+**Layout:** a 12-column grid, `--shell-max` of 1280px, fluid gutters, and
+section padding of `clamp(96px, …, 176px)`.
+
+The font files in `public/fonts/` are the latin subsets copied from the
+OFL-licensed `@fontsource-variable` packages, which stay in `package.json` as
+their provenance. They are served from `public/` rather than through the bundler
+so their paths stay stable, which is what makes preloading possible.
+
+---
+
+## Where to change copy
+
+**Every public sentence on the homepage is in `src/content/axonContent.ts`.**
+Components hold no copy of their own, so the whole site can be proofread and
+compliance-checked in one file.
+
+The legal pages are the exception: `privacy.html` and `terms.html` are plain
+HTML and their text is in the files themselves.
+
+### Placeholders
+
+Content the client still owes is wrapped in `P('description of what is needed')`
+and renders as visibly marked provisional text. Never replace a placeholder with
+a plausible-sounding guess to make the page look finished. Every one is listed
+in [CONTENT-TODO.md](CONTENT-TODO.md).
+
+### The claim rules
+
+AXON is a cosmetic. A therapeutic claim would make it a therapeutic good
+requiring ARTG registration, so the copy stays inside cosmetic language. The
+allowed verbs, the banned terms and the ACCC greenwashing rules are documented
+at the top of `src/content/axonContent.ts` and repeated in CONTENT-TODO.md
+section 8. Read them before editing copy.
+
+---
+
+## How the Netlify form works
+
+All three forms post to a single Netlify form named **`early-access`**.
+
+- **Detection:** Netlify scans the deployed HTML at build time for
+  `data-netlify="true"`. This only works because the homepage is prerendered.
+- **Spam:** a honeypot field named `company-website`, hidden from people and
+  from screen readers, declared via `netlify-honeypot`. Netlify discards
+  anything that fills it in.
+- **Attribution:** a hidden `source` field records which form converted, so
+  hero / early-access / footer can be compared.
+- **Without JavaScript:** the form posts natively and Netlify redirects to
+  `/thank-you`.
+- **With JavaScript:** submission is intercepted, the email is validated inline,
+  the button shows a busy state, the body is posted with `fetch`, then the
+  browser navigates to `/thank-you`.
+- **One field only.** No name, no "how did you hear about us". Every extra field
+  costs conversions.
+
+Submissions appear in the Netlify dashboard under Forms. **Netlify collects
+addresses but sends nothing** — connecting a real email platform is a pre-launch
+task.
+
+To change the form name, update `FORM_NAME` in `src/components/EmailForm.tsx`.
+
+---
+
+## Motion
+
+Lenis for smooth scroll, GSAP with ScrollTrigger for scroll-linked animation.
+Both are dynamically imported, so neither is in the critical path and neither is
+required for the page to be readable, navigable or submittable.
+
+What is implemented: split-text word reveals on the hero and each section
+heading, a pinned product section where the pack scales and rotates a few
+degrees while its callouts arrive, fade-and-rise on section entry, a slow
+marquee divider, a nav that condenses on scroll, and a capped magnetic pull on
+primary buttons only.
+
+The rules it holds to:
+
+- `prefers-reduced-motion: reduce` is fully honoured. Lenis is never started,
+  ScrollTriggers are never created, and everything renders in its final state.
+- No scrolljacking. Pinning lasts one viewport; wheel, touch and keyboard always
+  move the page immediately.
+- Transform and opacity only. No layout property is animated anywhere.
+- No autoplaying audio or video, no cursor follower, no page-load gate.
+- Pinning and the magnetic pull are dropped on compact viewports and touch
+  pointers.
+
+Reveals hide content in order to animate it in, so `useReveal` carries a
+failsafe: if a section reaches the viewport and the animation has not run a
+moment later, the animation is dropped and the content is shown. A stalled frame
+clock can never leave the page blank.
+
+**The hero is different, deliberately.** Its reveal is pure CSS
+(`SplitText.tsx`, `Hero.module.css`) and never touches GSAP. Two rules govern
+it, and both exist for measured reasons:
+
+1. **It starts at first paint.** Driving the hero from GSAP meant the headline
+   stayed hidden until a 49 KB chunk had downloaded and run, which pushed LCP
+   out by about two seconds on a throttled connection.
+2. **It moves but never fades.** Browsers do not count a zero-opacity element as
+   painted, so fading in the largest text on the page delays LCP by exactly the
+   length of the fade. The headline words rise out of a clipping mask instead,
+   which hides them just as well and costs nothing.
+
+Every hero animation also uses `animation-fill-mode: backwards`, so the hidden
+state exists only while the animation is running. The resting state is visible.
+If the animation never runs at all, the hero is simply there.
+
+---
+
+## Performance notes
+
+The non-obvious decisions, all of which were measured on Lighthouse's throttled
+mobile profile. Re-measure before changing any of them.
+
+- **Neither font is preloaded.** Both are `font-display: swap`, so text paints
+  immediately in the fallback and no font is ever on the critical path.
+  Preloading the 67 KB display font made things worse: it competed with the
+  render-blocking stylesheet for the same early bandwidth without being needed
+  to paint anything.
+- **Metric-matched fallbacks** (`Fraunces Fallback`, `Inter Fallback` in
+  `fonts.css`) re-cut a local system font to each web font's own metrics. The
+  font swap was the entire layout shift on the site: 0.11, against a budget of
+  0.1. With the fallbacks it is 0.003. They download nothing, because `local()`
+  only ever uses a font already on the machine. **Remeasure the ratios if either
+  web font is replaced** — the method is in the comment above them.
+- **The stylesheet is linked, not inlined.** Inlining it into the prerendered
+  HTML was tried and made first contentful paint worse: doubling the document
+  size cost more on a bandwidth-limited link than the round trip it saved.
+- **`content-visibility: auto`** on every section below the hero, so the first
+  layout pass does not have to lay out the whole page. Worth roughly 230 ms of
+  FCP on a throttled mobile CPU. `contain-intrinsic-size: auto` lets the browser
+  remember real heights, so the scrollbar does not jump.
+- **The motion stack is dynamically imported** and never appears in the document
+  head, so it cannot block the first paint.
 
 ---
 
 ## Structure
 
 ```
+index.html                 homepage shell, meta, JSON-LD, font preload
+privacy.html               \
+terms.html                  |  plain HTML pages, no framework
+thank-you.html              |
+404.html                   /
+scripts/prerender.mjs      renders the app into dist/index.html at build time
 src/
-  app/App.tsx              page order and the intro handover
+  entry-client.tsx         hydrates the prerendered markup
+  entry-server.tsx         build-time render
+  app/App.tsx              page order
   components/              one component plus one CSS module each
-  content/axonContent.ts   every public sentence, with its status
+  content/axonContent.ts   every public sentence on the homepage
   hooks/                   reduced motion, media queries, focus trap, reveals
-  lib/
-    motion.ts              GSAP and ScrollTrigger registration
-    capabilities.ts        WebGL and media detection
-    bottleLabel.ts         the pack label, drawn to a canvas texture
+  lib/motion.ts            Lenis, GSAP loading, split text
+  pages/                   the small scripts for the static pages
   styles/
-    tokens.css             palette, type scale, spacing, motion
-    globals.css            reset, layout primitives, focus, reduced motion
+    tokens.css             every design token
+    globals.css            reset, layout primitives, grain, focus
+    fonts.css              self-hosted @font-face, plus metric-matched fallbacks
+    page.css               layout for the static pages
 ```
 
-Vite, React, TypeScript in strict mode, CSS modules, GSAP with ScrollTrigger,
-and `@react-three/fiber` for the product. No UI framework and no no-code
-platform.
-
-### Light and dark
-
-The site travels from darkness into mineral light. Rather than a theme switch,
-each section declares `.on-dark` or `.on-light`, which reassigns the semantic
-colour tokens locally. The header reads `data-tone` from whichever section is
-passing under it and recolours to match.
-
----
-
-## Motion
-
-Every movement expresses the same idea: noise becoming calm.
-
-- native scrolling throughout, the wheel and touch are never hijacked
-- one dominant movement per viewport
-- product rotation follows deliberate scroll keyframes, it never free-spins
-- cursor response on the pack is capped at 3 degrees, desktop pointers only
-- magnetic travel on controls is capped at 4 px
-- text reveals as blocks in roughly 560 ms, never letter by letter
-- no fake loading percentage and no gyroscope permission
-
-**Reduced motion** (`prefers-reduced-motion: reduce`) skips the opening film,
-renders the pack from the static composition, and removes parallax, cursor
-response and scroll-linked rotation. Every section, fact and control stays.
-
-Reveals hide content in order to animate it in, so `useReveal` carries a
-failsafe: if a section reaches the viewport and the animation has not run a
-moment later, the animation is dropped and the content is shown. A stalled
-frame clock can never leave the page blank.
+Vite, React 19, TypeScript in strict mode, CSS modules. No UI framework.
 
 ---
 
 ## Accessibility
 
-- WCAG 2.2 AA contrast, verified against the rendered DOM rather than assumed
-- full keyboard operation, including the timeline tabs and turning the pack
-- the pack exposes a slider role with arrow key control as the drag alternative
-- focus is trapped in the menu and the film modal, Escape closes both, and focus
-  returns to the control that opened them
-- 44 px minimum touch targets, checked at 320 px
-- the WebGL and signal canvases are decorative and hidden from assistive tech;
-  everything they express is also written in the DOM
-- captions and a transcript are wired for the founder film
+Built to WCAG 2.1 AA. Verified: every text and control pair meets 4.5:1 or 3:1
+as applicable (table above), visible focus on everything interactive, a
+skip-to-content link, full keyboard operation including the accordion, the nav
+and every form, real `<label>` elements with `aria-describedby` on errors, and
+44px minimum touch targets.
 
----
+The FAQ accordion uses real buttons with `aria-expanded` and adds arrow-key
+navigation between headers. Split headlines keep an unsplit copy for screen
+readers, because a heading chopped into per-word spans is announced badly.
 
-## Performance
-
-The hero text and primary call to action never wait on the 3D stack. three.js
-sits in its own chunk that is only fetched when the pack's own shell approaches
-the viewport, and it degrades to the static composition if WebGL is missing, if
-the visitor asked for reduced motion, or if the scene fails to load.
-
-Initial JavaScript is roughly 121 KB gzipped across the app, React and GSAP. The
-937 KB three.js chunk is not part of that.
+The grain overlay and the product illustration are decorative and hidden from
+assistive technology.
 
 ---
 
 ## Search engines
 
 Indexing is **off by default**. The build injects `noindex, nofollow` unless
-`VITE_NOINDEX=false` is set, which should only happen once the client approves a
-public launch.
+`VITE_NOINDEX=false` is set, and `robots.txt` disallows everything.
 
 ```bash
 VITE_NOINDEX=false npm run build
 ```
 
-There is no canonical URL, because no production domain is confirmed, and there
-is no `Product`, `Offer`, `Review` or `AggregateRating` structured data, because
-there is no confirmed product, availability, price or review data to describe.
+`sitemap.xml` lists the homepage and the two legal pages only. The thank-you and
+404 pages are deliberately excluded.
+
+JSON-LD describes `Organization` and `Product`. There is no `Offer`, price,
+availability, `Review` or `AggregateRating`, because none of that exists yet.
 
 ---
 
-## Before this goes public
+## Pre-launch checklist
 
-See `ASSET-REPLACEMENT.md` for the assets, and note these gates:
+Full detail in [CONTENT-TODO.md](CONTENT-TODO.md). The short version:
 
-- the founder's name, credentials and approved disclosure wording
-- Australian trade mark search for AXON in the relevant classes
-- AICIS registration for importing the formulation
-- cosmetic versus therapeutic positioning review of the final claims
-- privacy notice, consent record, sender identification and unsubscribe before
-  a single real email address is collected
+- [ ] **Legal review** of `privacy.html` and `terms.html`, and remove the "draft,
+      awaiting legal review" banner from both
+- [ ] Supply the legal entity name, ABN/ACN and a contact email address
+- [ ] **Swap every placeholder** for real content, especially the ingredient
+      list, the fragrance position, the founder story and the founding-member
+      offer
+- [ ] **Connect a real email platform** so the list can actually be emailed and
+      unsubscribe works as the privacy policy promises
+- [ ] Deliver the assets: product photography, founder portrait, founder film,
+      OG share image
+- [ ] Replace the placeholder domain in `index.html`, `sitemap.xml`,
+      `robots.txt` and `meta.siteUrl`
+- [ ] **Remove `noindex`** (`VITE_NOINDEX=false`) and change `robots.txt` to
+      `Allow: /`
+- [ ] Confirm the country-of-origin and animal-testing claims in the trust row
+      before publishing them
+- [ ] Decide whether referral tracking needs a real backend before launch
 
-This repository is a creative and technical prototype. It is not legal advice.
+This repository is a creative and technical deliverable. It is not legal advice.

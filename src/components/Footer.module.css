@@ -52,13 +52,17 @@
 .legal {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-s) var(--space-l);
+  align-items: center;
+  gap: 0 var(--space-l);
+  margin-block: calc(var(--space-2xs) * -1);
 }
 
 .link {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
+  /* Full 44px target. The lists below use a negative block margin so the taller
+     hit area does not open the footer's vertical rhythm up. */
+  min-height: var(--tap);
   color: var(--text-muted);
   font-size: var(--text-sm);
   text-decoration: none;

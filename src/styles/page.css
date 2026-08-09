@@ -22,7 +22,9 @@
 }
 
 .page-wordmark {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
   font-family: var(--font-display);
   font-variation-settings: var(--fraunces-small);
   font-size: var(--text-lg);
@@ -36,6 +38,9 @@
 }
 
 .page-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
   color: var(--text-muted);
   font-size: var(--text-sm);
   text-decoration: none;
@@ -114,10 +119,15 @@
 .page-footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-l);
+  align-items: center;
+  gap: 0 var(--space-l);
+  margin-block: calc(var(--space-2xs) * -1);
 }
 
 .page-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
   color: var(--text-muted);
   text-decoration: none;
 }

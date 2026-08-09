@@ -44,6 +44,10 @@ export function useReveal(
       if (blocks.length === 0 && headings.length === 0) return;
 
       let started = false;
+      // Everything this hook hides, tracked by reference. The failsafe below
+      // needs the actual word elements, which no selector can reliably reach
+      // once they are nested inside their masks.
+      const hidden: HTMLElement[] = [...blocks];
 
       // gsap.context scopes every tween and trigger created inside it, so one
       // revert() cleans up correctly under React strict mode double-mounting.
@@ -52,6 +56,7 @@ export function useReveal(
           const words = splitWords(heading);
           if (!words) continue;
 
+          hidden.push(...words);
           gsap.set(words, { yPercent: 115, opacity: 0 });
           gsap.to(words, {
             yPercent: 0,
@@ -105,11 +110,7 @@ export function useReveal(
         if (rect.top >= window.innerHeight || rect.bottom <= 0) return;
 
         armed = window.setTimeout(() => {
-          if (!started) {
-            gsap.set(container!.querySelectorAll('[data-reveal], [data-reveal-text] span span'), {
-              clearProps: 'opacity,transform',
-            });
-          }
+          if (!started) gsap.set(hidden, { clearProps: 'all' });
           teardown();
         }, 1500);
       }

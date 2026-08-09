@@ -73,8 +73,6 @@ export function FounderFilm() {
 
   return (
     <div className={styles.frame}>
-      {/* eslint-disable-next-line jsx-a11y/media-has-caption -- the track is
-          attached below when a caption file exists; there is no film yet. */}
       <video
         className={styles.video}
         controls

@@ -45,7 +45,6 @@ interface LenisLike {
 }
 
 let lenis: LenisLike | null = null;
-let rafId = 0;
 
 /**
  * Starts Lenis and hands its frame loop to GSAP's ticker, so smooth scroll and
@@ -84,7 +83,6 @@ export async function startSmoothScroll(): Promise<() => void> {
     gsap.ticker.remove(tick);
     instance.destroy();
     if (lenis === instance) lenis = null;
-    if (rafId) cancelAnimationFrame(rafId);
   };
 }
 
@@ -115,8 +113,7 @@ const SPLIT_DONE = 'data-split';
  * independently.
  *
  * The words are wrapped in an overflow-hidden line box, so they rise out of a
- * mask rather than fading in place. Each word keeps its trailing space inside
- * the span, which is what stops the sentence reflowing when it is split.
+ * mask rather than fading in place.
  *
  * Returns the word elements, or null when the element has already been split or
  * has no text to split.
@@ -138,7 +135,9 @@ export function splitWords(element: HTMLElement): HTMLElement[] | null {
 
   const words: HTMLElement[] = [];
 
-  for (const word of text.split(/\s+/)) {
+  const parts = text.split(/\s+/);
+
+  parts.forEach((word, index) => {
     const mask = document.createElement('span');
     mask.style.display = 'inline-block';
     mask.style.overflow = 'hidden';
@@ -151,12 +150,18 @@ export function splitWords(element: HTMLElement): HTMLElement[] | null {
     const inner = document.createElement('span');
     inner.style.display = 'inline-block';
     inner.style.willChange = 'transform, opacity';
-    inner.textContent = `${word} `;
+    inner.textContent = word;
 
     mask.append(inner);
     visual.append(mask);
+
+    // A real space between the masks, not inside them. Inline-block elements
+    // with no whitespace between them give the browser nowhere to break, so
+    // without this the headline renders as one unwrappable line.
+    if (index < parts.length - 1) visual.append(document.createTextNode(' '));
+
     words.push(inner);
-  }
+  });
 
   element.replaceChildren(label, visual);
   element.setAttribute(SPLIT_DONE, 'true');

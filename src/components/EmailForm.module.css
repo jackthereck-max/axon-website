@@ -11,11 +11,19 @@
   background: rgb(244 239 233 / 0.04);
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-l);
-  transition: border-color var(--dur-base) var(--ease-out);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
+/* The focus indicator for the field. The input's own outline is suppressed
+   because a ring inside this container reads as an error state, so the
+   container carries it instead: an accent border at 5.5:1 plus a ring, both
+   well past the 3:1 required of a non-text indicator, and neither affects
+   layout. */
 .row:focus-within {
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(196 120 92 / 0.32);
 }
 
 .field {

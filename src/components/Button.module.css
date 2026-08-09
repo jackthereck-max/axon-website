@@ -37,9 +37,9 @@
   color: var(--accent);
 }
 
-/* A quiet text link, so it never competes with the primary action beside it. */
+/* A quiet text link, so it never competes with the primary action beside it.
+   It keeps the full touch target height; only the fill and weight are dropped. */
 .quiet {
-  min-height: auto;
   padding: var(--space-2xs) 0;
   background: none;
   color: var(--text-muted);

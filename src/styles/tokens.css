@@ -39,9 +39,13 @@
   --status-upcoming: var(--text-muted);
 
   /* --- Typography -------------------------------------------------------- */
-  --font-display: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  /* The Fallback families are metric-matched re-cuts of local system fonts,
+     defined in fonts.css. They must come immediately after the web font so the
+     text that paints before the swap occupies the same space. */
+  --font-display:
+    'Fraunces Variable', 'Fraunces Fallback', ui-serif, Georgia, 'Times New Roman', serif;
   --font-body:
-    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     Helvetica, Arial, sans-serif;
 
   /* Fluid scale, 360px to 1440px viewport. */

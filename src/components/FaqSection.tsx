@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Placeholder } from './Placeholder';
 import { faq } from '../content/axonContent';
+import { useIsHydrated } from '../hooks/useIsHydrated';
 import { useReveal } from '../hooks/useReveal';
 import styles from './FaqSection.module.css';
 
@@ -23,14 +24,12 @@ interface Props {
 export function FaqSection({ reducedMotion }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const baseId = useId();
-  const [enhanced, setEnhanced] = useState(false);
+  // The prerendered HTML has every answer open, so a visitor without
+  // JavaScript reads the whole FAQ. The panels collapse as React takes over.
+  const enhanced = useIsHydrated();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   useReveal(rootRef, { reducedMotion, stagger: 0.05 });
-
-  // Collapsing only after mount keeps the hydrated output identical to the
-  // prerendered HTML, and means the no-JS experience is the open one.
-  useEffect(() => setEnhanced(true), []);
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     const delta = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;

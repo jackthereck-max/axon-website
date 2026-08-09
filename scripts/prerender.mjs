@@ -15,13 +15,20 @@ import { dirname, resolve } from 'node:path';
  */
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const distIndex = resolve(root, 'dist/index.html');
-const serverDir = resolve(root, 'dist/server');
+const distDir = resolve(root, 'dist');
+const distIndex = resolve(distDir, 'index.html');
+const serverDir = resolve(distDir, 'server');
 const PLACEHOLDER = '<!--axon-app-->';
 
-const { render } = await import(
-  new URL(`file://${resolve(serverDir, 'entry-server.js')}`).href
-);
+/*
+ * The stylesheet is deliberately left as a linked file rather than inlined.
+ * Inlining it was measured on the throttled mobile profile and made first
+ * contentful paint worse, not better: doubling the size of the document cost
+ * more on a bandwidth-limited link than the round trip it saved, and it also
+ * gave up caching the styles separately from the markup.
+ */
+
+const { render } = await import(new URL(`file://${resolve(serverDir, 'entry-server.js')}`).href);
 
 const template = await readFile(distIndex, 'utf8');
 

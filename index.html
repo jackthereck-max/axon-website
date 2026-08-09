@@ -39,16 +39,12 @@
     <meta name="theme-color" content="#14110f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <!-- The hero headline is the LCP element, so the display font is preloaded.
-         Inter is not: it is only needed once the body copy paints, and
-         preloading both would have them compete for the same early bandwidth. -->
-    <link
-      rel="preload"
-      href="/fonts/fraunces-latin-var.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <!-- Fonts are deliberately NOT preloaded. Both faces are font-display:swap,
+         so text paints immediately in the fallback and no font is ever on the
+         critical path. Preloading the 67 KB display font measurably delayed the
+         render-blocking stylesheet on throttled mobile and pushed LCP out,
+         because it competed for the same early bandwidth without being needed
+         to paint anything. Measured, not assumed. -->
 
     <script type="application/ld+json">
       {

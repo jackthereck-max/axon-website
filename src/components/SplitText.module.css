@@ -1,0 +1,36 @@
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Descender-safe. Without this the tails of g, y and p are clipped once the
+     word has landed. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* The resting state is visible. `backwards` fill means the hidden state exists
+   only for the duration of the animation, so a browser that never runs it, or
+   a visitor who has asked for reduced motion, gets the finished headline.
+
+   Transform only, with no fade. The mask already hides the word by clipping it,
+   so an opacity fade would be doing the same job twice, and it would mean the
+   headline could be left at zero opacity if the animation never ran. It is also
+   the largest text on the page: browsers do not count a zero-opacity element as
+   painted, so fading it would delay largest contentful paint for no visual
+   gain. */
+.word {
+  display: inline-block;
+  animation: word-rise 0.62s var(--ease-out) backwards;
+}
+
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 115%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
+  }
+}

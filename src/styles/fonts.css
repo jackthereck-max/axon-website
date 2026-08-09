@@ -2,8 +2,7 @@
    The files in /public/fonts are the latin subsets copied verbatim from the
    OFL-licensed @fontsource-variable packages, which stay in package.json as the
    provenance for them. Serving from /public rather than through the bundler
-   keeps the paths stable, which is what makes the hero preload in index.html
-   possible. Nothing is fetched from a third-party font CDN. */
+   keeps the paths stable. Nothing is fetched from a third-party font CDN. */
 
 @font-face {
   font-family: 'Fraunces Variable';
@@ -23,4 +22,40 @@
   src: url('/fonts/inter-latin-var.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Metric-matched fallbacks                                                   */
+/* -------------------------------------------------------------------------- */
+
+/* `font-display: swap` paints text immediately in a fallback face and then
+   swaps, and if the two faces are different sizes the swap reflows the page.
+   That reflow was the entire cumulative layout shift on this site: 0.11,
+   against a budget of 0.1.
+   These two faces re-cut a local system font to the web font's own metrics, so
+   the fallback occupies exactly the space the real font will. The swap then
+   changes the shapes without moving anything.
+   The values are measured, not guessed: each ratio comes from rendering the
+   same string in both faces and comparing width, ascent and descent. Remeasure
+   if either web font is replaced.
+   They cost nothing to download: `local()` only ever uses a font already on the
+   machine, and if it is missing the browser simply moves on to the next family
+   in the stack. */
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+  size-adjust: 93.62%;
+  ascent-override: 104.68%;
+  descent-override: 27.77%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 97.1%;
+  ascent-override: 99.9%;
+  descent-override: 24.72%;
+  line-gap-override: 0%;
 }

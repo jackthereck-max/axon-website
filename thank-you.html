@@ -13,25 +13,15 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#14110f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="/fonts/fraunces-latin-var.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <!-- Fonts are not preloaded anywhere on this site. Both faces are
+         font-display:swap, so text paints immediately in the fallback and
+         preloading only competes with the stylesheet. See index.html. -->
     <script type="module" src="/src/pages/thankYou.ts"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <svg class="grain" aria-hidden="true" focusable="false">
-      <filter id="axon-grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#axon-grain)" />
-    </svg>
+    <div class="grain" aria-hidden="true"></div>
 
     <header class="page-header">
       <div class="shell page-header-bar">

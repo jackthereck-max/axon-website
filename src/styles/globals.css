@@ -116,9 +116,14 @@ ol {
 /* -------------------------------------------------------------------------- */
 
 /* A fixed, non-interactive noise field over the whole page. This is the single
-   biggest reason the site does not read as a flat dark startup template. The
-   turbulence is rasterised once by the browser into a fixed layer that never
-   repaints on scroll, so it costs nothing per frame. */
+   biggest reason the site does not read as a flat dark startup template.
+
+   The turbulence is generated once into a 180px tile and repeated, rather than
+   filtering one viewport-sized rect. Filtering at viewport size measured as
+   several hundred milliseconds of style and layout on a throttled mobile CPU;
+   tiling costs a fraction of that because the browser rasterises 180x180 of
+   noise once and then just repeats the bitmap. `stitchTiles` is what makes the
+   edges line up so the repeat is invisible. */
 .grain {
   position: fixed;
   inset: 0;
@@ -126,8 +131,9 @@ ol {
   pointer-events: none;
   opacity: 0.04;
   mix-blend-mode: overlay;
-  /* Promotes the layer once so scrolling never rasterises the filter again. */
-  will-change: transform;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -151,6 +157,19 @@ ol {
 .section {
   position: relative;
   padding-block: var(--section-y);
+}
+
+/* The whole site is one long page, so the initial layout pass has to lay out
+   everything below the fold before anything can paint. Skipping the offscreen
+   sections until they are near the viewport takes that off the critical path,
+   which is worth a lot on a throttled mobile CPU.
+   `contain-intrinsic-size: auto` makes the browser remember each section's real
+   height once it has rendered it, so the scrollbar does not jump and the
+   placeholder height is only a guess on the very first pass. The hero is
+   excluded: it is above the fold and must lay out immediately. */
+main > :not(#top) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
 
 .section-surface {

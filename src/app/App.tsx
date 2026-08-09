@@ -57,7 +57,7 @@ export default function App() {
       <Header />
 
       <main id="main">
-        <Hero reducedMotion={reducedMotion} />
+        <Hero />
         <Marquee />
         <ProductSection reducedMotion={reducedMotion} />
         <ProcessSection reducedMotion={reducedMotion} />
