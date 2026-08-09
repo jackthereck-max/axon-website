@@ -159,18 +159,14 @@ ol {
   padding-block: var(--section-y);
 }
 
-/* The whole site is one long page, so the initial layout pass has to lay out
-   everything below the fold before anything can paint. Skipping the offscreen
-   sections until they are near the viewport takes that off the critical path,
-   which is worth a lot on a throttled mobile CPU.
-   `contain-intrinsic-size: auto` makes the browser remember each section's real
-   height once it has rendered it, so the scrollbar does not jump and the
-   placeholder height is only a guess on the very first pass. The hero is
-   excluded: it is above the fold and must lay out immediately. */
-main > :not(#top) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
-}
+/* `content-visibility: auto` on the offscreen sections was tried here and
+   removed. It did shorten first contentful paint by around 230ms on a throttled
+   mobile CPU, but it left largest contentful paint unchanged, and LCP is the
+   budget that matters. Against no measurable gain it put the one-page nav at
+   risk: every anchor in the header points at a section that would not have been
+   laid out yet on a cold load, so its placeholder height rather than its real
+   height decides where the jump lands. Not worth it for a site whose whole
+   navigation is in-page anchors. */
 
 .section-surface {
   background-color: var(--surface);

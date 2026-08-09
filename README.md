@@ -255,10 +255,12 @@ mobile profile. Re-measure before changing any of them.
 - **The stylesheet is linked, not inlined.** Inlining it into the prerendered
   HTML was tried and made first contentful paint worse: doubling the document
   size cost more on a bandwidth-limited link than the round trip it saved.
-- **`content-visibility: auto`** on every section below the hero, so the first
-  layout pass does not have to lay out the whole page. Worth roughly 230 ms of
-  FCP on a throttled mobile CPU. `contain-intrinsic-size: auto` lets the browser
-  remember real heights, so the scrollbar does not jump.
+- **`content-visibility: auto` was tried and removed.** It shortened FCP by
+  about 230 ms but left LCP unchanged, and LCP is the budget that matters.
+  Against no measurable gain it put the in-page nav at risk, because a cold-load
+  anchor jump would be aimed using placeholder heights rather than real ones.
+  The reasoning is kept as a comment in `globals.css` so it is not re-tried
+  blind.
 - **The motion stack is dynamically imported** and never appears in the document
   head, so it cannot block the first paint.
 
