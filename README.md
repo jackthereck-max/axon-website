@@ -4,8 +4,13 @@ Pre-launch website for AXON, a one-step daily face moisturiser in development in
 Australia.
 
 The site has one job: **capturing early-access email signups**. Everything else
-serves that. There are three email forms, all posting to the same list, and the
-first one is in the hero above the fold.
+serves that. Email forms appear on the homepage hero, the dedicated early-access
+route and in the footer of every page, all posting to the same list.
+
+This is a **multi-page site**, not a long landing page. Eleven routes plus one
+article route per note, each prerendered to its own static HTML file at build
+time and then taken over by a small client router, so navigation is instant and
+every URL is still a real file.
 
 This is a client preview, not a shop. There is no checkout, no payment provider
 and no product for sale.
@@ -41,36 +46,56 @@ does not prerender.
 
 ## What is here
 
-One scrolling page plus four standalone pages.
-
-The homepage is one scrolling journey of ten sections. The rhythm is light
-clarity, human story, laboratory precision, dark product drama, light
-simplicity, and the visitor should not scroll half a viewport without either
-learning something or watching something change.
-
-| # | Section | Environment | Component |
-|---|---|---|---|
-| 1 | Hero: the pack, the promise, the signup | light | `Hero` |
-| 2 | Recognition: the shelf they already own, clearing | light | `RecognitionSection` |
-| 3 | Founder: why this exists, at full size | light | `FounderSection` |
-| 4 | Korean formulation loop: what is happening right now | cool | `FormulationSection` |
-| 5 | Product theatre: the object, alone, lit | **dark** | `ProductTheatre` |
-| 6 | The brief: what the product is being developed to do | light | `ProductSection` |
-| 7 | The routine: three words | white | `RitualSection` |
-| 8 | Progress: where development honestly is | light | `DevelopmentSection` |
-| 9 | Early access: the ask | **dark** | `EarlyAccessSection` |
-| 10 | FAQ and footer | light | `FaqSection`, `Footer` |
-
-Navigation anchors: `#story` (2), `#development` (4), `#product` (5),
-`#early-access` (9). `#founder`, `#progress` and `#faq` also resolve.
-
-| Route | File | Notes |
+| Route | Page | Its own interactive moment |
 |---|---|---|
-| `/` | `index.html` + React app | Prerendered to static HTML at build time |
-| `/privacy` | `privacy.html` | Plain HTML. Draft, awaiting legal review |
-| `/terms` | `terms.html` | Plain HTML. Draft, awaiting legal review |
-| `/thank-you` | `thank-you.html` | Post-signup confirmation and referral share block |
-| anything else | `404.html` | Real 404 status, not an SPA fallback |
+| `/` | Home | Five chapters that send visitors deeper. Living product hero, a cabinet of clutter that drains as you scroll, a draggable pack in the dark chapter, a self-cycling sample stack |
+| `/axon-01` | The product | The largest interactive pack on the site: drag, keyboard, pointer lighting, plus a dark product theatre that visibly continues into the next section |
+| `/story` | Founder story | Five numbered chapters with a product fragment drifting behind the type |
+| `/development` | Korean formulation loop | A five-way selector wired to a live sample stack, and an expandable stage tracker |
+| `/notes` | Development journal | Editorial index; every note is its own route |
+| `/notes/<slug>` | A note | Narrow measure, next-note link |
+| `/early-access` | Signup | Conversion page: form above the fold and again at the end |
+| `/faq` | FAQ | Five categories, jump list, accessible accordions |
+| `/thank-you` | Confirmation | Copy and share |
+| `/privacy`, `/terms` | Legal | Draft, awaiting legal review |
+| anything else | `/404` | Real 404 status, not an SPA fallback |
+
+Primary navigation is AXON 01, Story, Development, Notes, with Early access as a
+distinct filled action. The wordmark returns home.
+
+---
+
+## Routing
+
+There is a small router in `src/router/`, written rather than installed. The
+site needed eleven routes, client-side transitions and a static file per route;
+a routing library would have brought a resolver, nested layouts and loaders for
+none of that.
+
+**Every route is prerendered.** `scripts/prerender.mjs` walks the route table in
+`src/router/routes.ts` plus the notes in `src/content/notes.ts`, renders the app
+once per path, and writes a separate HTML file with its own title, description,
+canonical and Open Graph tags. It also generates `sitemap.xml` from the same
+list, so the sitemap can never drift from the pages that exist.
+
+That combination is what gives:
+
+- direct load and refresh of any URL, with no SPA fallback and no flash of the
+  wrong page while JavaScript boots
+- real pages for search engines and for JavaScript-disabled visitors
+- forms Netlify's build-time detector can actually find
+- instant, animated navigation once the bundle has loaded
+
+`netlify.toml` maps each clean URL to its `.html` file with status 200. There is
+no catch-all rewrite: a URL that does not exist returns a real 404.
+
+`sitemap.xml` is generated into `dist/` by the same script. There is no static
+copy in `public/`, so it cannot go stale.
+
+The router also handles what a client-side route change silently takes away:
+the document title and description, focus moved to the new `h1`, a polite live
+region announcing the page, scroll to top on push and restored offset on back,
+and the View Transitions API where the browser has it.
 
 ---
 
@@ -78,10 +103,10 @@ Navigation anchors: `#story` (2), `#development` (4), `#product` (5),
 
 This is a hard requirement, not a nice-to-have, and it is easy to break.
 
-The homepage is **prerendered at build time**: `scripts/prerender.mjs` renders
-the React app to a string and inlines it into `dist/index.html`, then React
-hydrates that markup instead of creating it. So all copy and structure exist in
-the served HTML. This matters for SEO, for resilience, for load performance, and
+**Every route** is prerendered at build time, not just the homepage:
+`scripts/prerender.mjs` renders the React app once per path and writes each
+result to its own file, then React hydrates that markup instead of creating it.
+So all copy and structure exist in the served HTML. This matters for SEO, for resilience, for load performance, and
 because Netlify's form detector scans the deployed HTML at build time and cannot
 find a form that only exists after JavaScript runs.
 
@@ -170,8 +195,9 @@ so their paths stay stable, which is what makes preloading possible.
 Components hold no copy of their own, so the whole site can be proofread and
 compliance-checked in one file.
 
-The legal pages are the exception: `privacy.html` and `terms.html` are plain
-HTML and their text is in the files themselves.
+The notes are the one split: the development journal lives in
+`src/content/notes.ts`, one object per article. The legal documents are in
+`axonContent.ts` too, as structured sections rather than HTML files.
 
 ### No placeholders reach the page
 
@@ -234,43 +260,83 @@ Lenis for smooth scroll, GSAP with ScrollTrigger for scroll-linked animation.
 Both are dynamically imported, so neither is in the critical path and neither is
 required for the page to be readable, navigable or submittable.
 
-What is implemented, section by section:
+What is implemented, page by page:
 
 | Where | What moves |
 |---|---|
-| Hero | Split-text word reveal, a capped pointer-driven depth shift on the pack (10px, 2.2 degrees), a slow specular sweep down the bottle, a pulsing status dot, a scroll cue |
-| Recognition | A scrubbed timeline that drains the cabinet: nine anonymous forms blur and drift out of frame as the AXON pack resolves, with the three statements arriving in turn |
-| Founder | Mask reveal on the heading, staggered rise on the narrative |
-| Formulation loop | A sticky sample stack whose active plate lifts and clears, driven by an `IntersectionObserver` band across the middle of the viewport |
-| Product theatre | One viewport held by CSS `position: sticky` with 60vh of travel; the pack scales and turns while the key light travels across the scene and three messages cross over |
-| Elsewhere | Fade-and-rise on section entry, a header that condenses and reads the tone underneath it, a capped magnetic pull on primary buttons only |
+| Everywhere | The AXON pack as a real object in CSS 3D. It rotates on its own, responds to the pointer with depth and a travelling specular highlight, and is draggable and keyboard operable where the page invites it |
+| Home hero | Split-text word reveal, the object turning before anything is scrolled |
+| Home, the problem | A scrubbed timeline that drains a cabinet of nine anonymous forms while the AXON pack resolves |
+| Home, the dark chapter | A draggable pack, a chapter progress line that fills as you scroll, a moving chevron |
+| Home, the loop | Five sample cards cycling on their own, independent of scroll |
+| `/axon-01` | The largest pack on the site, draggable and lit by the pointer |
+| `/story` | A product fragment drifting behind the type on a scrubbed timeline |
+| `/development` | The sample plate for the selected step lifts and clears |
+| `/notes` | A drifting object behind the editorial index |
+| Route changes | View Transitions cross-fade where supported, focus and announcement always |
+
+### The product object
+
+`src/components/product/ProductObject.tsx`. The original AXON pack is a
+rectangular prism: a block body, a block cap, an alloy collar. That is exactly
+what CSS 3D transforms describe natively, so the object is built from thirteen
+lit faces rather than a WebGL scene.
+
+It genuinely rotates in space, catches a moving specular and can be dragged,
+while costing no library, no shader compile, no canvas, no context-loss path and
+no second copy of the geometry for a fallback. It is in the prerendered HTML, so
+it is on screen at first paint instead of after a three.js chunk downloads,
+which keeps it off the LCP critical path. A WebGL scene would buy refraction and
+real shadows; on a matte black object there is very little refraction to buy.
+
+One rAF loop writes two custom properties, `--ry` and `--rx`, on one element.
+Everything else is a CSS transform reading them. The loop stops when the object
+leaves the viewport and never starts under reduced motion.
+
+It is `role="img"` with a description, and `role="slider"` with arrow keys, Home
+to reset and an announced value wherever it is interactive. Every fact it
+carries is also written in the copy beside it, so 3D is never the only route to
+the information.
+
+### Dark sections never look like the end
+
+A large black section in the middle of a light page reads as a footer, and
+visitors stop scrolling. It was the loudest failure of the previous build.
+
+`DarkChapter` makes that impossible. Every dark chapter carries, at the same
+time: a chapter indicator, a progress line that fills as it is scrolled, the
+name of the next chapter stated in words before it arrives, a downward
+affordance that scrolls to it, and a gradient dissolving the black into the
+light section underneath. The persistent header stays above it and every dark
+chapter contains a moving object. The footer is deliberately light, so it never
+resembles one of them.
 
 The rules it holds to:
 
 - `prefers-reduced-motion: reduce` is fully honoured. Lenis is never started,
-  ScrollTriggers are never created, sticky holds are released, and everything
-  renders in its final visible state with the whole narrative intact.
-- **No GSAP pinning anywhere.** The one held section uses `position: sticky`, so
-  the browser is scrolling the document normally the entire time and there is
-  nothing to unpin if a tween fails. Nothing is held for more than 60vh of
-  travel.
+  ScrollTriggers are never created, view transitions are skipped, the object
+  holds its pose instead of turning, the sample cards stack instead of cycling,
+  and everything renders in its final visible state with the whole narrative
+  intact.
+- **No GSAP pinning anywhere, and no pinned overlay that can survive a route
+  change.** Every scroll-linked effect is a scrubbed tween or CSS `sticky`, both
+  of which are torn down with the page.
 - No scrolljacking. Wheel, touch and keyboard always move the page immediately.
 - Transform and opacity only. No layout property is animated anywhere.
-- No autoplaying audio or video, no cursor follower, no particles, no page-load
-  gate.
-- The held section and the magnetic pull are dropped on compact viewports and
-  touch pointers.
+- No autoplaying audio or video, no cursor follower, no particles, no fake
+  molecular diagrams, no page-load gate.
+- Drag and the magnetic pull are dropped on touch pointers.
 
 ### Anchors and Lenis
 
 Lenis owns the scroll position while it is running, so a native jump gets
-overwritten by its next frame and the page does not move. Everything that moves
-the page to an anchor therefore goes through `scrollToAnchor()` in
-`src/lib/motion.ts`: the header and footer links call it directly, and
-`watchHashNavigation()` covers the three cases a click handler cannot — a hash
-pasted into the address bar, a hash link arriving from another page, and the
-back and forward buttons. The header offset is read from `--header-h` rather
-than hardcoded.
+overwritten by its next frame and the page does not move. The few in-page
+anchors left on the site (the FAQ jump list, the dark-chapter continue button)
+go through `scrollToAnchor()` in `src/lib/motion.ts`, and `watchHashNavigation()`
+covers a hash pasted into the address bar or arriving from another page. The
+header offset is read from `--header-h` rather than hardcoded.
+
+Primary navigation no longer uses anchors at all: every item is a route.
 
 Reveals hide content in order to animate it in, so `useReveal` carries a
 failsafe: if a section reaches the viewport and the animation has not run a
@@ -300,6 +366,14 @@ If the animation never runs at all, the hero is simply there.
 The non-obvious decisions, all of which were measured on Lighthouse's throttled
 mobile profile. Re-measure before changing any of them.
 
+- **Pages are not code-split.** They are almost entirely markup, the app bundle
+  is around 31 KB gzipped, and splitting would put a network round trip on every
+  route change plus a lazy boundary to reconcile against prerendered HTML. One
+  cached bundle that makes every subsequent navigation instant is the better
+  trade at this size. The motion stack is still dynamically imported.
+- **The product object is CSS, not WebGL.** It renders in the prerendered HTML
+  and is on screen at first paint, so the most visually prominent element on
+  every page is never waiting on a script. See the motion section.
 - **Neither font is preloaded.** Both are `font-display: swap`, so text paints
   immediately in the fallback and no font is ever on the critical path.
   Preloading the 67 KB display font made things worse: it competed with the
@@ -328,26 +402,33 @@ mobile profile. Re-measure before changing any of them.
 ## Structure
 
 ```
-index.html                 homepage shell, meta, JSON-LD
-privacy.html               \
-terms.html                  |  plain HTML pages, no framework
-thank-you.html              |
-404.html                   /
-scripts/prerender.mjs      renders the app into dist/index.html at build time
+index.html                 the single shell: meta, JSON-LD, root node
+scripts/prerender.mjs      renders every route into its own dist/*.html, and
+                           generates sitemap.xml from the same route table
 src/
-  entry-client.tsx         hydrates the prerendered markup
-  entry-server.tsx         build-time render
-  app/App.tsx              page order
-  components/              one component plus one CSS module each
-  content/axonContent.ts   every public sentence on the homepage
+  entry-client.tsx         hydrates the prerendered markup for the current path
+  entry-server.tsx         build-time render, plus the tables prerender walks
+  app/App.tsx              route table to page components
+  router/
+    routes.ts              every route, its file name, title and description
+    Router.tsx             history, links, view transitions
+    context.ts             router context and hooks
+    RouteAnnouncer.tsx     title, focus and screen-reader announcement
+  pages/                   one component per route
+  components/
+    product/ProductObject  the CSS 3D pack, shared by every page
+    DarkChapter            dark section with built-in continuation
+    Blocks.tsx             the layouts that recur across pages
+    SiteHeader/SiteFooter  persistent chrome
+  content/
+    axonContent.ts         every public sentence except the notes
+    notes.ts               the development journal
   hooks/                   reduced motion, media queries, focus trap, reveals
   lib/motion.ts            Lenis, GSAP loading, split text
-  pages/                   the small scripts for the static pages
   styles/
     tokens.css             every design token
     globals.css            reset, layout primitives, grain, focus
     fonts.css              self-hosted @font-face, plus metric-matched fallbacks
-    page.css               layout for the static pages
 ```
 
 Vite, React 19, TypeScript in strict mode, CSS modules. No UI framework.
@@ -386,8 +467,10 @@ Indexing is **off by default**. The build injects `noindex, nofollow` unless
 VITE_NOINDEX=false npm run build
 ```
 
-`sitemap.xml` lists the homepage and the two legal pages only. The thank-you and
-404 pages are deliberately excluded.
+Every route gets its own `<title>`, description, canonical URL and Open Graph
+pair, written by the prerenderer from the route table. `sitemap.xml` is
+generated from that same table, so it lists every real page and nothing else;
+the thank-you and 404 routes are marked `noSitemap` and excluded.
 
 JSON-LD describes `Organization` and `Product`. There is no `Offer`, price,
 availability, `Review` or `AggregateRating`, because none of that exists yet.
@@ -398,18 +481,20 @@ availability, `Review` or `AggregateRating`, because none of that exists yet.
 
 Full detail in [CONTENT-TODO.md](CONTENT-TODO.md). The short version:
 
-- [ ] **Legal review** of `privacy.html` and `terms.html`, and remove the draft
-      banner from both
+- [ ] **Legal review** of `/privacy` and `/terms`, and remove the draft banner
+      from both
 - [ ] Supply the legal entity name, ABN/ACN and a contact email address
-- [ ] **The founder photograph.** Set `founder.portrait.src` and `.alt`; it drops
-      into the existing 4:5 frame and the designed plate steps aside
+- [ ] **The founder photograph.** Set `story.portrait.heroSrc` and
+      `.portraitSrc`; both frames appear and nothing else changes. Until then
+      the site renders no image block and no placeholder at all
 - [ ] Have the founder read and approve the narrative in section 3
 - [ ] **Connect a real email platform** so the list can actually be emailed and
       unsubscribe works as the privacy policy promises
 - [ ] Deliver the remaining assets: product photography, founder film, OG share
       image
-- [ ] Replace the placeholder domain in `index.html`, `sitemap.xml`,
-      `robots.txt` and `meta.siteUrl`
+- [ ] Replace the placeholder domain in `SITE_URL` (`scripts/prerender.mjs`),
+      `site.url` and `robots.txt`. Canonicals, Open Graph URLs and the sitemap
+      all derive from it
 - [ ] **Remove `noindex`** (`VITE_NOINDEX=false`) and change `robots.txt` to
       `Allow: /`
 - [ ] Publish the ingredient list once the formula is final, honouring the

@@ -1,0 +1,427 @@
+/* The AXON pack as a rectangular prism in CSS 3D.
+
+   Geometry, in object units. These are the proportions of the original pack,
+   recovered from the pre-redesign BottleStill component: a 164 x 404 body, a
+   156 x 112 cap, and a 9-unit alloy collar between them. The depth values are
+   new, because a flat SVG never had to have any.
+
+   Everything scales from --u, so one number changes the size of the object and
+   every face, offset and label follows. */
+
+.root {
+  --u: 1px;
+  --body-w: calc(164 * var(--u));
+  --body-h: calc(404 * var(--u));
+  --body-d: calc(112 * var(--u));
+  --cap-w: calc(156 * var(--u));
+  --cap-h: calc(112 * var(--u));
+  --cap-d: calc(104 * var(--u));
+  --collar-h: calc(9 * var(--u));
+  --lx: 50%;
+  --ly: 40%;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  /* Reserved up front. The object never causes a layout shift. */
+  aspect-ratio: 5 / 7;
+  touch-action: pan-y;
+}
+
+.root[data-interactive='true'] {
+  cursor: grab;
+}
+
+.root[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 6px;
+  border-radius: var(--radius-m);
+}
+
+/* --- Sizes ---------------------------------------------------------------- */
+
+/* --u is fluid, so the object scales with the viewport rather than snapping
+   between breakpoints. */
+.hero {
+  --u: clamp(0.5px, 0.135vw + 0.28px, 0.86px);
+}
+
+.stage {
+  --u: clamp(0.56px, 0.16vw + 0.3px, 1.02px);
+}
+
+.inline {
+  --u: clamp(0.34px, 0.08vw + 0.2px, 0.5px);
+}
+
+.compact {
+  --u: clamp(0.26px, 0.05vw + 0.18px, 0.36px);
+}
+
+/* --- Scene ---------------------------------------------------------------- */
+
+.scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  perspective: calc(1400 * var(--u));
+  perspective-origin: 50% 42%;
+}
+
+.object {
+  --ry: -22deg;
+  --rx: -6deg;
+
+  position: relative;
+  width: var(--body-w);
+  height: calc(var(--body-h) + var(--collar-h) + var(--cap-h));
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  will-change: transform;
+}
+
+.face {
+  position: absolute;
+  display: block;
+  backface-visibility: hidden;
+}
+
+/* --- Lighting ------------------------------------------------------------- */
+
+/* A key light from the front left and a cooler fill from the right. Each face
+   gets the brightness its orientation earns, which is what makes the block read
+   as a solid rather than a stack of rectangles. */
+
+.root[data-lit='light'] {
+  --f-front: linear-gradient(100deg, #34393b 0%, #1b1e20 34%, #0e1011 72%, #060707 100%);
+  --f-side-key: linear-gradient(90deg, #2c3134 0%, #14171a 65%, #0a0c0d 100%);
+  --f-side-fill: linear-gradient(90deg, #08090a 0%, #101314 55%, #1c2022 100%);
+  --f-back: linear-gradient(100deg, #101314 0%, #08090a 60%, #050505 100%);
+  --f-top: linear-gradient(140deg, #3d4346 0%, #23282a 55%, #14171a 100%);
+  --rim: rgb(255 255 255 / 0.16);
+  --spec: rgb(255 255 255 / 0.1);
+  --shadow-a: rgb(18 20 21 / 0.34);
+  --shadow-b: rgb(18 20 21 / 0.1);
+  --mark: #ffffff;
+  --mark-2: #dfe3e4;
+  --mark-3: #aab0b3;
+}
+
+.root[data-lit='dark'] {
+  --f-front: linear-gradient(100deg, #3f4649 0%, #23282a 34%, #14171a 72%, #0b0d0e 100%);
+  --f-side-key: linear-gradient(90deg, #454d51 0%, #1d2123 65%, #0f1112 100%);
+  --f-side-fill: linear-gradient(90deg, #0d0f10 0%, #171a1c 55%, #2b3134 100%);
+  --f-back: linear-gradient(100deg, #191d1f 0%, #0e1011 60%, #080909 100%);
+  --f-top: linear-gradient(140deg, #4d5559 0%, #2c3235 55%, #191d1f 100%);
+  --rim: rgb(200 208 211 / 0.5);
+  --spec: rgb(255 255 255 / 0.14);
+  --shadow-a: rgb(0 0 0 / 0.8);
+  --shadow-b: rgb(0 0 0 / 0.3);
+  --mark: #ffffff;
+  --mark-2: #e6eaeb;
+  --mark-3: #aeb4b6;
+}
+
+/* --- Cap ------------------------------------------------------------------ */
+
+.cap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--cap-w);
+  height: var(--cap-h);
+  margin-left: calc(var(--cap-w) / -2);
+  transform-style: preserve-3d;
+}
+
+.capFront,
+.capBack {
+  top: 0;
+  left: 0;
+  width: var(--cap-w);
+  height: var(--cap-h);
+  border-radius: calc(3 * var(--u));
+}
+
+.capFront {
+  background: var(--f-front);
+  transform: translateZ(calc(var(--cap-d) / 2));
+  box-shadow: inset 0 0 0 1px var(--rim);
+}
+
+.capBack {
+  background: var(--f-back);
+  transform: rotateY(180deg) translateZ(calc(var(--cap-d) / 2));
+}
+
+.capLeft,
+.capRight {
+  top: 0;
+  left: calc(50% - var(--cap-d) / 2);
+  width: var(--cap-d);
+  height: var(--cap-h);
+}
+
+.capLeft {
+  background: var(--f-side-key);
+  transform: rotateY(-90deg) translateZ(calc(var(--cap-w) / 2));
+  box-shadow: inset 0 0 0 1px var(--rim);
+}
+
+.capRight {
+  background: var(--f-side-fill);
+  transform: rotateY(90deg) translateZ(calc(var(--cap-w) / 2));
+}
+
+.capTop {
+  top: calc(50% - var(--cap-d) / 2);
+  left: 0;
+  width: var(--cap-w);
+  height: var(--cap-d);
+  background: var(--f-top);
+  transform: rotateX(90deg) translateZ(calc(var(--cap-h) / 2));
+  border-radius: calc(3 * var(--u));
+}
+
+/* --- Collar --------------------------------------------------------------- */
+
+/* Brushed alloy. The one bright element on the object, and the reason the two
+   black blocks read as two parts rather than one long slab. */
+.collar {
+  position: absolute;
+  top: var(--cap-h);
+  left: 50%;
+  width: var(--body-w);
+  height: var(--collar-h);
+  margin-left: calc(var(--body-w) / -2);
+  transform-style: preserve-3d;
+}
+
+.collarFront,
+.collarBack {
+  top: 0;
+  left: 0;
+  width: var(--body-w);
+  height: var(--collar-h);
+}
+
+.collarFront {
+  background: linear-gradient(90deg, #4c545b 0%, #c6ced5 18%, #8c949c 38%, #d7dee3 58%, #767e86 80%, #3e454b 100%);
+  transform: translateZ(calc(var(--body-d) / 2));
+}
+
+.collarBack {
+  background: linear-gradient(90deg, #3e454b, #767e86 50%, #3e454b);
+  transform: rotateY(180deg) translateZ(calc(var(--body-d) / 2));
+}
+
+.collarLeft,
+.collarRight {
+  top: 0;
+  left: calc(50% - var(--body-d) / 2);
+  width: var(--body-d);
+  height: var(--collar-h);
+}
+
+.collarLeft {
+  background: linear-gradient(90deg, #8c949c, #d7dee3 60%, #767e86);
+  transform: rotateY(-90deg) translateZ(calc(var(--body-w) / 2));
+}
+
+.collarRight {
+  background: linear-gradient(90deg, #3e454b, #8c949c 60%, #4c545b);
+  transform: rotateY(90deg) translateZ(calc(var(--body-w) / 2));
+}
+
+/* --- Body ----------------------------------------------------------------- */
+
+.body {
+  position: absolute;
+  top: calc(var(--cap-h) + var(--collar-h));
+  left: 0;
+  width: var(--body-w);
+  height: var(--body-h);
+  transform-style: preserve-3d;
+}
+
+.bodyFront,
+.bodyBack {
+  top: 0;
+  left: 0;
+  width: var(--body-w);
+  height: var(--body-h);
+  border-radius: calc(4 * var(--u));
+}
+
+.bodyFront {
+  background: var(--f-front);
+  transform: translateZ(calc(var(--body-d) / 2));
+  box-shadow: inset 0 0 0 1px var(--rim);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* The moving specular. Its centre is driven by --lx / --ly from the pointer, so
+   the light appears to travel across the surface as the visitor moves. */
+.bodyFront::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 42% at var(--lx) var(--ly), var(--spec), transparent 70%);
+  pointer-events: none;
+  transition: background-position var(--dur-slow) var(--ease-out);
+}
+
+.bodyBack {
+  background: var(--f-back);
+  transform: rotateY(180deg) translateZ(calc(var(--body-d) / 2));
+  display: grid;
+  place-items: center;
+}
+
+.bodyLeft,
+.bodyRight {
+  top: 0;
+  left: calc(50% - var(--body-d) / 2);
+  width: var(--body-d);
+  height: var(--body-h);
+  border-radius: calc(3 * var(--u));
+}
+
+.bodyLeft {
+  background: var(--f-side-key);
+  transform: rotateY(-90deg) translateZ(calc(var(--body-w) / 2));
+  box-shadow: inset 0 0 0 1px var(--rim);
+}
+
+.bodyRight {
+  background: var(--f-side-fill);
+  transform: rotateY(90deg) translateZ(calc(var(--body-w) / 2));
+}
+
+/* --- Label ---------------------------------------------------------------- */
+
+/* Wordmark, product index, descriptor. No claim, no ingredient, no volume:
+   none of it is confirmed, and an invented figure on a product visual is still
+   an invented figure. */
+
+.label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  padding-inline: calc(14 * var(--u));
+  text-align: center;
+}
+
+.mark {
+  font-family: var(--font-sans);
+  font-size: calc(30 * var(--u));
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  letter-spacing: calc(6 * var(--u));
+  text-indent: calc(6 * var(--u));
+  color: var(--mark);
+}
+
+.rule {
+  display: block;
+  width: calc(68 * var(--u));
+  height: 1px;
+  background: var(--mark);
+  opacity: 0.45;
+}
+
+.index {
+  font-family: var(--font-sans);
+  font-size: calc(13 * var(--u));
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  letter-spacing: calc(3 * var(--u));
+  text-indent: calc(3 * var(--u));
+  color: var(--mark-2);
+}
+
+.descriptor {
+  font-family: var(--font-sans);
+  font-size: calc(7.5 * var(--u));
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  letter-spacing: calc(2.4 * var(--u));
+  text-transform: uppercase;
+  color: var(--mark-3);
+}
+
+.markBack {
+  font-family: var(--font-sans);
+  font-size: calc(16 * var(--u));
+  font-weight: var(--weight-medium);
+  letter-spacing: calc(5 * var(--u));
+  text-indent: calc(5 * var(--u));
+  text-transform: uppercase;
+  color: var(--mark-3);
+  opacity: 0.4;
+}
+
+/* --- Ground --------------------------------------------------------------- */
+
+.shadow {
+  position: absolute;
+  bottom: calc(6 * var(--u));
+  left: 50%;
+  width: calc(var(--body-w) * 1.85);
+  height: calc(46 * var(--u));
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, var(--shadow-a), var(--shadow-b) 52%, transparent 76%);
+  pointer-events: none;
+}
+
+/* --- Hint ----------------------------------------------------------------- */
+
+.hint {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.75;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.root[data-dragging='true'] .hint {
+  opacity: 0;
+}
+
+/* --- Reduced motion and no JavaScript ------------------------------------- */
+
+/* The object is still a three-dimensional object, still lit, still complete.
+   It simply holds the pose it was given instead of turning. Nothing is hidden
+   and nothing is removed. */
+@media (prefers-reduced-motion: reduce) {
+  .object {
+    transition: none;
+  }
+
+  .bodyFront::after {
+    transition: none;
+  }
+
+  .hint {
+    display: none;
+  }
+}

@@ -2,9 +2,51 @@
   command = "npm run build"
   publish = "dist"
 
-# Clean URLs for the static pages. The files are built as /privacy.html and so
-# on; these serve them without the extension, which is what every link on the
-# site uses.
+# Clean URLs. Every route is prerendered to its own file at build time
+# (see scripts/prerender.mjs); these serve them without the extension, which is
+# what every link on the site uses. Status 200, so the URL in the address bar
+# stays clean rather than redirecting.
+[[redirects]]
+  from = "/axon-01"
+  to = "/axon-01.html"
+  status = 200
+
+[[redirects]]
+  from = "/story"
+  to = "/story.html"
+  status = 200
+
+[[redirects]]
+  from = "/development"
+  to = "/development.html"
+  status = 200
+
+[[redirects]]
+  from = "/notes"
+  to = "/notes.html"
+  status = 200
+
+# Note articles are prerendered to /notes/<slug>.html.
+[[redirects]]
+  from = "/notes/:slug"
+  to = "/notes/:slug.html"
+  status = 200
+
+[[redirects]]
+  from = "/early-access"
+  to = "/early-access.html"
+  status = 200
+
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 200
+
+[[redirects]]
+  from = "/thank-you"
+  to = "/thank-you.html"
+  status = 200
+
 [[redirects]]
   from = "/privacy"
   to = "/privacy.html"
@@ -15,14 +57,8 @@
   to = "/terms.html"
   status = 200
 
-[[redirects]]
-  from = "/thank-you"
-  to = "/thank-you.html"
-  status = 200
-
-# No SPA catch-all. The site is not a single-page app: every route is a real
-# file, so anything else genuinely is missing and should say so with a 404
-# rather than serving the homepage with a 200.
+# No SPA catch-all. Every route above is a real file, so anything else genuinely
+# is missing and should say so with a 404 rather than serving the app with a 200.
 [[redirects]]
   from = "/*"
   to = "/404.html"

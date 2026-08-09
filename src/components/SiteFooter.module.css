@@ -1,0 +1,127 @@
+/* Deliberately light. A dark footer under a dark chapter makes the chapter look
+   like the end of the document, which is the exact failure this site is
+   correcting. */
+.footer {
+  padding-block: var(--space-2xl) var(--space-xl);
+  background: var(--background-cool);
+  border-top: 1px solid var(--hairline-colour);
+}
+
+/* --- Top -------------------------------------------------------------------- */
+
+.top {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gap);
+  align-items: start;
+}
+
+.pitch {
+  min-width: 0;
+}
+
+.heading {
+  margin-top: var(--space-m);
+  max-width: 18ch;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+.blurb {
+  margin-top: var(--space-2xs);
+  max-width: 40ch;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.capture {
+  min-width: 0;
+}
+
+.captureLabel {
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+/* --- Columns ---------------------------------------------------------------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-l) var(--grid-gap);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--hairline-colour);
+}
+
+.column ul {
+  display: grid;
+}
+
+.columnHeading {
+  margin-bottom: var(--space-3xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--signal-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* --- Note and base ---------------------------------------------------------- */
+
+.note {
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  max-width: 62ch;
+  border-top: 1px solid var(--hairline-colour);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-loose);
+}
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-xl);
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-m);
+}
+
+.copyright,
+.made {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 64rem) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+}

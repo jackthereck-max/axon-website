@@ -1,0 +1,100 @@
+.heroForm {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.points {
+  background: var(--background);
+}
+
+.pointsInner {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gap);
+  align-items: start;
+}
+
+/* --- Two cards --------------------------------------------------------------- */
+
+.split {
+  background: var(--background-cool);
+}
+
+.splitInner {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+  background: var(--background-clean);
+  border: 1px solid var(--hairline-colour);
+  box-shadow: var(--shadow-soft);
+}
+
+.cardHeading {
+  max-width: 20ch;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+.cardBody {
+  max-width: 48ch;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-loose);
+}
+
+/* --- Close ------------------------------------------------------------------- */
+
+.close {
+  background: linear-gradient(to bottom, var(--background), var(--background-clean));
+  text-align: center;
+}
+
+.closeInner {
+  display: grid;
+  justify-items: center;
+}
+
+.closeHeading {
+  max-width: 18ch;
+}
+
+.closeForm {
+  width: 100%;
+  max-width: 34rem;
+  margin-top: var(--space-l);
+  display: grid;
+  justify-items: center;
+}
+
+.closeNote {
+  margin-top: var(--space-2xl);
+  max-width: 44ch;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.closeInner > div:last-child {
+  margin-top: var(--space-s);
+}
+
+@media (min-width: 48rem) {
+  .splitInner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+}
+
+@media (min-width: 64rem) {
+  .pointsInner {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--space-2xl);
+  }
+}

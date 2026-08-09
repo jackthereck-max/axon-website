@@ -1,0 +1,233 @@
+/* --- Section head ----------------------------------------------------------- */
+
+.head {
+  min-width: 0;
+}
+
+.head[data-align='centre'] {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.headHeading {
+  margin-top: var(--space-s);
+  max-width: 18ch;
+}
+
+.headIntro {
+  margin-top: var(--space-m);
+  max-width: 52ch;
+}
+
+/* --- Indexed points ---------------------------------------------------------- */
+
+/* A specification list rather than a grid of identical cards. Hairlines and a
+   mono index, which is how the rest of the site annotates fact. */
+.points {
+  display: grid;
+  min-width: 0;
+}
+
+.point {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--hairline);
+}
+
+.point:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pointIndex {
+  grid-row: 1 / span 2;
+  padding-top: 0.3em;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  color: var(--accent-text);
+}
+
+.pointTitle {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+}
+
+.pointBody {
+  margin-top: var(--space-3xs);
+  max-width: 54ch;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* --- Specifications ---------------------------------------------------------- */
+
+.specs {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.spec {
+  display: grid;
+  gap: 0.3em;
+  padding-block: var(--space-s);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.spec dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.spec dd {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--text);
+}
+
+/* --- Ritual ------------------------------------------------------------------ */
+
+.ritual {
+  display: grid;
+  width: 100%;
+  border-top: 1px solid var(--hairline);
+}
+
+.ritualStep {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ritualIndex {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  color: var(--accent-text);
+}
+
+.ritualWord {
+  font-size: clamp(2.25rem, 1.1rem + 5.4vw, 4.75rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+}
+
+.ritualNote {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* The release. The last word is the point of the product. */
+.ritualStep[data-last='true'] .ritualWord {
+  color: var(--accent-text);
+}
+
+/* --- Call to action ---------------------------------------------------------- */
+
+.cta {
+  background: linear-gradient(to bottom, var(--background), var(--background-clean));
+  text-align: center;
+}
+
+.ctaInner {
+  display: grid;
+  justify-items: center;
+}
+
+.ctaHeading {
+  max-width: 20ch;
+}
+
+.ctaBody {
+  margin-top: var(--space-m);
+  max-width: 50ch;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  justify-content: center;
+  margin-top: var(--space-l);
+}
+
+/* --- Status ------------------------------------------------------------------ */
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-s);
+}
+
+.statusLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.statusValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--text);
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  flex-shrink: 0;
+}
+
+/* --- Breakpoints ------------------------------------------------------------- */
+
+@media (min-width: 48rem) {
+  .specs[data-columns='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .specs[data-columns='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .ritual {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .ritualStep {
+    border-bottom: 0;
+    border-left: 1px solid var(--hairline);
+    padding: var(--space-2xl) var(--space-m) var(--space-3xl);
+  }
+
+  .ritualStep:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+}

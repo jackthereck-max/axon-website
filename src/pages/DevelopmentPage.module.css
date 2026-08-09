@@ -1,0 +1,352 @@
+/* --- The loop --------------------------------------------------------------- */
+
+.loop {
+  background: var(--background-cool);
+}
+
+.loopInner {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.console {
+  display: grid;
+  gap: var(--space-l);
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(90% 70% at 26% 6%, rgb(255 255 255 / 0.96), transparent 70%),
+    var(--background-clean);
+  border: 1px solid var(--hairline-colour);
+  box-shadow: var(--shadow-soft);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: var(--tap);
+  padding-inline: var(--space-m);
+  border: 1px solid var(--hairline-colour);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.tab:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.tab[data-active='true'] {
+  background: var(--product-black);
+  border-color: var(--product-black);
+  color: #ffffff;
+}
+
+.tabIndex {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+  opacity: 0.7;
+}
+
+.tabLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.panelWrap {
+  display: grid;
+  gap: var(--space-l);
+  align-items: start;
+}
+
+.panel {
+  min-width: 0;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 6px;
+  border-radius: var(--radius-m);
+}
+
+.panelTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+.panelBody {
+  margin-top: var(--space-2xs);
+  max-width: 52ch;
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  line-height: var(--leading-loose);
+}
+
+.panelDetail {
+  margin-top: var(--space-s);
+  padding-top: var(--space-s);
+  max-width: 52ch;
+  border-top: 1px solid var(--hairline-colour);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-loose);
+}
+
+/* --- Sample stack ------------------------------------------------------------ */
+
+.stack {
+  display: grid;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-m);
+  background: var(--surface-glass);
+  border: 1px solid var(--hairline-colour);
+  opacity: 0.6;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out),
+    border-color var(--dur-slow) var(--ease-out),
+    background-color var(--dur-slow) var(--ease-out);
+}
+
+.plate[data-passed='true'] {
+  opacity: 0.8;
+  transform: translateX(-4px);
+}
+
+.plate[data-active='true'] {
+  opacity: 1;
+  transform: translateX(10px);
+  background: var(--background-clean);
+  border-color: var(--signal);
+  box-shadow: 0 10px 24px rgb(18 20 21 / 0.08);
+}
+
+.plateLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.plate[data-active='true'] .plateLabel {
+  color: var(--signal-ink);
+}
+
+.plateBead {
+  width: 46px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    rgb(113 141 153 / 0.12),
+    rgb(255 255 255 / 0.9) 42%,
+    rgb(113 141 153 / 0.24)
+  );
+  border: 1px solid rgb(18 20 21 / 0.08);
+  flex-shrink: 0;
+}
+
+.plate[data-active='true'] .plateBead {
+  background: linear-gradient(
+    to right,
+    rgb(113 141 153 / 0.28),
+    rgb(255 255 255 / 0.96) 45%,
+    rgb(113 141 153 / 0.42)
+  );
+}
+
+.stack[data-still='true'] .plate {
+  transform: none;
+  opacity: 1;
+}
+
+.disclaimer {
+  max-width: 64ch;
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--hairline-colour);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-loose);
+}
+
+/* --- Stages ------------------------------------------------------------------ */
+
+.stages {
+  background: var(--background);
+}
+
+.stagesInner {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.track {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.stage {
+  position: relative;
+  padding: var(--space-s) var(--space-m) var(--space-m) var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--background-clean);
+  border: 1px solid var(--hairline-colour);
+}
+
+.stage[data-status='upcoming'] {
+  background: transparent;
+}
+
+.stageTrigger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--space-s);
+  width: 100%;
+  min-height: var(--tap);
+  text-align: left;
+  color: inherit;
+}
+
+/* The rail node. Filled for complete, ringed and live for active, hollow for
+   upcoming. Every one also carries its status in words, because colour alone is
+   not an accessible signal. */
+.node {
+  position: absolute;
+  top: var(--space-m);
+  left: var(--space-s);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-secondary);
+  background: transparent;
+}
+
+.stage[data-status='complete'] .node {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.stage[data-status='active'] .node {
+  background: var(--signal);
+  border-color: var(--signal-ink);
+  box-shadow: 0 0 0 4px var(--signal-wash);
+}
+
+.stage[data-status='upcoming'] .node {
+  border-color: var(--silver);
+}
+
+.stageStatus {
+  grid-column: 1;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.stage[data-status='active'] .stageStatus {
+  color: var(--signal-ink);
+}
+
+.stageTitle {
+  grid-column: 1;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+.stage[data-status='upcoming'] .stageTitle {
+  color: var(--text-secondary);
+}
+
+.stageMarker {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: relative;
+  width: 14px;
+  height: 14px;
+  color: var(--text-secondary);
+}
+
+.stageMarker span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.stageMarker span:last-child {
+  transform: rotate(90deg);
+}
+
+.stageMarker[data-open='true'] span:last-child {
+  transform: rotate(0deg);
+}
+
+.stageBody {
+  margin-top: var(--space-3xs);
+  max-width: 60ch;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.stageDetail {
+  margin-top: var(--space-s);
+  padding-top: var(--space-s);
+  max-width: 60ch;
+  border-top: 1px solid var(--hairline-colour);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-loose);
+}
+
+/* --- Breakpoints ------------------------------------------------------------- */
+
+@media (min-width: 64rem) {
+  .panelWrap {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: var(--space-2xl);
+  }
+
+  .console {
+    padding: var(--space-xl);
+  }
+}

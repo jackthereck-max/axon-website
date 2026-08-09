@@ -1,0 +1,311 @@
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: var(--z-header);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+  color: var(--text-primary);
+  /* Excluded from the view transition, so it stays put while pages swap under
+     it rather than cross-fading with them. */
+  view-transition-name: axon-header;
+}
+
+.condensed {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border-bottom-color: var(--hairline-colour);
+}
+
+.header[data-over='dark'] {
+  color: #f4f6f6;
+}
+
+.header[data-over='dark'].condensed {
+  background: rgb(5 5 5 / 0.72);
+  border-bottom-color: rgb(244 246 246 / 0.16);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding-right: var(--space-2xs);
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand span {
+  color: inherit;
+}
+
+/* --- Desktop nav ----------------------------------------------------------- */
+
+.desktopNav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xs);
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding-inline: var(--space-s);
+  color: inherit;
+  opacity: 0.68;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.navLink:hover {
+  opacity: 1;
+  background: rgb(18 20 21 / 0.05);
+}
+
+.header[data-over='dark'] .navLink:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* The current page keeps a mark under it, so the visitor always knows which of
+   the five routes they are on. */
+.navLinkActive {
+  opacity: 1;
+}
+
+.navLinkActive::after {
+  content: '';
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  width: 14px;
+  height: 1.5px;
+  transform: translateX(-50%);
+  background: var(--signal);
+  border-radius: 2px;
+}
+
+/* --- Tail ------------------------------------------------------------------ */
+
+.tail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.status {
+  display: none;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.6;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  flex-shrink: 0;
+}
+
+/* The one action in the header that is filled. It has to stay visually
+   distinct from the four navigation items beside it. */
+.cta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding-inline: var(--space-m);
+  background: var(--product-black);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.cta:hover {
+  background: var(--graphite-soft);
+}
+
+.header[data-over='dark'] .cta {
+  background: #ffffff;
+  color: var(--product-black);
+}
+
+.header[data-over='dark'] .cta:hover {
+  background: var(--silver);
+}
+
+/* --- Menu button ----------------------------------------------------------- */
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: calc(var(--space-2xs) * -1);
+  border-radius: var(--radius-pill);
+  color: inherit;
+}
+
+.menuIcon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 12px;
+}
+
+.menuIcon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.menuIcon span:first-child {
+  top: 0;
+}
+
+.menuIcon span:last-child {
+  bottom: 0;
+}
+
+.menuIcon[data-open='true'] span:first-child {
+  transform: translateY(5.25px) rotate(45deg);
+}
+
+.menuIcon[data-open='true'] span:last-child {
+  transform: translateY(-5.25px) rotate(-45deg);
+}
+
+/* --- Compact menu ---------------------------------------------------------- */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgb(18 20 21 / 0.4);
+  backdrop-filter: blur(2px);
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: var(--z-menu);
+  padding: var(--space-s) 0 var(--space-m);
+  background: var(--background-clean);
+  border-bottom: 1px solid var(--hairline-colour);
+  box-shadow: var(--shadow-lift);
+  color: var(--text-primary);
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--hairline-colour);
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+
+.menuLinkActive {
+  color: var(--signal-ink);
+}
+
+.menuList li:last-child .menuLink {
+  border-bottom: 0;
+}
+
+.menuCta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  max-width: var(--shell-max);
+  margin: var(--space-s) auto 0;
+  margin-inline: var(--gutter);
+  padding-inline: var(--space-l);
+  background: var(--product-black);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+/* --- Breakpoints ----------------------------------------------------------- */
+
+@media (min-width: 64rem) {
+  .desktopNav {
+    display: block;
+  }
+
+  .status {
+    display: inline-flex;
+  }
+
+  .cta {
+    display: inline-flex;
+  }
+
+  .menuButton {
+    display: none;
+  }
+}
+
+@media (min-width: 80rem) {
+  .navList {
+    gap: var(--space-2xs);
+  }
+}

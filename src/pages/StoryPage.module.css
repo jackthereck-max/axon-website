@@ -1,0 +1,217 @@
+.heroFigure {
+  margin: 0;
+  width: 100%;
+}
+
+.heroImage {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-lift);
+  object-fit: cover;
+}
+
+/* --- Chapters --------------------------------------------------------------- */
+
+.chapters {
+  position: relative;
+  padding-block: var(--section-y);
+  background: linear-gradient(to bottom, var(--background), var(--background-clean) 40%, var(--background));
+  overflow: hidden;
+}
+
+/* The drifting object behind the type. Decorative, low contrast, and the reason
+   this page is never a wall of paragraphs on a flat background. */
+.drift {
+  position: absolute;
+  top: 12%;
+  right: -6%;
+  width: min(38vw, 22rem);
+  opacity: 0.16;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.chaptersInner {
+  position: relative;
+  z-index: 1;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3xl);
+  max-width: 46rem;
+}
+
+.chapter {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.chapterMark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.85em;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.chapterNumber {
+  color: var(--signal-ink);
+}
+
+.chapterHeading {
+  margin-top: var(--space-s);
+  max-width: 20ch;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--text-primary);
+}
+
+.chapterBody {
+  margin-top: var(--space-m);
+  max-width: var(--measure);
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  line-height: var(--leading-loose);
+}
+
+.chapterBody > p + p {
+  margin-top: var(--space-m);
+}
+
+/* The one serif moment on the site: the founder's own register, used once. */
+.pull {
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  max-width: 22ch;
+  border-top: 1px solid var(--hairline-colour);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.figure {
+  margin: var(--space-l) 0 0;
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-lift);
+}
+
+/* --- Film ------------------------------------------------------------------- */
+
+.film {
+  background: var(--background-cool);
+}
+
+.filmInner {
+  display: grid;
+  gap: var(--space-l) var(--grid-gap);
+  align-items: center;
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+  background: var(--background-clean);
+  border: 1px solid var(--hairline-colour);
+  box-shadow: var(--shadow-soft);
+}
+
+/* A slate, not a fake poster. It never pretends to be a still from a film that
+   has not been shot. */
+.filmFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background:
+    radial-gradient(90% 120% at 78% 0%, rgb(159 188 200 / 0.18), transparent 60%),
+    linear-gradient(160deg, var(--graphite-soft), var(--product-black) 74%);
+}
+
+.filmBar {
+  display: block;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to top, transparent, var(--signal-light));
+  opacity: 0.55;
+}
+
+.filmBar:nth-child(1) {
+  height: 38%;
+}
+.filmBar:nth-child(2) {
+  height: 64%;
+}
+.filmBar:nth-child(3) {
+  height: 26%;
+}
+
+.filmCopy {
+  min-width: 0;
+}
+
+.filmStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--signal-ink);
+}
+
+.filmDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  flex-shrink: 0;
+}
+
+.filmHeading {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.filmBody {
+  margin-top: var(--space-2xs);
+  max-width: 46ch;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* --- Breakpoints ------------------------------------------------------------ */
+
+@media (min-width: 48rem) {
+  .filmInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--space-xl);
+  }
+}
+
+@media (min-width: 64rem) {
+  .list {
+    margin-left: clamp(0rem, 6vw, 6rem);
+  }
+
+  .drift {
+    width: min(30vw, 26rem);
+    opacity: 0.2;
+  }
+}

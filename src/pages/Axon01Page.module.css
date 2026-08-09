@@ -1,0 +1,220 @@
+.descriptor {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* --- What it is ------------------------------------------------------------- */
+
+.what {
+  background: var(--background);
+}
+
+.whatInner {
+  display: grid;
+  gap: var(--space-l) var(--grid-gap);
+  align-items: start;
+}
+
+.whatBody {
+  max-width: var(--measure);
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  line-height: var(--leading-loose);
+}
+
+.whatBody > p + p {
+  margin-top: var(--space-m);
+}
+
+/* --- Intention -------------------------------------------------------------- */
+
+.intention {
+  background: var(--background-clean);
+}
+
+.intentionInner {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gap);
+  align-items: start;
+}
+
+/* --- Dark theatre ----------------------------------------------------------- */
+
+.theatreInner {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gap);
+  align-items: center;
+}
+
+.theatreProduct {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.theatreCopy {
+  min-width: 0;
+}
+
+.theatreHeading {
+  max-width: 16ch;
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: #f4f6f6;
+}
+
+.theatreBody {
+  margin-top: var(--space-m);
+  max-width: 46ch;
+  color: var(--silver);
+  line-height: var(--leading-loose);
+}
+
+/* --- Texture ---------------------------------------------------------------- */
+
+.texture {
+  background: var(--background);
+  /* Anchored below the fixed header when the dark chapter scrolls to it. */
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.textureInner {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gap);
+  align-items: start;
+}
+
+/* --- Ingredients ------------------------------------------------------------ */
+
+.ingredients {
+  background: var(--background-cool);
+}
+
+.ingredientsInner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.promise {
+  margin-top: var(--space-m);
+  max-width: 22ch;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-display);
+  color: var(--text-primary);
+}
+
+.promiseBody {
+  margin-top: var(--space-m);
+  max-width: 52ch;
+  color: var(--text-secondary);
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-top: var(--space-2xs);
+  color: var(--accent-text);
+  font-size: var(--text-sm);
+  text-underline-offset: 0.3em;
+}
+
+/* --- Packaging -------------------------------------------------------------- */
+
+.packaging {
+  background: var(--background);
+}
+
+.packagingInner {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gap);
+  align-items: center;
+}
+
+.packagingCopy {
+  min-width: 0;
+}
+
+.packagingBody {
+  margin-top: var(--space-m);
+  max-width: var(--measure);
+  color: var(--text-secondary);
+}
+
+.packagingObject {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(80% 60% at 50% 16%, rgb(255 255 255 / 0.94), transparent 70%),
+    var(--background-cool);
+}
+
+/* --- Ritual ----------------------------------------------------------------- */
+
+.ritual {
+  padding-block: var(--section-y);
+  background: var(--background-clean);
+  border-top: 1px solid var(--hairline-colour);
+}
+
+.ritual > .shell:first-child {
+  margin-bottom: var(--space-l);
+}
+
+/* --- Status ----------------------------------------------------------------- */
+
+.status {
+  background: var(--background);
+}
+
+.statusInner {
+  display: grid;
+  gap: var(--space-l) var(--grid-gap);
+  align-items: start;
+}
+
+.statusBody {
+  display: grid;
+  gap: var(--space-m);
+  justify-items: start;
+  max-width: var(--measure);
+  color: var(--text-secondary);
+}
+
+/* --- Breakpoints ------------------------------------------------------------ */
+
+@media (min-width: 64rem) {
+  .whatInner,
+  .textureInner,
+  .statusInner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-2xl);
+  }
+
+  .intentionInner {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--space-2xl);
+  }
+
+  .theatreInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+
+  .packagingInner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.75fr);
+    gap: var(--space-2xl);
+  }
+}

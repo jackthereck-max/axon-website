@@ -1,47 +1,98 @@
 import { useEffect } from 'react';
-import { DevelopmentSection } from '../components/DevelopmentSection';
-import { EarlyAccessSection } from '../components/EarlyAccessSection';
-import { FaqSection } from '../components/FaqSection';
-import { Footer } from '../components/Footer';
-import { FormulationSection } from '../components/FormulationSection';
-import { FounderSection } from '../components/FounderSection';
+import { SiteFooter } from '../components/SiteFooter';
+import { SiteHeader } from '../components/SiteHeader';
 import { GrainOverlay } from '../components/GrainOverlay';
-import { Header } from '../components/Header';
-import { Hero } from '../components/Hero';
-import { ProductSection } from '../components/ProductSection';
-import { ProductTheatre } from '../components/ProductTheatre';
-import { RecognitionSection } from '../components/RecognitionSection';
-import { RitualSection } from '../components/RitualSection';
+import { Axon01Page } from '../pages/Axon01Page';
+import { DevelopmentPage } from '../pages/DevelopmentPage';
+import { EarlyAccessPage } from '../pages/EarlyAccessPage';
+import { FaqPage } from '../pages/FaqPage';
+import { HomePage } from '../pages/HomePage';
+import { LegalPage } from '../pages/LegalPage';
+import { NoteArticlePage } from '../pages/NoteArticlePage';
+import { NotFoundPage } from '../pages/NotFoundPage';
+import { NotesPage } from '../pages/NotesPage';
+import { StoryPage } from '../pages/StoryPage';
+import { ThankYouPage } from '../pages/ThankYouPage';
+import { privacy, terms } from '../content/axonContent';
+import { noteBySlug } from '../content/notes';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { startSmoothScroll, watchHashNavigation } from '../lib/motion';
+import { RouteAnnouncer } from '../router/RouteAnnouncer';
+import { Router } from '../router/Router';
+import { usePath } from '../router/context';
+import { NOTE_ROUTE_PREFIX, routeMeta } from '../router/routes';
+import { startSmoothScroll } from '../lib/motion';
 
 /**
- * AXON, one scrolling page.
+ * AXON.
  *
- * The rhythm, in order: light clarity, human story, laboratory precision, dark
- * product drama, light simplicity. The visitor should never scroll half a
- * viewport without either learning something or watching something change.
+ * Eleven routes plus one article route, each prerendered to its own static HTML
+ * file at build time and then taken over by the client router. That means every
+ * URL is a real file Netlify can serve directly and Netlify's form detector can
+ * scan, and navigation between them is still instant and animated once the
+ * bundle has loaded.
  *
- *   1  Hero              light   the product, the promise, the signup
- *   2  Recognition       light   the shelf they already own, clearing
- *   3  Founder           light   why this exists, at full size
- *   4  Formulation loop  cool    what is actually happening right now
- *   5  Product theatre   dark    the object, alone, lit
- *   6  The brief         light   what the product is being developed to do
- *   7  The routine       white   three words
- *   8  Progress          light   where development honestly is
- *   9  Early access      dark    the ask
- *  10  FAQ and footer    light   the rest
- *
- * There is no page-load gate. The hero, its copy and the email field are in the
- * served HTML and are usable before a single line of our JavaScript runs.
+ * Pages are not code-split. They are almost entirely markup, the whole app is
+ * around 25 KB gzipped, and splitting would mean a network round trip on every
+ * route change plus a lazy boundary to reconcile against prerendered HTML. One
+ * cached bundle that makes every subsequent navigation instant is the better
+ * trade at this size. The motion stack is a different matter and is still
+ * dynamically imported.
  */
-export default function App() {
+
+interface ResolvedPage {
+  element: React.ReactNode;
+  title: string;
+}
+
+function resolve(path: string, reducedMotion: boolean): ResolvedPage {
+  const meta = routeMeta(path);
+
+  if (path.startsWith(NOTE_ROUTE_PREFIX)) {
+    const note = noteBySlug(path.slice(NOTE_ROUTE_PREFIX.length));
+    if (note) {
+      return {
+        element: <NoteArticlePage note={note} reducedMotion={reducedMotion} />,
+        title: `${note.title} | AXON notes`,
+      };
+    }
+  }
+
+  const title = meta?.title ?? 'Page not found | AXON';
+
+  switch (path) {
+    case '/':
+      return { element: <HomePage reducedMotion={reducedMotion} />, title };
+    case '/axon-01':
+      return { element: <Axon01Page reducedMotion={reducedMotion} />, title };
+    case '/story':
+      return { element: <StoryPage reducedMotion={reducedMotion} />, title };
+    case '/development':
+      return { element: <DevelopmentPage reducedMotion={reducedMotion} />, title };
+    case '/notes':
+      return { element: <NotesPage reducedMotion={reducedMotion} />, title };
+    case '/early-access':
+      return { element: <EarlyAccessPage reducedMotion={reducedMotion} />, title };
+    case '/faq':
+      return { element: <FaqPage reducedMotion={reducedMotion} />, title };
+    case '/thank-you':
+      return { element: <ThankYouPage reducedMotion={reducedMotion} />, title };
+    case '/privacy':
+      return { element: <LegalPage document={privacy} reducedMotion={reducedMotion} />, title };
+    case '/terms':
+      return { element: <LegalPage document={terms} reducedMotion={reducedMotion} />, title };
+    default:
+      return { element: <NotFoundPage />, title };
+  }
+}
+
+function Shell() {
+  const path = usePath();
   const reducedMotion = useReducedMotion();
+  const { element, title } = resolve(path, reducedMotion);
 
   // Smooth scroll is an enhancement and nothing depends on it. Under reduced
-  // motion Lenis is never started at all, so the browser's own scrolling is
-  // left completely alone.
+  // motion Lenis is never started, so the browser's own scrolling is left
+  // completely alone.
   useEffect(() => {
     if (reducedMotion) return;
 
@@ -59,11 +110,6 @@ export default function App() {
     };
   }, [reducedMotion]);
 
-  // Hash URLs, the back button and forward button. Registered whether or not
-  // smooth scroll is running, because the fixed header still has to be cleared
-  // when it is not.
-  useEffect(watchHashNavigation, []);
-
   return (
     <>
       <a className="skip-link" href="#main">
@@ -71,22 +117,22 @@ export default function App() {
       </a>
 
       <GrainOverlay />
-      <Header />
+      <RouteAnnouncer title={title} />
+      <SiteHeader />
 
-      <main id="main">
-        <Hero />
-        <RecognitionSection reducedMotion={reducedMotion} />
-        <FounderSection reducedMotion={reducedMotion} />
-        <FormulationSection reducedMotion={reducedMotion} />
-        <ProductTheatre reducedMotion={reducedMotion} />
-        <ProductSection reducedMotion={reducedMotion} />
-        <RitualSection reducedMotion={reducedMotion} />
-        <DevelopmentSection reducedMotion={reducedMotion} />
-        <EarlyAccessSection reducedMotion={reducedMotion} />
-        <FaqSection reducedMotion={reducedMotion} />
+      <main id="main" key={path}>
+        {element}
       </main>
 
-      <Footer />
+      <SiteFooter />
     </>
+  );
+}
+
+export default function App({ path }: { path: string }) {
+  return (
+    <Router initialPath={path}>
+      <Shell />
+    </Router>
   );
 }
