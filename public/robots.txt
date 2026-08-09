@@ -1,0 +1,9 @@
+# AXON is pre-launch and deliberately not indexed yet.
+# TODO: at launch, replace the two lines below with "Allow: /" and remove the
+# noindex meta tag (set VITE_NOINDEX=false). See the pre-launch checklist in
+# README.md.
+
+User-agent: *
+Disallow: /
+
+Sitemap: https://axon-skincare.netlify.app/sitemap.xml

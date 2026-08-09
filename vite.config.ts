@@ -1,5 +1,8 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+
+const page = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 
 /**
  * Search engine visibility is off unless it is explicitly turned on.
@@ -33,6 +36,15 @@ export default defineConfig({
   build: {
     target: 'es2022',
     rollupOptions: {
+      // The homepage is the React app. The rest are plain HTML pages that only
+      // need the shared stylesheet, so they carry no framework at all.
+      input: {
+        index: page('index.html'),
+        privacy: page('privacy.html'),
+        terms: page('terms.html'),
+        thankYou: page('thank-you.html'),
+        notFound: page('404.html'),
+      },
       output: {
         // The motion stack is dynamically imported and must stay out of the
         // first paint. React is claimed first and at a higher priority so it

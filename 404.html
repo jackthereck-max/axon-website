@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | AXON</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#14110f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/pages/page.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg class="grain" aria-hidden="true" focusable="false">
+      <filter id="axon-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#axon-grain)" />
+    </svg>
+
+    <header class="page-header">
+      <div class="shell page-header-bar">
+        <a class="page-wordmark" href="/" aria-label="AXON, home">AXON</a>
+        <a class="page-back" href="/">Back to the site</a>
+      </div>
+    </header>
+
+    <main class="page-main centred" id="main">
+      <div class="shell">
+        <div class="centred-inner">
+          <p class="error-code" aria-hidden="true">404</p>
+          <h1 class="page-title">There is no step three here either.</h1>
+          <p class="page-lede">
+            That page does not exist. It may have moved, or the link may have been mistyped. The
+            site is one page, so everything is back this way.
+          </p>
+
+          <p class="error-action"><a class="btn btn-primary" href="/">Back to the site</a></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <div class="shell page-footer-inner">
+        <p>&copy; 2026 AXON. All rights reserved.</p>
+        <nav class="page-footer-links" aria-label="Legal">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/">Home</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
