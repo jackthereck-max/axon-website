@@ -349,8 +349,11 @@ export const footer = {
     status: 'confirmed',
     note: 'Origin language gate. Never say Australian made.',
   }),
-  /** Client to supply the real handle and URL. */
-  instagram: { label: 'Instagram', href: null, placeholder: '[INSTAGRAM URL]' },
+  instagram: {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/axonkosmetica/',
+    placeholder: '[INSTAGRAM URL]',
+  },
   links: [
     { label: 'Privacy', href: null },
     { label: 'Terms', href: null },
