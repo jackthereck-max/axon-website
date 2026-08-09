@@ -1,149 +1,123 @@
-# Content to be supplied
+# Content and assets still to be supplied
 
-Everything on the AXON site that is still a placeholder, what is needed, and
-why. Each item appears on the site as visibly marked provisional text, so
-nothing here can be mistaken for finished copy by a visitor or by a reviewer.
+Everything the AXON site needs from the client, what it is for, and what
+currently stands in its place.
 
-**Why so many gaps are deliberate.** This site was built to a rule: no invented
-ingredients, INCI data, test results, testimonials, review counts, press quotes,
-certifications, signup numbers, prices, launch dates or founder biography. Where
-a real fact was needed and unknown, a placeholder went in instead of a
-plausible-sounding guess. Under Australian Consumer Law a claim that turns out
+**Read this first.** The site no longer renders placeholders. An earlier build
+printed internal instructions to visitors (`{{PLACEHOLDER: client to supply...}}`
+and `<span class="placeholder">` blocks in the legal pages). That is gone. Where
+a fact is not confirmed, the site now does one of exactly two things:
+
+1. leaves the element out entirely, or
+2. says in consumer-facing language that it will be shared when confirmed.
+
+This file is the only place the gaps are recorded. It is a repository file and
+is never rendered or deployed.
+
+**Why the gaps are deliberate.** No invented ingredients, INCI data, test
+results, testimonials, review counts, press quotes, certifications, signup
+numbers, prices, launch dates, sample numbers, laboratory names or founder
+biography appear anywhere. Under Australian Consumer Law a claim that turns out
 not to be true is misleading conduct whether or not anyone meant it, and for a
 cosmetic the TGA line makes some wrong words a registration problem rather than
-a copy problem. A visible gap is cheap. A wrong claim is not.
-
-Where placeholders live: `src/content/axonContent.ts` for the homepage (search
-for `P(`), and inline `<span class="placeholder">` in `privacy.html` and
-`terms.html`.
+a copy problem. An honest "not confirmed yet" is cheap. A wrong claim is not.
 
 ---
 
 ## 1. Blocking, before a single real email address is collected
 
-These are legal and privacy gates, not copy polish.
+Legal and privacy gates, not copy polish.
 
-| # | What is needed | Where | Why it blocks |
-|---|---|---|---|
-| 1.1 | Registered legal entity name, ABN or ACN, registered address | `privacy.html`, `terms.html` | A privacy policy that does not name the entity collecting the data is not a privacy policy. |
-| 1.2 | Contact email address for privacy requests | `privacy.html` (3 places), `terms.html` | The Australian Privacy Principles give people a right to access, correct and delete their data. They need a route to ask. |
-| 1.3 | The form and email platform actually in use, and the country its servers are in | `privacy.html` | Netlify Forms stores submissions in the US. Offshore storage of personal information has to be disclosed. |
-| 1.4 | Retention period for email addresses | `privacy.html` | "We keep it forever" is not an acceptable default. |
-| 1.5 | Response window for privacy requests | `privacy.html` | Usually 30 days. Confirm what the business will actually commit to. |
-| 1.6 | Liability position | `terms.html` | Must be drafted by a lawyer. It **must not** try to exclude the Australian Consumer Law consumer guarantees, because they cannot be excluded and attempting it is itself a breach. |
-| 1.7 | Governing state or territory | `terms.html` | Standard, but it has to be the real one. |
-| 1.8 | Approval dates for both documents | `privacy.html`, `terms.html` | |
-| 1.9 | **Full legal review of both documents** | `privacy.html`, `terms.html` | Both carry a visible "draft, awaiting legal review" banner. Remove it only once a lawyer has signed off. |
-
----
-
-## 2. Product and formulation
-
-| # | What is needed | Where | Notes |
-|---|---|---|---|
-| 2.1 | What the formulation is free from, e.g. fragrance, essential oils | Product section, "What we left out" | Only list exclusions true of the **final** formulation. This is the single most-read line for a sensitive-skin buyer. |
-| 2.2 | The full INCI list with a plain-English purpose for each ingredient | Product section, ingredient table (5 placeholder rows) | The table component is built and styled. It needs data, not code. **Do not populate it with plausible cosmetic ingredients as a demo** — an invented INCI list is a fabricated factual claim and a labelling compliance risk. Add or remove rows freely; the component takes any number. |
-| 2.3 | The fragrance position | FAQ, "Will it be fragrance-free?" | Needs a definite yes or no before launch. Same fact as 2.1, asked the way customers ask it. |
-| 2.4 | Price or price range | FAQ, "How much will it cost?" | Do not publish a number until confirmed, and remember the early-access list has been promised founding-member pricing. |
-| 2.5 | Animal testing position | FAQ, and trust row | Australia's Industrial Chemicals Act bans the use of new animal test data for cosmetic ingredients, so this can very likely be answered plainly. Confirm it holds across the whole supply chain before publishing it as a trust signal. |
-| 2.6 | Where the product is manufactured and filled | Trust row, "Made in Australia" | Country-of-origin claims are specifically enforced by the ACCC. "Made in Australia" has a legal test. If the formulation is manufactured elsewhere and only filled here, the wording has to change. |
+| #   | What is needed                                                            | Where                          | Why it blocks                                                                                                                                             |
+| --- | ------------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.1 | Registered legal entity name, ABN or ACN, registered address              | `privacy.html`, `terms.html`   | A privacy policy that does not name the entity collecting the data is not a privacy policy. The pages currently say these details will be published before launch. |
+| 1.2 | Contact email address for privacy requests                               | `privacy.html` (3 places), `terms.html` | The Australian Privacy Principles give people a right to access, correct and delete their data. They need a route to ask.                            |
+| 1.3 | Confirmation of the email platform, if one is added                      | `privacy.html`                 | The policy currently names Netlify Forms and discloses US storage, which is accurate today. Naming a platform such as Kit or Klaviyo must happen before it receives an address. |
+| 1.4 | Retention period for email addresses                                     | `privacy.html`                 | "Until you unsubscribe" is stated. A fixed maximum should be set.                                                                                          |
+| 1.5 | Response window for privacy requests                                     | `privacy.html`                 | Usually 30 days. Confirm what the business will actually commit to.                                                                                        |
+| 1.6 | Full liability clause                                                     | `terms.html`                   | Must be drafted by a lawyer. It **must not** try to exclude the Australian Consumer Law consumer guarantees, because they cannot be excluded and attempting it is itself a breach. The page currently carries a holding clause that preserves them. |
+| 1.7 | Governing state or territory                                             | `terms.html`                   | Standard, but it has to be the real one.                                                                                                                    |
+| 1.8 | Approval dates for both documents                                        | `privacy.html`, `terms.html`   |                                                                                                                                                              |
+| 1.9 | **Full legal review of both documents**                                  | `privacy.html`, `terms.html`   | Both carry a visible "draft" banner written in consumer-facing language. Remove it only once a lawyer has signed off.                                        |
 
 ---
 
-## 3. The founder
+## 2. The founder
 
-Nothing in this section has been written. A founder's motivation is the one
-thing on a site like this that cannot be drafted for them, and inventing a
-biography would be both a fabrication and, for a skincare brand, a credibility
-risk if it were ever contradicted.
+This is the single highest-value gap on the site. The founder story is now the
+third section on the page and is presented at full scale.
 
-| # | What is needed | Where |
-|---|---|---|
-| 3.1 | Founder's name | Founder section |
-| 3.2 | Founder's role or one-line description | Founder section |
-| 3.3 | Pull quote: one short line, in their own words, on why they started AXON | Founder section, set large in the display serif |
-| 3.4 | Story paragraph 1: what they were dealing with, what was frustrating about existing routines | Founder section |
-| 3.5 | Story paragraph 2: what they decided to make instead, and why one step | Founder section |
-
-**Compliance note on 3.4 and 3.5.** The founder story is the easiest place on
-the site to accidentally cross the cosmetic/therapeutic line. Describing a
-diagnosed skin condition the product helped with turns AXON into a therapeutic
-good requiring ARTG registration. Keep the story to what the product does
-cosmetically: moisturises, hydrates, feels comfortable. If the founder has a
-medical background, a title is not evidence and must not be used as if it were.
+| #   | What is needed                          | Where                        | What stands in its place today                                                                                                                                                                     |
+| --- | --------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.1 | **The founder photograph**              | `src/components/FounderSection.tsx`, `founder.portrait.src` | A designed graphite plate carrying three true facts about him, captioned "Founder portrait to come." No stock photograph, no silhouette, no empty image box. Set `src` and `alt` and it drops straight into the same 4:5 frame. |
+| 2.2 | Approval of the founder narrative       | `src/content/axonContent.ts`, `founder.body` | Written from the brief supplied. It describes his experience before AXON and never presents it as evidence about the product. It must be read and approved by him before this goes public.        |
+| 2.3 | An approved direct quote                | `founder.pull`               | The line currently set in the serif is a paraphrase, deliberately **not** in quotation marks. If he approves a sentence in his own words, use it and add the quotation marks.                        |
+| 2.4 | His name and how he wants to be credited | Founder section              | The site currently says "the founder" and "a doctor". No name is invented. Note: do not describe him as a dermatologist unless that is his actual specialty.                                        |
+| 2.5 | The founder film                        | `founder.film.src`           | The section shows a designed slate and the honest status "Founder film in production". There is no fake play button. Drop in a file and poster and this becomes a click-to-play player with captions. |
 
 ---
 
-## 4. Development timeline
+## 3. Product and formulation
 
-The timeline component takes a status of `complete`, `in-progress` or
-`upcoming` per milestone and is already wired. It needs real dates and notes.
-
-| # | What is needed | Where |
-|---|---|---|
-| 4.1 | Date the concept stage completed | Process, "Concept" |
-| 4.2 | Date the formulation brief completed | Process, "Formulation brief" |
-| 4.3 | Date lab samples started, plus a short note on where sample development stands | Process, "Lab samples" (currently the in-progress stage) |
-| 4.4 | Expected date or quarter for stability testing | Process, "Stability testing" |
-| 4.5 | Expected date or quarter for packaging, plus a note on decisions still open | Process, "Packaging" |
-| 4.6 | Expected launch window | Process, "Launch" |
-
-Do not publish a specific launch date until it is certain. A missed date on a
-build-in-public page is more damaging than no date, and the whole positioning
-rests on being straight about where things are.
+| #   | What is needed                                        | Where                                     | Notes                                                                                                                                                                     |
+| --- | ----------------------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.1 | The full INCI list with a plain-English purpose        | Section 6, "The brief"                    | The site currently promises: "Every ingredient will be published in plain English when the formula is final." There is **no ingredient table on the page**, empty or otherwise. Build it when there is data. **Never** populate it with plausible-sounding ingredients as a demo. |
+| 3.2 | What the formulation is free from                      | Section 6                                 | Only list exclusions true of the **final** formulation. This is the single most-read line for a sensitive-skin buyer. The reference images say "fragrance free"; that is **not** confirmed and does not appear anywhere on the site. |
+| 3.3 | Texture and finish, once settled                       | Section 6, point 04                       | Currently promised rather than described.                                                                                                                                   |
+| 3.4 | Price or price range                                   | Not on the site                           | No price and no "founding-member pricing" is promised anywhere. Add only when confirmed.                                                                                     |
+| 3.5 | Animal testing position                                | Not on the site                           | Australia's Industrial Chemicals Act bans the use of new animal test data for cosmetic ingredients, so this can very likely be answered plainly. Confirm it holds across the whole supply chain before publishing it as a trust signal. |
+| 3.6 | Where the product is manufactured and filled           | Not on the site                           | Country-of-origin claims are specifically enforced by the ACCC. "Made in Australia" has a legal test. If the formulation is made elsewhere and only filled here, the wording has to change. |
+| 3.7 | Fill volume                                            | Product visual                            | The pack carries no volume. The reference images say 30 mL; that is not confirmed, so it is not shown.                                                                       |
+| 3.8 | Launch window                                          | FAQ                                       | The FAQ says information will be shared when it is certain. Do not publish a provisional date.                                                                              |
 
 ---
 
-## 5. The early-access offer
+## 4. Photography and assets
 
-| # | What is needed | Where | Notes |
-|---|---|---|---|
-| 5.1 | The exact founding-member offer | Early access, benefit 02, and `terms.html` | A discount? A fixed price? Limited quantity or time? An offer that is not honoured exactly as advertised is misleading conduct. |
-| 5.2 | Signup count, **only when real** | Early access | The slot is built and renders nothing while `earlyAccess.signupCount` is `null`. Set it to a real number and it appears. Leave it null rather than estimating. Fabricated social proof is both a legal risk and, on a list this size, obvious. |
-
----
-
-## 6. Assets
-
-| # | Asset | Where it goes | What happens without it today |
-|---|---|---|---|
-| 6.1 | Product photography | `public/media/`, swapped into `src/components/ProductVisual.tsx` | A CSS-illustrated bottle renders. The swap point is documented in the component: replace the contents of `.stage` with a `<picture>` and keep the wrapper, ground shadow and float class. Nothing else changes. |
-| 6.2 | Founder portrait, 4:5, min 1600x2000, plus alt text | `public/media/`, swapped into `src/components/FounderSection.tsx` | A marked placeholder frame renders with a caption saying the portrait is to be commissioned. |
-| 6.3 | Founder story film (mp4 + webm), poster frame, and WebVTT captions | `public/media/`, set the paths in `FILM` at the top of `src/components/FounderFilm.tsx` | A "film not yet shot" panel renders. Set the paths and it becomes a click-to-play player with captions. Autoplay is never used, and the video element is not created until the visitor presses play. |
-| 6.4 | Open Graph share image, 1200x630, under 300 KB | `public/media/og-axon.png` | The meta tag points at a path that does not resolve yet, so link previews show no image. Must not imply the product is on sale. |
-| 6.5 | Film runtime | `src/content/axonContent.ts`, `founder.film.duration` | Only shown once a film exists. |
+| #   | What is needed                     | Where                                          | Notes                                                                                                                                                                                       |
+| --- | ---------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4.1 | Product photography                | `src/components/ProductVisual.tsx`             | The pack is drawn in SVG: matte black, silver rim light, crisp white AXON lettering, grounded contact shadow, lit separately for light and dark sections. The swap point is documented at the top of the file: replace the `<svg>` with a `<picture>` and nothing else changes. |
+| 4.2 | Confirmation of the packaging      | Same                                           | The site states in two places that the pack shown is a design study and the final packaging is not decided.                                                                                   |
+| 4.3 | Social share image                 | `public/media/og-axon.png`, 1200x630            | Referenced by `index.html`. The file does not exist yet, so link previews currently show no image.                                                                                            |
+| 4.4 | Production domain                  | `index.html`, `public/sitemap.xml`, `public/robots.txt`, `meta.siteUrl` | Everything currently points at `axon-skincare.netlify.app`.                                                                          |
 
 ---
 
-## 7. Before launch: technical switches
+## 5. Deliberately not built
 
-| # | What to change | Where |
-|---|---|---|
-| 7.1 | Remove `noindex, nofollow` | Build with `VITE_NOINDEX=false`. The meta tag is injected by `vite.config.ts`. |
-| 7.2 | Change `robots.txt` from `Disallow: /` to `Allow: /` | `public/robots.txt` |
-| 7.3 | Replace the placeholder domain everywhere | `index.html` (canonical, OG, Twitter, JSON-LD), `public/sitemap.xml`, `public/robots.txt`, and `meta.siteUrl` in `src/content/axonContent.ts`. Currently `https://axon-skincare.netlify.app`. |
-| 7.4 | Connect a real email platform | The forms post to Netlify Forms, which collects addresses but sends nothing. Before launch, connect Kit, Klaviyo or similar so the list can actually be emailed, and so unsubscribe works as the privacy policy promises. |
-| 7.5 | Persistent referral tracking | `/thank-you` generates a `?ref=` link and the share UI is fully wired, but nothing is stored. Attributing a signup to whoever shared the link needs a backend: the email platform's own referral feature, or a service like SparkLoop or GrowSurf. Until then the link works but the credit does not. |
-| 7.6 | Add `Offer` structured data | `index.html` JSON-LD currently describes `Organization` and `Product` only. Price and availability are deliberately absent because they do not exist. Add them when they do. |
+Recorded so nobody adds them back by accident.
+
+- **Referral tracking.** `/thank-you` has a working copy-and-share block, but it shares a plain link. An earlier version generated a `?ref=` code and stored it in `localStorage`; it was removed because nothing could ever attribute a signup to it, and a link that looks tracked while tracking nothing is a claim the site cannot support. Real attribution needs an email platform or referral service behind the form first.
+- **Signup counts, countdowns, testimonials, review counts.** No verified numbers exist. Fabricated social proof is misleading conduct.
+- **An ingredient table with blank rows.** A table of blanks tells the visitor nothing except that the site is unfinished.
+- **Sample numbers, laboratory names, round dates.** The formulation section describes the loop truthfully without inventing instrumentation.
 
 ---
 
-## 8. Words that must never appear
+## 6. Compliance rules to hold to
 
-Kept here so they are not quietly reintroduced by a future copy edit. AXON is a
-cosmetic. Any of these turns it into a therapeutic good requiring ARTG
-registration, or attracts ACCC greenwashing enforcement.
+Banned everywhere in public copy: repairs, heals, treats, restores the skin
+barrier, anti-inflammatory, reduces redness, regenerates, regeneration, night
+repair, treats eczema / psoriasis / dermatitis / acne, clinically proven,
+dermatologist recommended, dermatologist tested, medical grade, therapeutic.
 
-**Therapeutic claims — banned:** repairs, heals, treats, restores the skin
-barrier, anti-inflammatory, reduces redness, reduces inflammation, regenerates
-skin cells, treats eczema, treats psoriasis, treats dermatitis, treats acne,
-clinically proven, dermatologist recommended.
+Also banned without substantiation, under ACCC greenwashing enforcement: clean,
+green, eco-friendly, sustainable.
 
-**Unsubstantiated sustainability — banned:** clean, green, eco-friendly,
-sustainable, and anything similar, unless it is specific and substantiated.
+The founder being a doctor is biography. It is never used as evidence that the
+product works, and no white-coat or clinical imagery appears anywhere.
 
-**Allowed:** moisturise, hydrate, cleanse, protect, keep skin in good condition,
-smooth the appearance of, helps skin look or feel, soften, comfort.
+Australian English. No em dashes or en dashes in public copy.
 
-The full rule set is documented at the top of `src/content/axonContent.ts`,
-which is where every public sentence on the homepage lives.
+---
+
+## 7. Before launch
+
+- [ ] Legal review of `privacy.html` and `terms.html`, then remove both draft banners
+- [ ] Founder photograph in, `founder.portrait.src` set
+- [ ] Founder narrative approved by the founder
+- [ ] Real production domain across `index.html`, `sitemap.xml`, `robots.txt` and `meta.siteUrl`
+- [ ] `public/media/og-axon.png` added
+- [ ] Build with `VITE_NOINDEX=false` to lift the pre-launch `noindex, nofollow`
+- [ ] Confirm the Netlify form named `early-access` is receiving submissions
+- [ ] Re-run Lighthouse on the production URL

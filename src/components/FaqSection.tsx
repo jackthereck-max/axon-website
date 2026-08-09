@@ -1,5 +1,4 @@
 import { useId, useRef, useState } from 'react';
-import { Placeholder } from './Placeholder';
 import { faq } from '../content/axonContent';
 import { useIsHydrated } from '../hooks/useIsHydrated';
 import { useReveal } from '../hooks/useReveal';
@@ -41,7 +40,7 @@ export function FaqSection({ reducedMotion }: Props) {
   };
 
   return (
-    <section id="faq" className={`section ${styles.section}`} ref={rootRef}>
+    <section id="faq" className={`section ${styles.section}`} data-tone="light" ref={rootRef}>
       <div className="shell">
         <div className={styles.layout}>
           <header className={styles.head}>
@@ -87,9 +86,7 @@ export function FaqSection({ reducedMotion }: Props) {
                     aria-labelledby={triggerId}
                     hidden={!open}
                   >
-                    <p className={styles.answer}>
-                      <Placeholder value={item.a} />
-                    </p>
+                    <p className={styles.answer}>{item.a}</p>
                   </div>
                 </li>
               );

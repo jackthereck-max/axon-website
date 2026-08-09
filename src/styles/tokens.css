@@ -1,86 +1,109 @@
 /* AXON design tokens.
-   Warm apothecary dark. Every colour, size, space and easing used anywhere on
-   the site is declared here. Components reference these names, never raw values.
 
-   Contrast, measured against the two surfaces (WCAG 2.1, 4.5:1 body / 3:1 large
-   and UI):
+   The environment is light. The product is black. That contrast is the whole
+   visual idea: a matte-black block bottle photographed against luminous
+   off-white, with two deliberate dark rooms along the way for product theatre.
 
-     --text on --base            16.45:1
-     --text on --surface         15.43:1
-     --text-muted on --base       7.13:1
-     --text-muted on --surface    6.69:1
-     --accent on --base           5.54:1
-     --accent on --surface        5.20:1
-     --base on --accent           5.54:1   filled buttons: ink label on clay
+   Every colour, size, space and easing used anywhere on the site is declared
+   here. Components reference these names, never raw values.
 
-   The one pair that fails is --text on --accent (2.97:1). Never put the warm
-   off-white on the clay. Filled controls use --base for their label. */
+   Contrast, measured (WCAG 2.1, 4.5:1 body / 3:1 large and UI):
+
+     --text on --background            15.8:1
+     --text on --background-clean      17.4:1
+     --text-secondary on --background   5.1:1
+     --signal-ink on --background       4.9:1
+     --text on --product-black         17.2:1   (dark sections invert below)
+
+   The raw --signal (#718D99) is a 2.6:1 mineral blue. It is a surface and
+   indicator colour only. Anything that carries meaning as text uses
+   --signal-ink. */
 
 :root {
   /* --- Palette ----------------------------------------------------------- */
-  --base: #14110f;
-  --surface: #1c1815;
-  /* One step above surface, for insets inside an already-elevated card. */
-  --surface-high: #241f1b;
-  --text: #f4efe9;
-  --text-muted: #a79e94;
-  --accent: #c4785c;
-  /* Clay at reduced intensity, for large fills and washes that carry no text. */
-  --accent-quiet: rgb(196 120 92 / 0.14);
-  --accent-hover: #d38a6d;
+  --background: #f6f7f5;
+  --background-clean: #ffffff;
+  --background-cool: #ecefee;
+  --surface-glass: rgb(255 255 255 / 0.72);
 
-  --hairline: rgb(244 239 233 / 0.1);
-  --hairline-strong: rgb(244 239 233 / 0.22);
+  --product-black: #050505;
+  --graphite: #17191a;
+  --graphite-soft: #24282a;
 
-  /* Status, used by the development timeline only. Hue carries no meaning on
-     its own here: each state also carries a text label. */
-  --status-done: #8a9a7b;
-  --status-active: var(--accent);
-  --status-upcoming: var(--text-muted);
+  --text-primary: #121415;
+  --text-secondary: #62686b;
+  --silver: #aeb4b6;
+  --hairline-colour: rgb(18 20 21 / 0.12);
+
+  --signal: #718d99;
+  /* The signal blue darkened until it can legally carry text on light. */
+  --signal-ink: #3f5a66;
+  /* And lifted until it can carry text on the dark rooms. */
+  --signal-light: #9fbcc8;
+  --signal-wash: rgb(113 141 153 / 0.12);
+
+  /* --- Semantic: light environment (default) ----------------------------- */
+  --base: var(--background);
+  --surface: var(--background-clean);
+  --surface-sunken: var(--background-cool);
+  --text: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --accent: var(--signal);
+  --accent-text: var(--signal-ink);
+  --hairline: var(--hairline-colour);
+  --hairline-strong: rgb(18 20 21 / 0.24);
+  /* The tone the product visual is lit for in this environment. */
+  --product-tone: light;
 
   /* --- Typography -------------------------------------------------------- */
-  /* The Fallback families are metric-matched re-cuts of local system fonts,
+  /* Inter carries the site: headlines, body, navigation, forms. Fraunces is
+     held back for the founder's own voice, where a serif earns its place.
+     The Fallback families are metric-matched re-cuts of local system fonts,
      defined in fonts.css. They must come immediately after the web font so the
      text that paints before the swap occupies the same space. */
-  --font-display:
-    'Fraunces Variable', 'Fraunces Fallback', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-body:
+  --font-sans:
     'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     Helvetica, Arial, sans-serif;
+  --font-serif:
+    'Fraunces Variable', 'Fraunces Fallback', ui-serif, Georgia, 'Times New Roman', serif;
+  /* Laboratory annotations, version markers, status. No download: this is
+     whatever monospace the machine already has. */
+  --font-mono:
+    ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
 
   /* Fluid scale, 360px to 1440px viewport. */
+  --text-2xs: clamp(0.6875rem, 0.67rem + 0.07vw, 0.75rem);
   --text-xs: clamp(0.75rem, 0.73rem + 0.09vw, 0.8125rem);
   --text-sm: clamp(0.8125rem, 0.79rem + 0.13vw, 0.9375rem);
   --text-base: clamp(1rem, 0.97rem + 0.16vw, 1.125rem);
   --text-lg: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
-  --text-xl: clamp(1.375rem, 1.24rem + 0.6vw, 1.75rem);
-  --text-2xl: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
-  --text-3xl: clamp(2.25rem, 1.8rem + 2vw, 3.75rem);
-  --text-display: clamp(2.75rem, 7vw, 6rem);
+  --text-xl: clamp(1.3125rem, 1.2rem + 0.55vw, 1.625rem);
+  --text-2xl: clamp(1.625rem, 1.4rem + 1vw, 2.375rem);
+  --text-3xl: clamp(2rem, 1.6rem + 1.8vw, 3.375rem);
+  --text-display: clamp(2.5rem, 1.5rem + 4.4vw, 5.25rem);
 
-  --leading-display: 0.98;
-  --leading-tight: 1.1;
-  --leading-snug: 1.25;
+  --leading-display: 1;
+  --leading-tight: 1.08;
+  --leading-snug: 1.24;
   --leading-body: 1.6;
-  --leading-loose: 1.75;
+  --leading-loose: 1.72;
 
-  --tracking-display: -0.03em;
-  --tracking-tight: -0.015em;
+  --tracking-display: -0.034em;
+  --tracking-tight: -0.018em;
   --tracking-normal: 0;
-  --tracking-wide: 0.06em;
-  --tracking-caps: 0.14em;
-  --tracking-wordmark: 0.24em;
+  --tracking-wide: 0.04em;
+  --tracking-caps: 0.13em;
+  --tracking-mono: 0.08em;
+  --tracking-wordmark: 0.2em;
 
-  --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+  --weight-bold: 700;
 
-  /* Fraunces variable axes. Large display sizes take a low weight and a high
-     optical size, which is where the brand character lives. */
-  --fraunces-display: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
-  --fraunces-heading: 'opsz' 72, 'SOFT' 0, 'WONK' 1;
-  --fraunces-small: 'opsz' 24, 'SOFT' 0, 'WONK' 0;
+  /* Fraunces variable axes, for the founder voice only. */
+  --fraunces-quote: 'opsz' 96, 'SOFT' 20, 'WONK' 1;
 
   /* --- Space ------------------------------------------------------------- */
   --space-3xs: 0.25rem;
@@ -92,22 +115,24 @@
   --space-xl: 3.5rem;
   --space-2xl: 5rem;
   --space-3xl: 7.5rem;
-  /* Big vertical rhythm: 96px at 360px wide, 176px from 1440px up. */
-  --section-y: clamp(6rem, 3.6rem + 10.7vw, 11rem);
+  /* Tighter than the previous build on purpose. Empty scroll was the loudest
+     complaint about it: 80px at 360px wide, 128px from 1440px up. */
+  --section-y: clamp(5rem, 3.6rem + 6vw, 8rem);
 
   /* --- Layout ------------------------------------------------------------ */
-  --shell-max: 80rem; /* 1280px */
+  --shell-max: 82.5rem; /* 1320px */
   --gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);
   --grid-columns: 12;
   --grid-gap: clamp(1.25rem, 0.9rem + 1.6vw, 2.5rem);
-  --measure: 62ch;
-  --measure-tight: 46ch;
+  --measure: 60ch;
+  --measure-tight: 44ch;
 
   --radius-s: 3px;
-  --radius-m: 6px;
-  --radius-l: 14px;
+  --radius-m: 8px;
+  --radius-l: 18px;
   --radius-pill: 999px;
   --tap: 44px;
+  --header-h: 4.5rem;
 
   /* --- Motion ------------------------------------------------------------ */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -116,11 +141,12 @@
   --dur-fast: 160ms;
   --dur-base: 280ms;
   --dur-slow: 520ms;
-  --dur-reveal: 600ms;
+  --dur-reveal: 620ms;
 
   /* --- Elevation --------------------------------------------------------- */
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px rgb(0 0 0 / 0.25);
-  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.35), 0 22px 60px rgb(0 0 0 / 0.4);
+  --shadow-soft: 0 1px 2px rgb(18 20 21 / 0.05), 0 10px 30px rgb(18 20 21 / 0.06);
+  --shadow-lift: 0 2px 6px rgb(18 20 21 / 0.06), 0 22px 60px rgb(18 20 21 / 0.12);
+  --shadow-product: 0 30px 60px rgb(18 20 21 / 0.18);
 
   /* --- Stacking ---------------------------------------------------------- */
   --z-content: 10;
@@ -129,5 +155,47 @@
   --z-menu: 70;
   --z-skip: 200;
 
+  color-scheme: light;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dark rooms                                                                 */
+/* -------------------------------------------------------------------------- */
+
+/* Applied per section, never to the page. The site is light; it visits the
+   dark twice, for product theatre, and comes back. */
+.on-dark {
+  --base: var(--product-black);
+  --surface: var(--graphite);
+  --surface-sunken: #0b0c0d;
+  --text: #f4f6f6;
+  /* #aeb4b6 on #050505 is 9.3:1. */
+  --text-muted: var(--silver);
+  --accent: var(--signal);
+  --accent-text: var(--signal-light);
+  --hairline: rgb(244 246 246 / 0.14);
+  --hairline-strong: rgb(244 246 246 / 0.28);
+  --product-tone: dark;
+
+  background-color: var(--base);
+  color: var(--text);
   color-scheme: dark;
+}
+
+/* Explicitly returning to light, for a block nested inside a dark room. */
+.on-light {
+  --base: var(--background);
+  --surface: var(--background-clean);
+  --surface-sunken: var(--background-cool);
+  --text: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --accent: var(--signal);
+  --accent-text: var(--signal-ink);
+  --hairline: var(--hairline-colour);
+  --hairline-strong: rgb(18 20 21 / 0.24);
+  --product-tone: light;
+
+  background-color: var(--base);
+  color: var(--text);
+  color-scheme: light;
 }

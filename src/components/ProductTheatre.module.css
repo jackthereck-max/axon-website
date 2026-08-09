@@ -1,0 +1,177 @@
+.theatre {
+  position: relative;
+  background: var(--product-black);
+  /* Stacked flow by default. The hold is added only where it is enabled. */
+}
+
+.viewport {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--section-y);
+  background:
+    radial-gradient(70% 50% at 50% 40%, rgb(36 40 42 / 0.9), transparent 70%),
+    var(--product-black);
+}
+
+/* The travelling key light. Transform only; it never repaints the scene. */
+.light {
+  position: absolute;
+  top: -20%;
+  left: 20%;
+  width: 60%;
+  height: 140%;
+  pointer-events: none;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgb(174 180 182 / 0.16),
+    rgb(174 180 182 / 0.05) 45%,
+    transparent 72%
+  );
+  will-change: transform, opacity;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-xl) var(--grid-gap);
+  align-items: center;
+}
+
+.pack {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  will-change: transform;
+}
+
+/* --- Messages -------------------------------------------------------------- */
+
+.messages {
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--signal-light);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-l);
+  margin-top: var(--space-m);
+}
+
+.message {
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.messageTitle {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  color: #f4f6f6;
+  max-width: 18ch;
+}
+
+.messageNote {
+  margin-top: var(--space-2xs);
+  max-width: 40ch;
+  color: var(--silver);
+  font-size: var(--text-sm);
+}
+
+.markers {
+  display: none;
+  gap: var(--space-2xs);
+  margin-top: var(--space-xl);
+}
+
+.markers li {
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(244 246 246 / 0.2);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.markers li[data-active='true'] {
+  background: var(--signal-light);
+}
+
+/* --- The hold -------------------------------------------------------------- */
+
+/* 160vh total: one viewport held, 60vh of travel to drive the three beats.
+   Nothing longer, and no empty pinned kilometre. */
+.theatre[data-enabled='true'] {
+  height: 160svh;
+}
+
+.theatre[data-enabled='true'] .viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: 0;
+}
+
+/* Held, the three messages stack in one place and cross over. Not held, they
+   are simply three paragraphs. */
+.theatre[data-enabled='true'] .list {
+  display: grid;
+  gap: 0;
+}
+
+.theatre[data-enabled='true'] .message {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+.theatre[data-enabled='true'] .message[data-active='true'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.theatre[data-enabled='true'] .markers {
+  display: flex;
+}
+
+/* Reserve the height of the tallest message so the marker row cannot jump when
+   the copy swaps. */
+.theatre[data-enabled='true'] .list::after {
+  content: '';
+  grid-area: 1 / 1;
+  min-height: 9rem;
+}
+
+/* --- Breakpoints ------------------------------------------------------------ */
+
+@media (min-width: 64rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theatre {
+    height: auto;
+  }
+
+  .theatre .viewport {
+    position: static;
+    height: auto;
+    padding-block: var(--section-y);
+  }
+
+  .light {
+    opacity: 0.8;
+    transform: none;
+  }
+}

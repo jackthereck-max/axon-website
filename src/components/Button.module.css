@@ -1,62 +1,104 @@
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2xs);
   min-height: var(--tap);
   padding: var(--space-xs) var(--space-l);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-pill);
   font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wide);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-normal);
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
+  white-space: nowrap;
   transition:
     background-color var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out),
-    color var(--dur-base) var(--ease-out);
+    color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+  will-change: transform;
 }
 
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --- Primary --------------------------------------------------------------- */
+
+/* The product is black, so the primary action is black. On the dark rooms it
+   inverts to white, which keeps the same relationship: the action is whatever
+   the environment is not. */
 .primary {
-  background: var(--accent);
-  /* Ink on clay is 5.54:1. The off-white would be 2.97:1 and fails. */
-  color: var(--base);
+  background: var(--product-black);
+  color: #ffffff;
+  border: 1px solid var(--product-black);
+  box-shadow: var(--shadow-soft);
 }
 
 .primary:hover {
-  background: var(--accent-hover);
+  background: var(--graphite-soft);
+  border-color: var(--graphite-soft);
+  box-shadow: var(--shadow-lift);
 }
 
+:global(.on-dark) .primary {
+  background: #ffffff;
+  color: var(--product-black);
+  border-color: #ffffff;
+}
+
+:global(.on-dark) .primary:hover {
+  background: var(--silver);
+  border-color: var(--silver);
+}
+
+/* --- Secondary ------------------------------------------------------------- */
+
 .secondary {
-  background: none;
-  border: 1px solid var(--hairline-strong);
+  background: transparent;
   color: var(--text);
+  border: 1px solid var(--hairline-strong);
 }
 
 .secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--surface);
+  border-color: var(--text);
 }
 
-/* A quiet text link, so it never competes with the primary action beside it.
-   It keeps the full touch target height; only the fill and weight are dropped. */
+/* --- Quiet ----------------------------------------------------------------- */
+
 .quiet {
-  padding: var(--space-2xs) 0;
+  padding-inline: var(--space-2xs);
   background: none;
+  border: 1px solid transparent;
   color: var(--text-muted);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-normal);
 }
 
 .quiet:hover {
   color: var(--text);
 }
 
-.quiet .icon {
-  color: var(--accent);
+.quiet .label {
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: 1px;
 }
 
+.quiet:hover .label {
+  text-decoration-color: currentColor;
+}
+
+/* --- Parts ----------------------------------------------------------------- */
+
 .icon {
-  flex: 0 0 auto;
+  display: inline-flex;
+  flex-shrink: 0;
+  color: currentColor;
 }
 
 .label {

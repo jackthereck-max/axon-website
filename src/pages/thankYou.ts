@@ -1,46 +1,25 @@
 import './page';
 
 /**
- * Thank-you page behaviour: the referral share block.
+ * Thank-you page behaviour: the share block.
  *
- * The referral code is generated in the browser and put into a `?ref=` link the
- * visitor can share. Nothing is persisted: there is no backend here, so a
- * referral cannot actually be attributed to anyone yet. The UI is wired end to
- * end so the client can see it working, and CONTENT-TODO.md records that real
- * attribution needs an email platform or referral service behind it.
+ * Copy and share, and nothing else. An earlier version generated a per-visitor
+ * referral code, stored it in localStorage and hung it off the link as `?ref=`.
+ * It was removed: there is no backend, so nothing could ever be attributed to
+ * that code, and a link that looks like a tracked referral link while tracking
+ * nothing is a claim the site cannot support. It also meant the privacy policy
+ * had to describe browser storage that bought the visitor nothing.
+ *
+ * If real attribution is wanted, it needs an email platform or referral service
+ * behind the form first. Recorded in CONTENT-TODO.md.
  */
-
-const SITE = window.location.origin;
-const STORAGE_KEY = 'axon.ref';
-
-/** Short, unambiguous, and readable over the phone. No 0/O or 1/I. */
-function makeCode(): string {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const values = new Uint32Array(6);
-  crypto.getRandomValues(values);
-  return Array.from(values, (value) => alphabet[value % alphabet.length]).join('');
-}
-
-function readOrCreateCode(): string {
-  try {
-    const existing = localStorage.getItem(STORAGE_KEY);
-    if (existing) return existing;
-    const code = makeCode();
-    localStorage.setItem(STORAGE_KEY, code);
-    return code;
-  } catch {
-    // Private browsing or blocked storage. A per-visit code still works for
-    // sharing, it just will not survive a reload.
-    return makeCode();
-  }
-}
 
 const field = document.querySelector<HTMLInputElement>('[data-referral-link]');
 const copyButton = document.querySelector<HTMLButtonElement>('[data-referral-copy]');
 const shareButton = document.querySelector<HTMLButtonElement>('[data-referral-share]');
 
 if (field) {
-  const link = `${SITE}/?ref=${readOrCreateCode()}`;
+  const link = `${window.location.origin}/`;
   field.value = link;
 
   copyButton?.addEventListener('click', async () => {
@@ -78,8 +57,8 @@ if (field) {
             /* The visitor dismissed the share sheet. Nothing to do. */
           });
       });
-    } else {
-      shareButton.remove();
     }
+    // No Web Share API: the button is left in the DOM but stays hidden by its
+    // own `hidden` attribute, so nothing is removed from under the layout.
   }
 }

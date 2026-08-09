@@ -1,0 +1,194 @@
+.section {
+  background: var(--background);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-2xl) var(--grid-gap);
+  align-items: center;
+}
+
+/* --- Copy ------------------------------------------------------------------ */
+
+.copy {
+  min-width: 0;
+}
+
+.heading {
+  margin-top: var(--space-s);
+  max-width: 16ch;
+}
+
+.beats {
+  display: grid;
+  gap: var(--space-m);
+  margin-top: var(--space-xl);
+  max-width: 40rem;
+}
+
+.beat {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--hairline-colour);
+}
+
+.beatCount {
+  grid-row: 1 / span 2;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  color: var(--signal-ink);
+  padding-top: 0.35em;
+}
+
+.beatLine {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.beatNote {
+  margin-top: var(--space-3xs);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.closing {
+  margin-top: var(--space-xl);
+  max-width: 26ch;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+/* --- Cabinet --------------------------------------------------------------- */
+
+.cabinet {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-height: 20rem;
+  padding: var(--space-xl) var(--space-m) var(--space-l);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(80% 60% at 50% 20%, rgb(255 255 255 / 0.9), transparent 70%),
+    var(--background-cool);
+  overflow: hidden;
+}
+
+/* The shelf of anonymous forms, sitting behind the pack. Nine objects have to
+   fit whatever width they are given, so the whole shelf scales rather than
+   letting the last bottle fall off the edge. */
+.shelf {
+  --shelf-scale: 0.62;
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.25rem, 1.2vw, 1rem);
+  width: 100%;
+  padding-bottom: 2px;
+}
+
+@media (min-width: 30rem) {
+  .shelf {
+    --shelf-scale: 0.8;
+  }
+}
+
+@media (min-width: 64rem) {
+  .shelf {
+    --shelf-scale: 1;
+  }
+}
+
+.form {
+  display: block;
+  flex-shrink: 0;
+  width: calc(var(--w) * var(--shelf-scale));
+  height: calc(var(--h) * var(--shelf-scale));
+  background: linear-gradient(
+    to right,
+    rgb(18 20 21 / 0.06),
+    rgb(18 20 21 / 0.16) 45%,
+    rgb(18 20 21 / 0.07)
+  );
+  border: 1px solid rgb(18 20 21 / 0.08);
+  will-change: transform, opacity;
+}
+
+.tall {
+  border-radius: 3px 3px 2px 2px;
+}
+
+.tube {
+  border-radius: 14px 14px 2px 2px;
+}
+
+.jar {
+  border-radius: 4px;
+}
+
+.pump {
+  border-radius: 3px;
+  position: relative;
+}
+
+.pump::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 40%;
+  height: 12px;
+  transform: translateX(-50%);
+  background: rgb(18 20 21 / 0.14);
+  border-radius: 2px 2px 0 0;
+}
+
+/* The one object that stays. */
+.pack {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: end center;
+  will-change: transform, opacity;
+}
+
+.shelfLine {
+  position: absolute;
+  right: var(--space-m);
+  bottom: var(--space-l);
+  left: var(--space-m);
+  height: 1px;
+  background: var(--hairline-strong);
+}
+
+/* --- Breakpoints ----------------------------------------------------------- */
+
+@media (min-width: 64rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: var(--space-3xl);
+  }
+
+  .cabinet {
+    min-height: 28rem;
+    padding: var(--space-2xl) var(--space-l) var(--space-xl);
+  }
+}
+
+/* Reduced motion and no-JavaScript both land here: the clutter is present but
+   recessive, the pack is forward, and every statement is readable. */
+@media (prefers-reduced-motion: reduce) {
+  .form {
+    opacity: 0.5;
+  }
+}

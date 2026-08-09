@@ -86,20 +86,70 @@ export async function startSmoothScroll(): Promise<() => void> {
   };
 }
 
+/** The fixed header's height, read from the token rather than hardcoded. */
+function headerOffset(): number {
+  const root = document.documentElement;
+  const raw = getComputedStyle(root).getPropertyValue('--header-h').trim();
+  const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+  const value = parseFloat(raw);
+  if (Number.isNaN(value)) return 72;
+  return raw.endsWith('rem') ? value * rem : value;
+}
+
 /**
  * Scrolls to an in-page anchor through Lenis when it is running, and falls back
- * to the browser's own behaviour when it is not. Keeps `#anchor` links working
- * identically with and without the motion stack.
+ * to the browser's own behaviour when it is not.
+ *
+ * Everything that moves the page to an anchor has to come through here. Lenis
+ * owns the scroll position while it is running, so a native jump (which is what
+ * the browser does for `location.hash = '#x'`, for a pasted URL, and for the
+ * back button) gets overwritten by Lenis's next frame and the page simply does
+ * not move. Routing every anchor through the one function is what stops the two
+ * fighting.
  */
-export function scrollToAnchor(hash: string): void {
-  const target = document.querySelector(hash);
+export function scrollToAnchor(hash: string, immediate = false): void {
+  if (hash.length < 2) return;
+
+  let target: Element | null;
+  try {
+    target = document.querySelector(hash);
+  } catch {
+    // A hash that is not a valid selector is not ours to handle.
+    return;
+  }
   if (!target) return;
 
+  const offset = -headerOffset() - 8;
+
   if (lenis) {
-    lenis.scrollTo(target as HTMLElement, { offset: -80 });
+    lenis.scrollTo(target as HTMLElement, { offset, immediate });
+  } else if (immediate) {
+    const top = target.getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({ top, behavior: 'auto' });
   } else {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+}
+
+/**
+ * Makes `#anchor` URLs work while Lenis is running.
+ *
+ * Covers the three cases a click handler does not: a hash typed or pasted into
+ * the address bar, a hash link from another page, and the back and forward
+ * buttons moving between anchors.
+ */
+export function watchHashNavigation(): () => void {
+  const onHashChange = () => scrollToAnchor(window.location.hash);
+  window.addEventListener('hashchange', onHashChange);
+
+  // A hash present at load has already been jumped to natively, before Lenis
+  // existed and before the below-the-fold sections had their final height.
+  // Re-anchor once, without animation, so the landing position is correct.
+  if (window.location.hash.length > 1) {
+    requestAnimationFrame(() => scrollToAnchor(window.location.hash, true));
+  }
+
+  return () => window.removeEventListener('hashchange', onHashChange);
 }
 
 /* -------------------------------------------------------------------------- */

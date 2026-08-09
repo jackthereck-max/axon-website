@@ -6,11 +6,9 @@ interface Props {
 }
 
 /**
- * The AXON wordmark: letterspaced uppercase Fraunces.
- *
- * Wide tracking on a high-contrast serif is the oldest apothecary signal there
- * is, which is exactly the association this brand wants and the reason the mark
- * is not set in the body sans.
+ * The AXON wordmark: letterspaced uppercase sans, matching the lettering on the
+ * pack. Precision rather than apothecary. The brand is a laboratory brief and a
+ * black block bottle, not a serif on an amber jar.
  */
 export function Wordmark({ as: Tag = 'span', size = 'md' }: Props) {
   return <Tag className={`${styles.mark} ${styles[size]}`}>AXON</Tag>;

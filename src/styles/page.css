@@ -8,8 +8,8 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background: rgb(20 17 15 / 0.82);
-  backdrop-filter: blur(14px) saturate(1.4);
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px) saturate(1.6);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -25,10 +25,9 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-small);
+  font-family: var(--font-sans);
   font-size: var(--text-lg);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: var(--tracking-wordmark);
@@ -57,10 +56,9 @@
 }
 
 .page-title {
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-display);
+  font-family: var(--font-sans);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-light);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
 }
@@ -78,8 +76,8 @@
   margin-top: var(--space-l);
   padding: var(--space-m);
   max-width: var(--measure);
-  background: var(--accent-quiet);
-  border-left: 2px solid var(--accent);
+  background: var(--signal-wash);
+  border-left: 2px solid var(--signal);
   border-radius: 0 var(--radius-m) var(--radius-m) 0;
   color: var(--text);
   font-size: var(--text-sm);
@@ -93,7 +91,7 @@
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   font-size: var(--text-xs);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .page-body {
@@ -182,10 +180,10 @@
 }
 
 .next-marker {
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-small);
-  font-size: var(--text-sm);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
 }
 
 /* --- Referral ------------------------------------------------------------ */
@@ -200,10 +198,9 @@
 }
 
 .referral-heading {
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-heading);
+  font-family: var(--font-sans);
   font-size: var(--text-xl);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-tight);
 }
 
@@ -225,12 +222,12 @@
   min-width: 0;
   min-height: var(--tap);
   padding: var(--space-xs) var(--space-s);
-  background: rgb(244 239 233 / 0.04);
+  background: var(--background-clean);
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-m);
   color: var(--text-muted);
   font-size: var(--text-sm);
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
 }
 
 .referral-actions {
@@ -247,10 +244,9 @@
   gap: var(--space-2xs);
   min-height: var(--tap);
   padding: var(--space-xs) var(--space-l);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-pill);
   font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wide);
+  font-weight: var(--weight-medium);
   text-decoration: none;
   transition:
     background-color var(--dur-base) var(--ease-out),
@@ -259,13 +255,14 @@
 }
 
 .btn-primary {
-  background: var(--accent);
-  /* Ink on clay is 5.54:1. The off-white would be 2.97:1. */
-  color: var(--base);
+  background: var(--product-black);
+  color: #ffffff;
+  border: 1px solid var(--product-black);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--graphite-soft);
+  border-color: var(--graphite-soft);
 }
 
 .btn-secondary {
@@ -274,8 +271,8 @@
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--text);
+  background: var(--background-cool);
 }
 
 .referral-note {
@@ -301,11 +298,10 @@
 }
 
 .error-code {
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-display);
+  font-family: var(--font-sans);
   font-size: clamp(4rem, 14vw, 9rem);
-  font-weight: var(--weight-light);
+  font-weight: var(--weight-semibold);
   line-height: 1;
   letter-spacing: var(--tracking-display);
-  color: var(--accent);
+  color: var(--text-primary);
 }

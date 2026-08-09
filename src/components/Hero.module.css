@@ -1,129 +1,271 @@
 .hero {
   position: relative;
-  /* Not 100dvh: on a small phone the form must be reachable without the
-     headline pushing it off screen, and a tall hero with nothing under the
-     fold reads as an empty page. */
-  padding-block: clamp(7rem, 5rem + 12vw, 11rem) var(--section-y);
+  /* One screen, not two. `svh` so the mobile browser chrome cannot push the
+     signup below the fold. */
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-h) + var(--space-m));
+  padding-bottom: var(--space-xl);
   overflow: hidden;
-}
-
-/* A single warm bloom from the top left. The only light source on the page. */
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -30%;
-  left: -10%;
-  width: 70%;
-  height: 90%;
-  background: radial-gradient(circle at 30% 30%, rgb(196 120 92 / 0.1), transparent 62%);
-  pointer-events: none;
+  background:
+    /* The studio: a soft key light behind the product, and a cool floor. */
+    radial-gradient(72% 55% at 72% 38%, rgb(255 255 255 / 0.95), transparent 70%),
+    radial-gradient(90% 60% at 50% 118%, var(--background-cool), transparent 65%),
+    var(--background);
 }
 
 .inner {
-  position: relative;
-  z-index: var(--z-content);
   display: grid;
-  gap: clamp(2.5rem, 1rem + 6vw, 4.5rem);
+  gap: var(--space-l) var(--grid-gap);
   align-items: center;
+  width: 100%;
 }
 
-/* Hero entrance, in CSS so it starts at first paint rather than waiting on the
-   motion chunk. The resting state is visible and the hidden state lives only
-   inside the keyframe via `backwards`, so nothing here can leave the hero
-   blank.
-
-   It moves but never fades. Browsers do not count an element at zero opacity as
-   painted, so fading the hero body copy in, even briefly, pushed largest
-   contentful paint out by the length of the fade. Rising into place costs
-   nothing, because a translated element is painted the moment it exists. */
-.inner [data-rise] {
-  animation: hero-rise 0.55s var(--ease-out) backwards;
-}
-
-@keyframes hero-rise {
-  from {
-    transform: translate3d(0, 16px, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .inner [data-rise] {
-    animation: none;
-  }
-}
+/* --- Copy ------------------------------------------------------------------ */
 
 .copy {
   min-width: 0;
 }
 
 .eyebrow {
-  margin-bottom: var(--space-m);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4em 0.85em;
+  border: 1px solid var(--hairline-colour);
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
 }
 
 .headline {
+  margin-top: var(--space-m);
   max-width: 14ch;
-  margin-bottom: var(--space-m);
+  color: var(--text-primary);
 }
 
 .subcopy {
-  max-width: 46ch;
-  margin-bottom: var(--space-l);
+  margin-top: var(--space-m);
+  max-width: 44ch;
 }
 
 .capture {
-  margin-bottom: var(--space-s);
+  margin-top: var(--space-l);
 }
 
 .secondary {
-  margin-bottom: var(--space-xl);
+  margin-top: var(--space-s);
+  margin-left: calc(var(--space-2xs) * -1);
+}
+
+/* --- Product --------------------------------------------------------------- */
+
+.product {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.stage {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  /* The depth response writes transform here. Nothing else does. */
+  transition: transform 420ms var(--ease-out);
+  will-change: transform;
+  animation: hero-pack var(--dur-reveal) var(--ease-out) 0.08s backwards;
+}
+
+@keyframes hero-pack {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Annotations ----------------------------------------------------------- */
+
+.annotations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs) var(--space-m);
+  margin-top: var(--space-s);
+  width: 100%;
+  max-width: 30rem;
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--hairline-colour);
+}
+
+.annotation dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.annotation dd {
+  margin: 0.25em 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
 }
 
 .status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-s);
-  padding-top: var(--space-m);
-  border-top: 1px solid var(--hairline);
-}
-
-.badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2xs);
-  padding: var(--space-3xs) var(--space-xs);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-pill);
-  color: var(--text-muted);
-  font-size: var(--text-xs);
+  gap: 0.6em;
+  margin-top: var(--space-s);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-caps);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--signal-ink);
 }
 
-.badgeDot {
-  width: 5px;
-  height: 5px;
+.statusDot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--signal);
+  flex-shrink: 0;
+  animation: status-pulse 3.2s var(--ease-in-out) infinite;
 }
 
-.statusLine {
-  color: var(--text-muted);
-  font-size: var(--text-sm);
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
-.product {
-  min-width: 0;
-  /* Below the form on mobile, beside it on desktop. */
-  order: 1;
+/* --- Scroll cue ------------------------------------------------------------ */
+
+.cue {
+  position: absolute;
+  bottom: var(--space-m);
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
 }
 
-@media (min-width: 60rem) {
+.cueLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.cueLine {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(to bottom, var(--hairline-strong), transparent);
+  transform-origin: top;
+  animation: cue-draw 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes cue-draw {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+/* --- The above-the-fold reveal --------------------------------------------- */
+
+/* `backwards` fill only, so the resting state of every one of these is fully
+   visible. If the animation never runs, the hero is simply there. */
+.hero [data-rise] {
+  animation: hero-rise var(--dur-reveal) var(--ease-out) backwards;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Breakpoints ----------------------------------------------------------- */
+
+@media (min-width: 48rem) {
+  .annotations {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
   .inner {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    /* The pack takes roughly half the desktop hero. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
   }
 
-  .product {
-    order: 0;
+  .headline {
+    max-width: 12ch;
+  }
+
+  .annotations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 22rem;
+  }
+
+  .cue {
+    display: flex;
+  }
+}
+
+@media (min-width: 90rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+/* Below the fold on a short landscape phone, the hero stops trying to be one
+   screen and just flows. */
+@media (max-height: 34rem) and (max-width: 64rem) {
+  .hero {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .hero [data-rise] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .statusDot,
+  .cueLine {
+    animation: none;
+  }
+
+  .cueLine {
+    opacity: 0.6;
   }
 }

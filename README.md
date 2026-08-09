@@ -31,7 +31,7 @@ The dev server prints its URL, normally **http://localhost:5173**. Requires Node
 | `npm run build` | Type-check, build, then prerender the homepage into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | ESLint across the project |
-| `npm run typecheck` | TypeScript only |
+| `npm run typecheck` | TypeScript only. Runs both projects in non-build mode, which is deliberate: `tsc -b` emitted stray `.js` files next to the sources |
 
 **Review the production build, not the dev server**, when checking anything to
 do with rendering without JavaScript, form markup or performance. The dev server
@@ -43,9 +43,26 @@ does not prerender.
 
 One scrolling page plus four standalone pages.
 
-The homepage, in order: hero with inline email capture, the product (feature
-grid, ingredient table, the one-step ritual), the process (build-in-public
-timeline), the founder, early access, FAQ, trust row, footer.
+The homepage is one scrolling journey of ten sections. The rhythm is light
+clarity, human story, laboratory precision, dark product drama, light
+simplicity, and the visitor should not scroll half a viewport without either
+learning something or watching something change.
+
+| # | Section | Environment | Component |
+|---|---|---|---|
+| 1 | Hero: the pack, the promise, the signup | light | `Hero` |
+| 2 | Recognition: the shelf they already own, clearing | light | `RecognitionSection` |
+| 3 | Founder: why this exists, at full size | light | `FounderSection` |
+| 4 | Korean formulation loop: what is happening right now | cool | `FormulationSection` |
+| 5 | Product theatre: the object, alone, lit | **dark** | `ProductTheatre` |
+| 6 | The brief: what the product is being developed to do | light | `ProductSection` |
+| 7 | The routine: three words | white | `RitualSection` |
+| 8 | Progress: where development honestly is | light | `DevelopmentSection` |
+| 9 | Early access: the ask | **dark** | `EarlyAccessSection` |
+| 10 | FAQ and footer | light | `FaqSection`, `Footer` |
+
+Navigation anchors: `#story` (2), `#development` (4), `#product` (5),
+`#early-access` (9). `#founder`, `#progress` and `#faq` also resolve.
 
 | Route | File | Notes |
 |---|---|---|
@@ -87,48 +104,58 @@ Every section, every form and every link must still work.
 Components reference the token names and never hardcode a hex value. Change a
 token there and it changes everywhere.
 
-The direction is warm apothecary dark: a base that is warm rather than pure
-black, a warm off-white for text (never `#FFFFFF`, which halates on a dark
-base), and exactly one accent, a muted clay, used sparingly on CTAs, active
-states and small rules.
+**The environment is light. The product is black.** That contrast is the whole
+visual idea: a matte-black block bottle photographed against luminous off-white,
+with two deliberate dark rooms along the way for product theatre. There is no
+brown, clay, terracotta, rust or sepia anywhere in the system.
 
 | Token | Value | Role |
 |---|---|---|
-| `--base` | `#14110F` | Page background |
-| `--surface` | `#1C1815` | Elevated sections and cards |
-| `--text` | `#F4EFE9` | Primary text |
-| `--text-muted` | `#A79E94` | Secondary text |
-| `--accent` | `#C4785C` | The single accent. CTAs, active states, rules |
-| `--hairline` | `rgb(244 239 233 / 0.10)` | Borders |
+| `--background` | `#F6F7F5` | Page background, luminous off-white |
+| `--background-clean` | `#FFFFFF` | The white band under the routine |
+| `--background-cool` | `#ECEFEE` | Cool pale grey, the laboratory sections |
+| `--surface-glass` | `rgb(255 255 255 / 0.72)` | Frosted glass: header, sample plates |
+| `--product-black` | `#050505` | The pack, and the dark rooms |
+| `--graphite` | `#17191A` | Elevated surfaces inside a dark room |
+| `--text-primary` | `#121415` | Primary text |
+| `--text-secondary` | `#62686B` | Secondary text |
+| `--silver` | `#AEB4B6` | Secondary text on the dark rooms |
+| `--signal` | `#718D99` | Mineral blue. Indicators and active states only |
+| `--signal-ink` | `#3F5A66` | The signal blue, darkened until it can carry text |
+| `--hairline` | `rgb(18 20 21 / 0.12)` | Borders |
 
-Measured contrast, and the one rule that follows from it:
+Measured contrast:
 
 | Pair | Ratio | |
 |---|---|---|
-| `--text` on `--base` | 16.45:1 | pass |
-| `--text` on `--surface` | 15.43:1 | pass |
-| `--text-muted` on `--base` | 7.13:1 | pass |
-| `--text-muted` on `--surface` | 6.69:1 | pass |
-| `--accent` on `--base` | 5.54:1 | pass |
-| `--accent` on `--surface` | 5.20:1 | pass |
-| `--base` on `--accent` | 5.54:1 | pass, filled buttons |
-| `--text` on `--accent` | 2.97:1 | **fails** |
+| `--text-primary` on `--background` | 15.8:1 | pass |
+| `--text-primary` on `--background-clean` | 17.4:1 | pass |
+| `--text-secondary` on `--background` | 5.1:1 | pass |
+| `--signal-ink` on `--background` | 4.9:1 | pass |
+| `--silver` on `--product-black` | 9.3:1 | pass, dark rooms |
+| `--signal` on anything | 2.6:1 | **never as text** |
 
-**Never put the warm off-white on the clay.** Filled controls use `--base` for
-their label. This is the only failing pair in the system and it is the one
-mistake the palette makes easy.
+**`--signal` is a surface and indicator colour, not a text colour.** Anything
+that carries meaning as text uses `--signal-ink` on light and `--signal-light`
+on dark. This is the one mistake the palette makes easy.
 
-**Type:** Fraunces for display, Inter for body, both self-hosted as variable
-fonts from `public/fonts/` with `font-display: swap`. Sizes are a fluid
-`clamp()` scale; Fraunces optical size is set per level via
-`--fraunces-display`, `-heading` and `-small`.
+**Dark rooms.** `.on-dark` is applied per section, never to the page, and flips
+every semantic token. Sections also declare `data-tone="light|dark"`, which the
+fixed header reads so it never sits as a white bar across the product theatre.
+
+**Type:** Inter carries the site — headlines, body, navigation, forms. Fraunces
+is held back for one thing only: the founder's own voice, once, in section 3.
+Version markers, stage labels and laboratory annotations are set in a system
+monospace stack that downloads nothing. Both web fonts are self-hosted variable
+fonts from `public/fonts/` with `font-display: swap`.
 
 Neither font is preloaded, and each has a metric-matched fallback declared in
 `src/styles/fonts.css`. Both decisions were measured rather than assumed, and
 both are explained in the performance section below.
 
-**Layout:** a 12-column grid, `--shell-max` of 1280px, fluid gutters, and
-section padding of `clamp(96px, …, 176px)`.
+**Layout:** a 12-column grid, `--shell-max` of 1320px, fluid gutters, and
+section padding of `clamp(80px, …, 128px)`. That vertical rhythm is deliberately
+tighter than the previous build: empty scroll was its loudest problem.
 
 The font files in `public/fonts/` are the latin subsets copied from the
 OFL-licensed `@fontsource-variable` packages, which stay in `package.json` as
@@ -146,12 +173,19 @@ compliance-checked in one file.
 The legal pages are the exception: `privacy.html` and `terms.html` are plain
 HTML and their text is in the files themselves.
 
-### Placeholders
+### No placeholders reach the page
 
-Content the client still owes is wrapped in `P('description of what is needed')`
-and renders as visibly marked provisional text. Never replace a placeholder with
-a plausible-sounding guess to make the page look finished. Every one is listed
-in [CONTENT-TODO.md](CONTENT-TODO.md).
+The site renders **no** placeholders, and there is no `P()` helper any more. An
+earlier build printed internal instructions to visitors. Where a fact is not
+confirmed, the site does exactly one of two things:
+
+1. leaves the element out entirely, or
+2. says in consumer-facing language that it will be shared when confirmed.
+
+Every gap is recorded in [CONTENT-TODO.md](CONTENT-TODO.md), which is a
+repository file and is never rendered. If you find yourself writing "client to
+supply" in `axonContent.ts`, you are writing it in the wrong file. Never replace
+a gap with a plausible-sounding guess to make the page look finished.
 
 ### The claim rules
 
@@ -159,7 +193,11 @@ AXON is a cosmetic. A therapeutic claim would make it a therapeutic good
 requiring ARTG registration, so the copy stays inside cosmetic language. The
 allowed verbs, the banned terms and the ACCC greenwashing rules are documented
 at the top of `src/content/axonContent.ts` and repeated in CONTENT-TODO.md
-section 8. Read them before editing copy.
+section 6. Read them before editing copy.
+
+The founder is a doctor. That is biography, not evidence: the copy never uses it
+as proof the product works, never calls him a dermatologist, and no white-coat
+or clinical imagery appears anywhere.
 
 ---
 
@@ -196,22 +234,43 @@ Lenis for smooth scroll, GSAP with ScrollTrigger for scroll-linked animation.
 Both are dynamically imported, so neither is in the critical path and neither is
 required for the page to be readable, navigable or submittable.
 
-What is implemented: split-text word reveals on the hero and each section
-heading, a pinned product section where the pack scales and rotates a few
-degrees while its callouts arrive, fade-and-rise on section entry, a slow
-marquee divider, a nav that condenses on scroll, and a capped magnetic pull on
-primary buttons only.
+What is implemented, section by section:
+
+| Where | What moves |
+|---|---|
+| Hero | Split-text word reveal, a capped pointer-driven depth shift on the pack (10px, 2.2 degrees), a slow specular sweep down the bottle, a pulsing status dot, a scroll cue |
+| Recognition | A scrubbed timeline that drains the cabinet: nine anonymous forms blur and drift out of frame as the AXON pack resolves, with the three statements arriving in turn |
+| Founder | Mask reveal on the heading, staggered rise on the narrative |
+| Formulation loop | A sticky sample stack whose active plate lifts and clears, driven by an `IntersectionObserver` band across the middle of the viewport |
+| Product theatre | One viewport held by CSS `position: sticky` with 60vh of travel; the pack scales and turns while the key light travels across the scene and three messages cross over |
+| Elsewhere | Fade-and-rise on section entry, a header that condenses and reads the tone underneath it, a capped magnetic pull on primary buttons only |
 
 The rules it holds to:
 
 - `prefers-reduced-motion: reduce` is fully honoured. Lenis is never started,
-  ScrollTriggers are never created, and everything renders in its final state.
-- No scrolljacking. Pinning lasts one viewport; wheel, touch and keyboard always
-  move the page immediately.
+  ScrollTriggers are never created, sticky holds are released, and everything
+  renders in its final visible state with the whole narrative intact.
+- **No GSAP pinning anywhere.** The one held section uses `position: sticky`, so
+  the browser is scrolling the document normally the entire time and there is
+  nothing to unpin if a tween fails. Nothing is held for more than 60vh of
+  travel.
+- No scrolljacking. Wheel, touch and keyboard always move the page immediately.
 - Transform and opacity only. No layout property is animated anywhere.
-- No autoplaying audio or video, no cursor follower, no page-load gate.
-- Pinning and the magnetic pull are dropped on compact viewports and touch
-  pointers.
+- No autoplaying audio or video, no cursor follower, no particles, no page-load
+  gate.
+- The held section and the magnetic pull are dropped on compact viewports and
+  touch pointers.
+
+### Anchors and Lenis
+
+Lenis owns the scroll position while it is running, so a native jump gets
+overwritten by its next frame and the page does not move. Everything that moves
+the page to an anchor therefore goes through `scrollToAnchor()` in
+`src/lib/motion.ts`: the header and footer links call it directly, and
+`watchHashNavigation()` covers the three cases a click handler cannot — a hash
+pasted into the address bar, a hash link arriving from another page, and the
+back and forward buttons. The header offset is read from `--header-h` rather
+than hardcoded.
 
 Reveals hide content in order to animate it in, so `useReveal` carries a
 failsafe: if a section reaches the viewport and the animation has not run a
@@ -269,7 +328,7 @@ mobile profile. Re-measure before changing any of them.
 ## Structure
 
 ```
-index.html                 homepage shell, meta, JSON-LD, font preload
+index.html                 homepage shell, meta, JSON-LD
 privacy.html               \
 terms.html                  |  plain HTML pages, no framework
 thank-you.html              |
@@ -307,8 +366,14 @@ The FAQ accordion uses real buttons with `aria-expanded` and adds arrow-key
 navigation between headers. Split headlines keep an unsplit copy for screen
 readers, because a heading chopped into per-word spans is announced badly.
 
-The grain overlay and the product illustration are decorative and hidden from
-assistive technology.
+The grain overlay, the product illustration, the cabinet forms and the sequence
+markers are decorative and hidden from assistive technology. Development status
+is carried by a text label as well as a colour, because colour alone is not an
+accessible signal.
+
+Under reduced motion the whole narrative survives: nothing stays transparent or
+displaced, the sticky holds are released, and every message in the product
+theatre renders at once instead of one at a time.
 
 ---
 
@@ -333,22 +398,23 @@ availability, `Review` or `AggregateRating`, because none of that exists yet.
 
 Full detail in [CONTENT-TODO.md](CONTENT-TODO.md). The short version:
 
-- [ ] **Legal review** of `privacy.html` and `terms.html`, and remove the "draft,
-      awaiting legal review" banner from both
+- [ ] **Legal review** of `privacy.html` and `terms.html`, and remove the draft
+      banner from both
 - [ ] Supply the legal entity name, ABN/ACN and a contact email address
-- [ ] **Swap every placeholder** for real content, especially the ingredient
-      list, the fragrance position, the founder story and the founding-member
-      offer
+- [ ] **The founder photograph.** Set `founder.portrait.src` and `.alt`; it drops
+      into the existing 4:5 frame and the designed plate steps aside
+- [ ] Have the founder read and approve the narrative in section 3
 - [ ] **Connect a real email platform** so the list can actually be emailed and
       unsubscribe works as the privacy policy promises
-- [ ] Deliver the assets: product photography, founder portrait, founder film,
-      OG share image
+- [ ] Deliver the remaining assets: product photography, founder film, OG share
+      image
 - [ ] Replace the placeholder domain in `index.html`, `sitemap.xml`,
       `robots.txt` and `meta.siteUrl`
 - [ ] **Remove `noindex`** (`VITE_NOINDEX=false`) and change `robots.txt` to
       `Allow: /`
-- [ ] Confirm the country-of-origin and animal-testing claims in the trust row
-      before publishing them
-- [ ] Decide whether referral tracking needs a real backend before launch
+- [ ] Publish the ingredient list once the formula is final, honouring the
+      promise the site makes in section 6
+- [ ] Confirm country-of-origin, fragrance and animal-testing positions before
+      publishing any of them
 
 This repository is a creative and technical deliverable. It is not legal advice.

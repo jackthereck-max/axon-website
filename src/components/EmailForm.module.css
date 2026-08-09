@@ -7,73 +7,87 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2xs);
-  padding: var(--space-3xs);
-  background: rgb(244 239 233 / 0.04);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-l);
-  transition:
-    border-color var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
-}
-
-/* The focus indicator for the field. The input's own outline is suppressed
-   because a ring inside this container reads as an error state, so the
-   container carries it instead: an accent border at 5.5:1 plus a ring, both
-   well past the 3:1 required of a non-text indicator, and neither affects
-   layout. */
-.row:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(196 120 92 / 0.32);
+  align-items: stretch;
 }
 
 .field {
-  flex: 1 1 14rem;
+  flex: 1 1 15rem;
   min-width: 0;
 }
 
 .input {
   width: 100%;
   min-height: var(--tap);
-  padding: var(--space-xs) var(--space-s);
-  background: none;
-  border: 0;
-  color: var(--text);
-  font-size: var(--text-base);
-  border-radius: var(--radius-m);
+  padding: var(--space-xs) var(--space-m);
+  background: var(--background-clean);
+  color: var(--text-primary);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
 .input::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   opacity: 1;
 }
 
-/* The field sits inside a container that already shows focus, and doubling the
-   ring reads as an error state. The container's accent border is the focus
-   indicator, and it meets the 3:1 non-text requirement on both surfaces. */
-.input:focus-visible {
+.input:hover {
+  border-color: var(--text-secondary);
+}
+
+.input:focus {
   outline: none;
+  border-color: var(--signal-ink);
+  box-shadow: 0 0 0 3px var(--signal-wash);
+}
+
+.input[aria-invalid='true'] {
+  border-color: #a4373a;
+}
+
+/* The dark rooms get a glass field rather than a white one, so the form does
+   not become the brightest object in a black section. */
+:global(.on-dark) .input {
+  background: rgb(255 255 255 / 0.06);
+  color: #f4f6f6;
+  border-color: rgb(244 246 246 / 0.28);
+}
+
+:global(.on-dark) .input::placeholder {
+  color: var(--silver);
+}
+
+:global(.on-dark) .input:focus {
+  border-color: var(--signal-light);
+  box-shadow: 0 0 0 3px rgb(159 188 200 / 0.2);
 }
 
 .button {
-  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: var(--tap);
   padding: var(--space-xs) var(--space-l);
-  background: var(--accent);
-  /* Ink on clay is 5.54:1. The warm off-white on clay is 2.97:1 and must not
-     be used here. */
-  color: var(--base);
+  background: var(--product-black);
+  color: #ffffff;
+  border: 1px solid var(--product-black);
+  border-radius: var(--radius-pill);
   font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wide);
-  border-radius: var(--radius-m);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  box-shadow: var(--shadow-soft);
   transition:
     background-color var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
 .button:hover:not(:disabled) {
-  background: var(--accent-hover);
-  transform: translateY(-1px);
+  background: var(--graphite-soft);
+  border-color: var(--graphite-soft);
+  box-shadow: var(--shadow-lift);
 }
 
 .button:disabled {
@@ -81,10 +95,25 @@
   cursor: progress;
 }
 
+:global(.on-dark) .button {
+  background: #ffffff;
+  color: var(--product-black);
+  border-color: #ffffff;
+}
+
+:global(.on-dark) .button:hover:not(:disabled) {
+  background: var(--silver);
+  border-color: var(--silver);
+}
+
 .error {
   margin-top: var(--space-2xs);
-  color: var(--accent-hover);
+  color: #a4373a;
   font-size: var(--text-sm);
+}
+
+:global(.on-dark) .error {
+  color: #e8a0a2;
 }
 
 .smallPrint {
@@ -94,18 +123,11 @@
   line-height: var(--leading-snug);
 }
 
-/* Large: the early-access section, where the form is the point of the page. */
-.large .row {
-  padding: var(--space-3xs);
-}
+/* --- Large ---------------------------------------------------------------- */
 
-.large .input {
-  min-height: 3.5rem;
-  font-size: var(--text-lg);
-}
-
+.large .input,
 .large .button {
-  min-height: 3.5rem;
+  min-height: 3.25rem;
   font-size: var(--text-base);
 }
 

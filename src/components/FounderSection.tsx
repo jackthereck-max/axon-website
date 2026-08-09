@@ -1,6 +1,4 @@
 import { useRef } from 'react';
-import { Placeholder } from './Placeholder';
-import { FounderFilm } from './FounderFilm';
 import { founder } from '../content/axonContent';
 import { useReveal } from '../hooks/useReveal';
 import styles from './FounderSection.module.css';
@@ -10,71 +8,107 @@ interface Props {
 }
 
 /**
- * Founder.
+ * Section 3: the founder.
  *
- * Portrait beside the narrative, with one line pulled out and set large in the
- * display serif. Every word of the story is a placeholder: a founder's
- * motivation is the one thing on a site like this that absolutely cannot be
- * written for them.
+ * Placed in the first third of the page on purpose. AXON's only real asset
+ * right now is why it exists, so the person is not a footnote near the bottom.
+ *
+ * On the portrait
+ * ---------------
+ * No founder photograph has been supplied. The four alternatives were all
+ * worse: an empty image box, a generic silhouette, a stock photograph of
+ * somebody who is not him, or a visible "image description here" placeholder.
+ * So the frame is a designed plate carrying the three things that are actually
+ * true about him, and it says plainly that the portrait is coming. When the
+ * real photograph arrives it drops into this same frame. See CONTENT-TODO.md.
+ *
+ * On what the copy may say
+ * ------------------------
+ * His experience before AXON is his story and can be told. It is not evidence.
+ * Nothing here claims AXON reduces redness, treats sensitive skin, or works
+ * because a doctor made it.
  */
 export function FounderSection({ reducedMotion }: Props) {
   const rootRef = useRef<HTMLElement>(null);
-  useReveal(rootRef, { reducedMotion });
+  useReveal(rootRef, { reducedMotion, stagger: 0.07 });
 
   return (
-    <section id="founder" className={`section ${styles.section}`} ref={rootRef}>
-      <div className="shell">
-        <div className={styles.layout}>
-          <div className={styles.portraitColumn} data-reveal>
-            <div className={styles.portraitFrame}>
-              {/* SWAP POINT: replace this frame with a <picture> once the
-                  portrait is shot. Keep the wrapper and the aspect ratio so
-                  nothing shifts. See CONTENT-TODO.md. */}
-              <div className={styles.portraitInner}>
-                <p className={styles.portraitAlt}>
-                  <Placeholder value={founder.portraitAlt} />
-                </p>
-              </div>
-            </div>
-            <p className={styles.portraitCaption}>{founder.portraitCaption}</p>
+    <section id="founder" className={`section ${styles.section}`} data-tone="light" ref={rootRef}>
+      <div className={`${styles.inner} shell`}>
+        <figure className={styles.portrait}>
+          <div className={styles.plate} data-reveal>
+            {founder.portrait.src ? (
+              <img
+                className={styles.image}
+                src={founder.portrait.src}
+                alt={founder.portrait.alt}
+                width={900}
+                height={1125}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <dl className={styles.plateList}>
+                {founder.portrait.plate.map((item) => (
+                  <div className={styles.plateRow} key={item.key}>
+                    <dt>{item.key}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
 
-          <div className={styles.narrative}>
-            <p className="eyebrow" data-reveal>
-              {founder.eyebrow}
-            </p>
+          <figcaption className={styles.caption} data-reveal>
+            {founder.portrait.caption}
+          </figcaption>
+        </figure>
 
-            <h2 className={`heading ${styles.heading}`} data-reveal-text>
-              {founder.heading}
-            </h2>
+        <div className={styles.copy}>
+          <p className="eyebrow" data-reveal>
+            {founder.eyebrow}
+          </p>
 
-            <blockquote className={styles.quote} data-reveal>
-              <p>
-                <Placeholder value={founder.pullQuote} />
+          <h2 className={`heading ${styles.heading}`} data-reveal-text>
+            {founder.heading}
+          </h2>
+
+          <p className={styles.opening} data-reveal>
+            {founder.opening}
+          </p>
+
+          <div className={styles.body}>
+            {founder.body.map((paragraph, index) => (
+              <p key={index} data-reveal>
+                {paragraph}
               </p>
-            </blockquote>
-
-            <div className={styles.body} data-reveal>
-              {founder.body.map((paragraph, index) => (
-                <p key={index}>
-                  <Placeholder value={paragraph} />
-                </p>
-              ))}
-            </div>
-
-            <p className={styles.attribution} data-reveal>
-              <span className={styles.name}>
-                <Placeholder value={founder.name} />
-              </span>
-              <span className={styles.role}>
-                <Placeholder value={founder.role} />
-              </span>
-            </p>
+            ))}
           </div>
-        </div>
 
+          <p className={`serif ${styles.pull}`} data-reveal>
+            {founder.pull}
+          </p>
+        </div>
+      </div>
+
+      {/* The film. There is no file yet, so there is no player and no play
+          button that does nothing. */}
+      <div className={`${styles.filmWrap} shell`}>
         <div className={styles.film} data-reveal>
-          <FounderFilm />
+          <div className={styles.filmFrame} aria-hidden="true">
+            <span className={styles.filmBar} />
+            <span className={styles.filmBar} />
+            <span className={styles.filmBar} />
+          </div>
+
+          <div className={styles.filmCopy}>
+            <p className={`mono ${styles.filmStatus}`}>
+              <span className={styles.filmDot} aria-hidden="true" />
+              {founder.film.status}
+            </p>
+            <h3 className={styles.filmHeading}>{founder.film.heading}</h3>
+            <p className={styles.filmBody}>{founder.film.body}</p>
+          </div>
         </div>
       </div>
     </section>

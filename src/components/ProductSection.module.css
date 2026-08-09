@@ -1,179 +1,108 @@
 .section {
-  position: relative;
+  background: var(--background);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gap);
+  align-items: start;
 }
 
 .head {
-  max-width: 52rem;
-  margin-bottom: clamp(3rem, 2rem + 4vw, 5rem);
-}
-
-.heading {
-  margin-block: var(--space-m) var(--space-m);
-}
-
-/* Three columns that collapse to one. Not a card grid: the rule above each
-   item does the separating, so the section stays flat and editorial. */
-.features {
-  display: grid;
-  gap: var(--space-xl) var(--grid-gap);
-}
-
-.feature {
-  padding-top: var(--space-m);
-  border-top: 1px solid var(--hairline-strong);
-}
-
-.featureIndex {
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-small);
-  font-size: var(--text-sm);
-  color: var(--accent);
-  letter-spacing: var(--tracking-wide);
-}
-
-.featureTitle {
-  margin-block: var(--space-xs) var(--space-2xs);
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-heading);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-regular);
-  letter-spacing: var(--tracking-tight);
-}
-
-.featureBody {
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-loose);
-}
-
-/* --- Ingredients --------------------------------------------------------- */
-
-.ingredients {
-  display: grid;
-  gap: clamp(2rem, 1rem + 4vw, 3.5rem);
-}
-
-.ingredientsHeading {
-  margin-bottom: var(--space-s);
-}
-
-.tableWrap {
   min-width: 0;
 }
 
-.tableNote {
-  margin-bottom: var(--space-s);
-  padding: var(--space-xs) var(--space-s);
-  background: var(--accent-quiet);
-  border-left: 2px solid var(--accent);
-  border-radius: 0 var(--radius-m) var(--radius-m) 0;
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-snug);
+.heading {
+  margin-top: var(--space-s);
+  max-width: 14ch;
 }
 
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--text-sm);
-  text-align: left;
+.intro {
+  margin-top: var(--space-m);
+  max-width: 42ch;
 }
 
-.table th {
-  padding: var(--space-2xs) var(--space-s) var(--space-2xs) 0;
-  border-bottom: 1px solid var(--hairline-strong);
-  color: var(--text-muted);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-}
+/* --- Points ---------------------------------------------------------------- */
 
-.table td {
-  padding: var(--space-xs) var(--space-s) var(--space-xs) 0;
-  border-bottom: 1px solid var(--hairline);
-  vertical-align: top;
-  color: var(--text-muted);
-}
-
-.table td:last-child,
-.table th:last-child {
-  padding-right: 0;
-}
-
-/* --- Ritual -------------------------------------------------------------- */
-
-.ritual {
-  margin-top: clamp(3.5rem, 2rem + 6vw, 6rem);
-}
-
-.ritualHeading {
-  margin-bottom: var(--space-xl);
-}
-
-.steps {
+/* A specification list, not four identical cards: hairline-separated rows with
+   a mono index, which is how the rest of the site annotates fact. */
+.points {
   display: grid;
-  gap: var(--space-l) var(--grid-gap);
-  counter-reset: step;
+  gap: 0;
+  min-width: 0;
 }
 
-.step {
-  position: relative;
-  padding: var(--space-l) var(--space-m);
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-l);
+.point {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--hairline-colour);
 }
 
-/* The third step is the argument the whole brand rests on, so it is the one
-   that carries the accent. */
-.step[data-final='true'] {
-  background: var(--accent-quiet);
-  border-color: rgb(196 120 92 / 0.35);
+.point:last-child {
+  border-bottom: 1px solid var(--hairline-colour);
 }
 
-.stepNumber {
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-light);
-  line-height: 1;
-  color: var(--accent);
+.pointIndex {
+  grid-row: 1 / span 2;
+  padding-top: 0.3em;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  color: var(--signal-ink);
 }
 
-.stepTitle {
-  margin-block: var(--space-s) var(--space-2xs);
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-heading);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-regular);
+.pointTitle {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-tight);
 }
 
-.stepBody {
-  color: var(--text-muted);
+.pointBody {
+  margin-top: var(--space-3xs);
+  max-width: 52ch;
+  color: var(--text-secondary);
   font-size: var(--text-sm);
-  line-height: var(--leading-body);
 }
 
-@media (min-width: 48rem) {
-  .features {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+/* --- Ingredient promise ----------------------------------------------------- */
 
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.promiseWrap {
+  margin-top: var(--space-2xl);
 }
+
+.promise {
+  max-width: 30ch;
+  margin-inline: auto;
+  padding: var(--space-l) var(--space-m);
+  text-align: center;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  border-top: 1px solid var(--hairline-colour);
+  border-bottom: 1px solid var(--hairline-colour);
+}
+
+/* --- Breakpoints ------------------------------------------------------------ */
 
 @media (min-width: 64rem) {
-  .ingredients {
+  .inner {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: start;
+    gap: var(--space-2xl);
   }
 
-  .ingredientsHead {
+  .head {
     position: sticky;
-    top: 7rem;
+    top: calc(var(--header-h) + var(--space-l));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .head {
+    position: static;
   }
 }

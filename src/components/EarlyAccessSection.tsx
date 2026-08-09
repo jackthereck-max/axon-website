@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { EmailForm } from './EmailForm';
-import { Placeholder } from './Placeholder';
+import { ProductVisual } from './ProductVisual';
 import { earlyAccess } from '../content/axonContent';
 import { useReveal } from '../hooks/useReveal';
 import styles from './EarlyAccessSection.module.css';
@@ -10,58 +10,58 @@ interface Props {
 }
 
 /**
- * The conversion section.
+ * Section 9: early access.
  *
- * Everything above this is a reason to be here. Three concrete things a member
- * gets, then the form at full size.
+ * The second dark room, and the last thing the visitor sees before the FAQ. The
+ * pack is here too, lit the same way it was in the theatre, so the section that
+ * asks for the email address is also the section that shows what they are
+ * signing up for.
  *
- * The social proof slot renders only when a real signup count exists. It is
- * null and must stay null until the number is real: a hardcoded count is a
- * fabricated claim, and an inflated one on a list this size is obvious anyway.
+ * No countdown, no invented signup count, no "only 500 places", no testimonial
+ * and no founding-member price. None of it is confirmed, and manufactured
+ * scarcity on a product that does not exist yet is the fastest way to lose the
+ * credibility the rest of the page has spent nine sections building.
  */
 export function EarlyAccessSection({ reducedMotion }: Props) {
   const rootRef = useRef<HTMLElement>(null);
-  useReveal(rootRef, { reducedMotion });
+  useReveal(rootRef, { reducedMotion, stagger: 0.07 });
 
   return (
-    <section id="early-access" className={`section ${styles.section}`} ref={rootRef}>
-      <div className="shell">
-        <div className={styles.layout}>
-          <div className={styles.intro}>
-            <p className="eyebrow" data-reveal>
-              {earlyAccess.eyebrow}
-            </p>
-            <h2 className={`heading ${styles.heading}`} data-reveal-text>
-              {earlyAccess.heading}
-            </h2>
-            <p className="lede" data-reveal>
-              {earlyAccess.intro}
-            </p>
+    <section
+      id="early-access"
+      className={`section on-dark ${styles.section}`}
+      data-tone="dark"
+      ref={rootRef}
+    >
+      <div className={`${styles.inner} shell`}>
+        <div className={styles.copy}>
+          <p className="eyebrow" data-reveal>
+            {earlyAccess.eyebrow}
+          </p>
 
-            <div className={styles.form} data-reveal>
-              <EmailForm source="early-access" size="large" />
-            </div>
+          <h2 className={`heading ${styles.heading}`} data-reveal-text>
+            {earlyAccess.heading}
+          </h2>
 
-            {earlyAccess.signupCount !== null ? (
-              <p className={styles.count} data-reveal>
-                {earlyAccess.signupCountTemplate(earlyAccess.signupCount)}
-              </p>
-            ) : null}
+          <p className={`lede ${styles.intro}`} data-reveal>
+            {earlyAccess.intro}
+          </p>
+
+          <div className={styles.form} data-reveal>
+            <EmailForm source="early-access" size="large" />
           </div>
 
-          <ul className={styles.benefits}>
-            {earlyAccess.benefits.map((benefit) => (
-              <li className={styles.benefit} key={benefit.index} data-reveal>
-                <p className={styles.benefitIndex} aria-hidden="true">
-                  {benefit.index}
-                </p>
-                <h3 className={styles.benefitTitle}>{benefit.title}</h3>
-                <p className={styles.benefitBody}>
-                  <Placeholder value={benefit.body} />
-                </p>
+          <ul className={styles.points}>
+            {earlyAccess.points.map((point) => (
+              <li className={styles.point} key={point} data-reveal>
+                {point}
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className={styles.pack} data-reveal>
+          <ProductVisual tone="dark" size="theatre" sweep={!reducedMotion} />
         </div>
       </div>
     </section>

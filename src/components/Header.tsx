@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Button } from './Button';
 import { Wordmark } from './Wordmark';
 import { brand, nav } from '../content/axonContent';
 import { useFocusTrap } from '../hooks/useFocusTrap';
@@ -9,12 +10,15 @@ import styles from './Header.module.css';
 /**
  * Global header.
  *
- * Sits transparent over the hero and condenses once the visitor scrolls: less
- * height, a blurred background and a hairline underneath, so the nav stays
- * legible over content without ever being a solid bar over the hero.
+ * Transparent over the hero, frosted glass once the page moves, and it reads
+ * the section underneath it: the site travels from light into two dark rooms
+ * and back, and a fixed white bar over a black product scene would undo the
+ * whole effect. Sections declare themselves with `data-tone`; the header just
+ * looks at whatever is currently under its own bottom edge.
  */
 export function Header() {
   const [condensed, setCondensed] = useState(false);
+  const [over, setOver] = useState<'light' | 'dark'>('light');
   const [menuRequested, setMenuRequested] = useState(false);
 
   const isCompact = useIsCompact();
@@ -35,19 +39,38 @@ export function Header() {
 
   useEffect(() => {
     let frame = 0;
+    // Read once per scroll burst rather than per frame: the set of dark rooms
+    // does not change, only where they are.
+    const darkRooms = () => document.querySelectorAll<HTMLElement>('[data-tone="dark"]');
+
+    const measure = () => {
+      frame = 0;
+      setCondensed(window.scrollY > 24);
+
+      // The line the header actually sits on, a little below its own bottom.
+      const line = parseFloat(getComputedStyle(document.documentElement).fontSize) * 3;
+      let dark = false;
+      for (const room of darkRooms()) {
+        const rect = room.getBoundingClientRect();
+        if (rect.top <= line && rect.bottom >= line) {
+          dark = true;
+          break;
+        }
+      }
+      setOver(dark ? 'dark' : 'light');
+    };
 
     const onScroll = () => {
       if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        setCondensed(window.scrollY > 32);
-      });
+      frame = window.requestAnimationFrame(measure);
     };
 
-    onScroll();
+    measure();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -61,7 +84,11 @@ export function Header() {
   };
 
   return (
-    <header className={`${styles.header} ${condensed ? styles.condensed : ''}`}>
+    <header
+      className={`${styles.header} ${condensed ? styles.condensed : ''}`}
+      data-over={over}
+      data-menu-open={menuOpen}
+    >
       <div className={`${styles.bar} shell`}>
         <a className={styles.brand} href="#top" aria-label="AXON, back to top">
           <Wordmark />
@@ -84,10 +111,16 @@ export function Header() {
         </nav>
 
         <div className={styles.tail}>
-          <p className={styles.badge}>
-            <span className={styles.badgeDot} aria-hidden="true" />
+          <p className={styles.status}>
+            <span className={styles.statusDot} aria-hidden="true" />
             {brand.statusBadge}
           </p>
+
+          <span className={styles.cta}>
+            <Button variant="primary" href="#early-access">
+              Join early access
+            </Button>
+          </span>
 
           <button
             ref={menuButtonRef}
@@ -130,6 +163,11 @@ export function Header() {
               </a>
             </li>
           ))}
+          <li>
+            <a className={styles.menuLink} href="#faq" onClick={(event) => onNavClick(event, '#faq')}>
+              FAQ
+            </a>
+          </li>
         </ul>
       </div>
     </header>

@@ -1,13 +1,16 @@
+/* The wordmark is the pack's wordmark: a contemporary sans, set heavy and
+   widely tracked, exactly as it reads on the bottle. The site and the product
+   say the name the same way. */
+
 .mark {
   display: inline-block;
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-small);
-  font-weight: var(--weight-medium);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: var(--tracking-wordmark);
-  /* Tracking adds space after the final letter too, which visually shifts the
-     mark left of anything aligned beneath it. */
+  /* Tracking is added after the last glyph too, which throws the mark left of
+     centre. This puts it back. */
   text-indent: var(--tracking-wordmark);
   color: var(--text);
 }

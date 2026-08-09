@@ -1,0 +1,141 @@
+.section {
+  background: var(--background);
+}
+
+.heading {
+  margin-top: var(--space-s);
+  max-width: 20ch;
+}
+
+.intro {
+  margin-top: var(--space-m);
+  max-width: 52ch;
+}
+
+/* --- Track ------------------------------------------------------------------ */
+
+.trackWrap {
+  margin-top: var(--space-xl);
+}
+
+.track {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  gap: var(--space-3xs);
+  padding: var(--space-m) var(--space-m) var(--space-m) var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--background-clean);
+  border: 1px solid var(--hairline-colour);
+}
+
+/* The rail node. Filled for complete, ringed and live for active, hollow for
+   upcoming. Every one of those also carries its status in words. */
+.node {
+  position: absolute;
+  top: var(--space-m);
+  left: var(--space-s);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-secondary);
+  background: transparent;
+}
+
+.stage[data-status='complete'] .node {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.stage[data-status='active'] .node {
+  background: var(--signal);
+  border-color: var(--signal-ink);
+  box-shadow: 0 0 0 4px var(--signal-wash);
+}
+
+.stage[data-status='upcoming'] .node {
+  border-color: var(--silver);
+}
+
+.status {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.stage[data-status='active'] .status {
+  color: var(--signal-ink);
+}
+
+.title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+.body {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.stage[data-status='upcoming'] {
+  background: transparent;
+}
+
+.stage[data-status='upcoming'] .title {
+  color: var(--text-secondary);
+}
+
+/* --- Breakpoints ------------------------------------------------------------ */
+
+@media (min-width: 48rem) {
+  .track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 75rem) {
+  /* One rail, six stops. The hairline runs behind them. */
+  .track {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    position: relative;
+    padding-top: var(--space-l);
+  }
+
+  .track::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--space-l) - 1px);
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--hairline-colour);
+  }
+
+  .stage {
+    padding: var(--space-m) var(--space-m) 0 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .stage[data-status='upcoming'] {
+    background: transparent;
+  }
+
+  /* Centred on the rail, which sits 1px above the row's top edge. */
+  .node {
+    top: -6px;
+    left: 0;
+  }
+}

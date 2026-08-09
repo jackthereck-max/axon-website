@@ -15,6 +15,8 @@ interface Props {
   size?: Size;
   /** Shows the "no spam" line under the field. On by default. */
   showSmallPrint?: boolean;
+  /** Overrides the submit label. The hero asks for early access by name. */
+  buttonLabel?: string;
   className?: string;
 }
 
@@ -35,7 +37,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  *
  * One field only. Every extra field costs conversions.
  */
-export function EmailForm({ source, size = 'default', showSmallPrint = true, className }: Props) {
+export function EmailForm({
+  source,
+  size = 'default',
+  showSmallPrint = true,
+  buttonLabel,
+  className,
+}: Props) {
   const inputId = useId();
   const errorId = `${inputId}-error`;
   const [error, setError] = useState<string | null>(null);
@@ -127,7 +135,7 @@ export function EmailForm({ source, size = 'default', showSmallPrint = true, cla
         </div>
 
         <button className={styles.button} type="submit" disabled={busy}>
-          {busy ? emailForm.buttonBusy : emailForm.button}
+          {busy ? emailForm.buttonBusy : (buttonLabel ?? emailForm.button)}
         </button>
       </div>
 

@@ -19,14 +19,14 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   /* Anchors must clear the fixed header. */
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
 body {
   min-height: 100dvh;
-  background-color: var(--base);
-  color: var(--text);
-  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
   font-size: var(--text-base);
   font-weight: var(--weight-regular);
   line-height: var(--leading-body);
@@ -77,7 +77,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
   text-wrap: balance;
 }
@@ -101,22 +101,24 @@ ol {
 /* -------------------------------------------------------------------------- */
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: var(--radius-s);
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--base);
+  background: var(--signal-wash);
+  color: var(--text-primary);
 }
 
 /* -------------------------------------------------------------------------- */
-/* Film grain                                                                 */
+/* Grain                                                                      */
 /* -------------------------------------------------------------------------- */
 
-/* A fixed, non-interactive noise field over the whole page. This is the single
-   biggest reason the site does not read as a flat dark startup template.
+/* A fixed, non-interactive noise field over the whole page. On a light
+   environment this is the difference between "clean" and "photographic": it
+   gives the flat off-white the tooth of paper rather than the flatness of a
+   default background.
 
    The turbulence is generated once into a 180px tile and repeated, rather than
    filtering one viewport-sized rect. Filtering at viewport size measured as
@@ -129,8 +131,8 @@ ol {
   inset: 0;
   z-index: var(--z-grain);
   pointer-events: none;
-  opacity: 0.04;
-  mix-blend-mode: overlay;
+  opacity: 0.028;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
@@ -147,6 +149,13 @@ ol {
   padding-inline: var(--gutter);
 }
 
+.shell-narrow {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
 /* The 12-column grid. Sections opt into it; they are not forced onto it. */
 .grid {
   display: grid;
@@ -159,17 +168,12 @@ ol {
   padding-block: var(--section-y);
 }
 
-/* `content-visibility: auto` on the offscreen sections was tried here and
-   removed. It did shorten first contentful paint by around 230ms on a throttled
-   mobile CPU, but it left largest contentful paint unchanged, and LCP is the
-   budget that matters. Against no measurable gain it put the one-page nav at
-   risk: every anchor in the header points at a section that would not have been
-   laid out yet on a cold load, so its placeholder height rather than its real
-   height decides where the jump lands. Not worth it for a site whose whole
-   navigation is in-page anchors. */
-
 .section-surface {
   background-color: var(--surface);
+}
+
+.section-sunken {
+  background-color: var(--surface-sunken);
 }
 
 .rule {
@@ -182,40 +186,59 @@ ol {
 /* Type utilities                                                             */
 /* -------------------------------------------------------------------------- */
 
+/* Headlines are sans. The site says what it means in a contemporary voice and
+   leaves the serif for the one place a human is speaking. */
 .display {
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-display);
+  font-family: var(--font-sans);
   font-size: var(--text-display);
-  font-weight: var(--weight-light);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
 }
 
 .heading {
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-heading);
+  font-family: var(--font-sans);
   font-size: var(--text-3xl);
-  font-weight: var(--weight-light);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
 }
 
 .subheading {
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-heading);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-regular);
+  font-family: var(--font-sans);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
 }
 
-.eyebrow {
-  margin: 0;
-  font-size: var(--text-xs);
+/* The founder's voice, and nowhere else. */
+.serif {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--fraunces-quote);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Laboratory annotation: version markers, stage labels, status, small print
+   that wants to read as instrumentation rather than marketing. */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-caps);
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--accent-text);
 }
 
 .lede {
@@ -237,9 +260,8 @@ ol {
 .prose h2 {
   margin-top: var(--space-xl);
   color: var(--text);
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-heading);
   font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-tight);
 }
 
@@ -251,7 +273,7 @@ ol {
 }
 
 .prose a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-underline-offset: 0.2em;
 }
 
@@ -281,9 +303,12 @@ ol {
   top: var(--space-s);
   left: var(--space-s);
   z-index: var(--z-skip);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
   padding: var(--space-xs) var(--space-m);
-  background: var(--text);
-  color: var(--base);
+  background: var(--product-black);
+  color: #ffffff;
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   border-radius: var(--radius-m);
@@ -296,23 +321,11 @@ ol {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Placeholder marker                                                         */
-/* -------------------------------------------------------------------------- */
-
-/* Content the client still has to supply. Deliberately visible: a placeholder
-   that looks like finished copy is how fabricated claims reach production. */
-.placeholder {
-  color: var(--text-muted);
-  border-bottom: 1px dashed var(--accent);
-  font-style: italic;
-}
-
-/* -------------------------------------------------------------------------- */
 /* Reveal                                                                     */
 /* -------------------------------------------------------------------------- */
 
 /* Reveal start states are written by GSAP at runtime, never here, so content is
-   fully visible when JavaScript does not run. */
+   fully visible when JavaScript does not run and under reduced motion. */
 
 /* -------------------------------------------------------------------------- */
 /* Reduced motion                                                             */

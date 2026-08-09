@@ -1,22 +1,33 @@
 .header {
   position: fixed;
   top: 0;
-  left: 0;
   right: 0;
+  left: 0;
   z-index: var(--z-header);
   transition:
-    background-color var(--dur-slow) var(--ease-out),
-    border-color var(--dur-slow) var(--ease-out),
-    backdrop-filter var(--dur-slow) var(--ease-out);
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    backdrop-filter var(--dur-base) var(--ease-out);
   border-bottom: 1px solid transparent;
 }
 
-/* Condensed: the bar shrinks, a blur comes in behind it and a hairline
-   separates it from the content passing underneath. */
+/* Over the hero the header is invisible. Once the page moves it becomes frosted
+   glass: the surface token from the design system, doing its actual job. */
 .condensed {
-  background-color: rgb(20 17 15 / 0.72);
-  border-bottom-color: var(--hairline);
-  backdrop-filter: blur(14px) saturate(1.4);
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border-bottom-color: var(--hairline-colour);
+}
+
+/* Sitting over a dark room, the glass has to be dark or the header turns into a
+   white bar across the product theatre. */
+.header[data-over='dark'].condensed {
+  background: rgb(5 5 5 / 0.72);
+  border-bottom-color: rgb(244 246 246 / 0.14);
+}
+
+.header[data-over='dark'] {
+  color: #f4f6f6;
 }
 
 .bar {
@@ -24,29 +35,24 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-m);
-  padding-block: var(--space-m);
-  transition: padding var(--dur-slow) var(--ease-out);
-}
-
-.condensed .bar {
-  padding-block: var(--space-xs);
+  min-height: var(--header-h);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  flex: 0 0 auto;
-  /* Full-height target without adding to the bar, which sets its own padding. */
   min-height: var(--tap);
-  margin-block: calc(var(--space-2xs) * -1);
+  padding-right: var(--space-2xs);
+  color: inherit;
   text-decoration: none;
-  transition: transform var(--dur-slow) var(--ease-out);
-  transform-origin: left center;
 }
 
-.condensed .brand {
-  transform: scale(0.9);
+.brand :global(.axon-mark),
+.brand span {
+  color: inherit;
 }
+
+/* --- Desktop nav ----------------------------------------------------------- */
 
 .desktopNav {
   display: none;
@@ -55,32 +61,34 @@
 .navList {
   display: flex;
   align-items: center;
-  gap: var(--space-l);
-  /* The links carry a full 44px target; this pulls that back out of the bar so
-     the header keeps its intended height. */
-  margin-block: calc(var(--space-2xs) * -1);
+  gap: var(--space-xs);
 }
 
 .navLink {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  color: var(--text-muted);
+  padding-inline: var(--space-s);
+  color: inherit;
+  opacity: 0.7;
   font-size: var(--text-sm);
-  /* Underlined via text-decoration rather than a bottom-anchored pseudo
-     element, so the rule stays against the text instead of dropping to the
-     bottom of the taller touch target. */
-  text-decoration: underline 1px transparent;
-  text-underline-offset: 0.4em;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
   transition:
-    color var(--dur-base) var(--ease-out),
-    text-decoration-color var(--dur-base) var(--ease-out);
+    opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .navLink:hover {
-  color: var(--text);
-  text-decoration-color: var(--accent);
+  opacity: 1;
+  background: rgb(18 20 21 / 0.05);
 }
+
+.header[data-over='dark'] .navLink:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* --- Tail ------------------------------------------------------------------ */
 
 .tail {
   display: flex;
@@ -88,25 +96,33 @@
   gap: var(--space-s);
 }
 
-.badge {
+.status {
   display: none;
   align-items: center;
-  gap: var(--space-2xs);
-  padding: var(--space-3xs) var(--space-xs);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-pill);
-  color: var(--text-muted);
-  font-size: var(--text-xs);
+  gap: 0.5em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-caps);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.65;
 }
 
-.badgeDot {
-  width: 5px;
-  height: 5px;
+.statusDot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--signal);
+  flex-shrink: 0;
 }
+
+.cta {
+  display: none;
+}
+
+/* --- Menu button ----------------------------------------------------------- */
 
 .menuButton {
   display: inline-flex;
@@ -114,14 +130,14 @@
   justify-content: center;
   width: var(--tap);
   height: var(--tap);
-  margin-right: calc(var(--space-xs) * -1);
-  border-radius: var(--radius-m);
-  color: var(--text);
+  margin-right: calc(var(--space-2xs) * -1);
+  border-radius: var(--radius-pill);
+  color: inherit;
 }
 
 .menuIcon {
-  display: block;
   position: relative;
+  display: block;
   width: 20px;
   height: 12px;
 }
@@ -132,7 +148,10 @@
   width: 100%;
   height: 1.5px;
   background: currentColor;
-  transition: transform var(--dur-base) var(--ease-out);
+  border-radius: 2px;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
 }
 
 .menuIcon span:first-child {
@@ -144,30 +163,34 @@
 }
 
 .menuIcon[data-open='true'] span:first-child {
-  transform: translateY(5px) rotate(45deg);
+  transform: translateY(5.25px) rotate(45deg);
 }
 
 .menuIcon[data-open='true'] span:last-child {
-  transform: translateY(-5px) rotate(-45deg);
+  transform: translateY(-5.25px) rotate(-45deg);
 }
+
+/* --- Compact menu ---------------------------------------------------------- */
 
 .scrim {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: rgb(20 17 15 / 0.6);
+  background: rgb(18 20 21 / 0.4);
   backdrop-filter: blur(2px);
 }
 
 .menu {
   position: absolute;
   top: 100%;
-  left: 0;
   right: 0;
-  padding: var(--space-s) var(--gutter) var(--space-l);
-  background: var(--surface);
-  border-bottom: 1px solid var(--hairline);
-  box-shadow: var(--shadow-soft);
+  left: 0;
+  z-index: var(--z-menu);
+  background: var(--background-clean);
+  border-bottom: 1px solid var(--hairline-colour);
+  box-shadow: var(--shadow-lift);
+  padding: var(--space-s) 0 var(--space-m);
+  color: var(--text-primary);
 }
 
 .menu[hidden] {
@@ -175,20 +198,19 @@
 }
 
 .menuList {
-  display: grid;
-  gap: var(--space-3xs);
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--gutter);
+  max-width: var(--shell-max);
+  margin-inline: auto;
 }
 
 .menuLink {
   display: flex;
   align-items: center;
-  min-height: var(--tap);
-  padding: var(--space-2xs) 0;
-  border-bottom: 1px solid var(--hairline);
-  color: var(--text);
-  font-family: var(--font-display);
-  font-variation-settings: var(--fraunces-small);
-  font-size: var(--text-xl);
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--hairline-colour);
+  font-size: var(--text-lg);
   text-decoration: none;
 }
 
@@ -196,15 +218,23 @@
   border-bottom: 0;
 }
 
-@media (min-width: 40rem) {
-  .badge {
-    display: inline-flex;
-  }
+.menuCta {
+  margin: var(--space-s) var(--gutter) 0;
 }
+
+/* --- Breakpoints ----------------------------------------------------------- */
 
 @media (min-width: 64rem) {
   .desktopNav {
     display: block;
+  }
+
+  .status {
+    display: inline-flex;
+  }
+
+  .cta {
+    display: inline-flex;
   }
 
   .menuButton {

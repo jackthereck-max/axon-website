@@ -6,48 +6,49 @@
  * without opening a component.
  *
  * ---------------------------------------------------------------------------
+ * The one rule that governs this file
+ * ---------------------------------------------------------------------------
+ * Nothing in here may be a placeholder, an instruction to the client, or an
+ * invented fact. This is a client preview: it has to read as finished work.
+ *
+ * Where a fact is not confirmed, the answer is one of exactly two things:
+ *
+ *   1. Leave the element out entirely.
+ *   2. Say, in consumer-facing language, that it will be shared when confirmed.
+ *
+ * The gap is then recorded in CONTENT-TODO.md, which is a repository file and
+ * never rendered. If you find yourself writing "client to supply" in this file,
+ * you are writing it in the wrong file.
+ *
+ * ---------------------------------------------------------------------------
  * Australian cosmetic advertising compliance
  * ---------------------------------------------------------------------------
  * AXON is a cosmetic. A therapeutic claim would make it a therapeutic good
- * requiring ARTG registration, so the copy in this file stays inside cosmetic
- * language.
+ * requiring ARTG registration, so the copy here stays inside cosmetic language.
  *
- * Allowed:  moisturise, hydrate, cleanse, protect, keep skin in good condition,
- *           smooth the appearance of, helps skin look/feel, soften, comfort.
+ * Allowed:  moisturises, hydrates, helps skin feel soft, helps skin feel
+ *           comfortable, helps keep skin in good condition, designed for
+ *           sensitive dry skin, helps skin look or feel smoother.
  *
- * Banned:   repairs, heals, treats, restores the skin barrier, anti-inflammatory,
- *           reduces redness or inflammation, regenerates skin cells, treats
- *           eczema / psoriasis / dermatitis / acne, clinically proven,
- *           dermatologist recommended.
+ * Banned:   repairs, heals, treats, restores the skin barrier,
+ *           anti-inflammatory, reduces redness, regenerates, night repair,
+ *           regeneration, treats eczema / psoriasis / dermatitis / acne,
+ *           clinically proven, dermatologist recommended, dermatologist tested,
+ *           medical grade, therapeutic.
  *
  * Also banned, under ACCC greenwashing enforcement: "clean", "green",
  * "eco-friendly", "sustainable" and similar, unless substantiated. Nothing here
  * is substantiated yet, so none of it appears.
  *
+ * The founder is a doctor. That is biography, not evidence, and the copy never
+ * uses it as proof that the product works.
+ *
  * Nothing in this file may state an ingredient, INCI name, test result,
- * testimonial, review count, press quote, certification, signup number, price
- * or founder biography as fact. Where real content is required and unknown, use
- * the PLACEHOLDER pattern below and list it in CONTENT-TODO.md.
+ * testimonial, review count, press quote, certification, signup number, price,
+ * sample number, laboratory name or launch date as fact.
  *
- * Australian English throughout. No em dashes in public copy.
+ * Australian English throughout. No em dashes and no en dashes in public copy.
  */
-
-/**
- * Marks copy the client still has to supply.
- *
- * Rendered visibly as a placeholder so it can never be mistaken for finished
- * copy. The text inside must describe what is needed, never invent a
- * plausible-sounding fact to stand in for it.
- */
-export const P = (description: string): string => `{{PLACEHOLDER: ${description}}}`;
-
-/** True for any string produced by `P`. Used by components to style it. */
-export const isPlaceholder = (value: string): boolean =>
-  value.startsWith('{{PLACEHOLDER:') && value.endsWith('}}');
-
-/** The description inside a placeholder token, for display. */
-export const placeholderText = (value: string): string =>
-  value.replace(/^\{\{PLACEHOLDER:\s*/, '').replace(/\}\}$/, '');
 
 /* -------------------------------------------------------------------------- */
 /* Brand and metadata                                                         */
@@ -64,7 +65,7 @@ export const brand = {
 export const meta = {
   title: 'AXON | A one-step daily face moisturiser, in development',
   description:
-    'AXON is a one-step daily face moisturiser being developed in Australia for sensitive, dry skin. Join the early-access list for updates as we develop it.',
+    'AXON 01 is a one-step daily face moisturiser being developed in Australia for sensitive, dry skin. Follow the formula and join the early-access list.',
   /** No production domain is confirmed. Update before launch. */
   siteUrl: 'https://axon-skincare.netlify.app',
   ogImage: '/media/og-axon.png',
@@ -76,231 +77,305 @@ export const meta = {
 /* -------------------------------------------------------------------------- */
 
 export const nav = [
-  { label: 'The product', href: '#the-product' },
-  { label: 'The process', href: '#the-process' },
-  { label: 'Founder', href: '#founder' },
+  { label: 'Story', href: '#story' },
+  { label: 'Development', href: '#development' },
+  { label: 'AXON 01', href: '#product' },
   { label: 'Early access', href: '#early-access' },
-  { label: 'FAQ', href: '#faq' },
 ] as const;
 
 /* -------------------------------------------------------------------------- */
-/* Hero                                                                       */
+/* 1. Hero                                                                    */
 /* -------------------------------------------------------------------------- */
 
 export const hero = {
-  eyebrow: 'A ONE-STEP FACE MOISTURISER, IN DEVELOPMENT',
+  eyebrow: 'AXON 01 / IN DEVELOPMENT',
   headline: brand.tagline,
   subcopy:
-    'AXON is being developed for people who want a lighter, simpler way to care for sensitive, dry skin.',
-  secondaryCta: { label: 'Watch the founder story', href: '#founder' },
-  statusBadge: brand.statusBadge,
-  statusLine: 'Coming soon in Australia',
+    'A one-step daily moisturiser being developed for sensitive, dry skin. Less routine. More getting on with your day.',
+  primaryCta: 'Join early access',
+  secondaryCta: { label: 'See why AXON exists', href: '#story' },
+  /** Fine annotations set beside the pack. Fact, not claim. */
+  annotations: [
+    { key: 'Product', value: 'AXON 01' },
+    { key: 'Category', value: 'Daily face moisturiser' },
+    { key: 'Steps', value: 'One' },
+    { key: 'First market', value: 'Australia' },
+  ],
+  status: 'Formula in development',
+  scrollCue: 'Scroll',
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Marquee divider                                                            */
+/* 2. Recognition                                                             */
 /* -------------------------------------------------------------------------- */
 
-export const marquee = 'ONE STEP · DAILY · SENSITIVE SKIN ·';
-
-/* -------------------------------------------------------------------------- */
-/* The product                                                                */
-/* -------------------------------------------------------------------------- */
-
-export const product = {
-  eyebrow: 'THE PRODUCT',
-  heading: 'One product. Considered, not lazy.',
-  intro:
-    'A single daily moisturiser, developed to do its job and then get out of your way. Here is what it is for, who it is for, and what we are deliberately leaving out.',
-  features: [
+export const recognition = {
+  eyebrow: 'THE PROBLEM',
+  heading: 'Skincare became a routine. He wanted one product.',
+  /** Each beat replaces the one before it as the cabinet clears. */
+  beats: [
     {
-      index: '01',
-      title: 'What it does',
-      body: 'Moisturises and hydrates. The brief is skin that feels comfortable and soft through the day, from one step rather than five.',
+      id: 'tried',
+      count: '01',
+      line: 'He tried product after product.',
+      note: 'Cleansers, serums, essences, creams. Some of them twice.',
     },
     {
-      index: '02',
-      title: "Who it's for",
-      body: 'People with sensitive, dry skin who want fewer steps. If your routine has quietly grown to six products, this is being made for you.',
+      id: 'stacked',
+      count: '02',
+      line: 'The routine kept getting longer.',
+      note: 'Five minutes became ten. The shelf filled up. The problem did not go away.',
     },
     {
-      index: '03',
-      title: 'What we left out',
-      body: P(
-        'specific exclusions the formulation will be free from, for example fragrance or essential oils. Client to confirm once the formula is locked, and only list exclusions that are true of the final formulation',
-      ),
+      id: 'missing',
+      count: '03',
+      line: 'None of it was the one product he actually wanted.',
+      note: 'Something simple enough to use every day without thinking about it.',
     },
   ],
-  ingredients: {
-    heading: 'Every ingredient, listed in plain English.',
-    body: 'When the formulation is final, every ingredient will be published here with its INCI name and what it is actually doing. No proprietary blends, no unnamed complexes.',
-    note: 'The formulation is still being finalised. This table is the format the final ingredient list will be published in, not a draft of it.',
-    columns: { inci: 'INCI name', purpose: 'What it does' },
-    /**
-     * Deliberately empty of real data. Rows carry placeholders only. Do not
-     * populate these with plausible cosmetic ingredients: an invented INCI list
-     * is a fabricated factual claim and a labelling compliance risk.
-     */
-    rows: [
-      { inci: P('INCI name 1'), purpose: P('plain-English purpose, client to supply') },
-      { inci: P('INCI name 2'), purpose: P('plain-English purpose, client to supply') },
-      { inci: P('INCI name 3'), purpose: P('plain-English purpose, client to supply') },
-      { inci: P('INCI name 4'), purpose: P('plain-English purpose, client to supply') },
-      { inci: P('INCI name 5'), purpose: P('plain-English purpose, client to supply') },
-    ],
-  },
-  ritual: {
-    heading: 'The one-step ritual.',
-    steps: [
-      { number: '01', title: 'Cleanse', body: 'However you already do it. We are not replacing that.' },
-      {
-        number: '02',
-        title: 'AXON',
-        body: 'A small amount over the face, morning or evening, or both if you want to.',
-      },
-      { number: '03', title: "That's it", body: 'There is no step three. That is the entire point.' },
-    ],
-  },
+  closing: 'So he stopped looking for it and started developing it.',
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* The process                                                                */
-/* -------------------------------------------------------------------------- */
-
-export type MilestoneStatus = 'complete' | 'in-progress' | 'upcoming';
-
-export const process = {
-  eyebrow: 'THE PROCESS',
-  heading: "We're building this in the open.",
-  intro:
-    'Most brands appear fully formed and never mention the eighteen months before that. We would rather show the work, including the parts that are not finished.',
-  statusLabels: {
-    complete: 'Complete',
-    'in-progress': 'In progress',
-    upcoming: 'Upcoming',
-  } satisfies Record<MilestoneStatus, string>,
-  milestones: [
-    {
-      id: 'concept',
-      title: 'Concept',
-      status: 'complete' as MilestoneStatus,
-      date: P('date this stage completed'),
-      body: 'The decision to make one moisturiser rather than a range, and to develop it for sensitive, dry skin.',
-    },
-    {
-      id: 'brief',
-      title: 'Formulation brief',
-      status: 'complete' as MilestoneStatus,
-      date: P('date this stage completed'),
-      body: 'The written brief handed to the formulators: texture, finish, what the product has to feel like, and what it must not contain.',
-    },
-    {
-      id: 'samples',
-      title: 'Lab samples',
-      status: 'in-progress' as MilestoneStatus,
-      date: P('date this stage started'),
-      body: P(
-        'short note on where sample development currently stands, for example which round of samples is being assessed. Client to supply and update as it changes',
-      ),
-    },
-    {
-      id: 'stability',
-      title: 'Stability testing',
-      status: 'upcoming' as MilestoneStatus,
-      date: P('expected date or quarter'),
-      body: 'Testing how the formulation holds up over time and across temperatures. This determines the shelf life and the packaging.',
-    },
-    {
-      id: 'packaging',
-      title: 'Packaging',
-      status: 'upcoming' as MilestoneStatus,
-      date: P('expected date or quarter'),
-      body: P('short note on packaging decisions still to be made. Client to supply'),
-    },
-    {
-      id: 'launch',
-      title: 'Launch',
-      status: 'upcoming' as MilestoneStatus,
-      date: P('expected launch window. Do not publish a specific date until it is certain'),
-      body: 'First release in Australia, to the early-access list before anyone else.',
-    },
-  ],
-  closing: "Join the list and you'll hear about each stage as it happens.",
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Founder                                                                    */
+/* 3. Founder                                                                 */
 /* -------------------------------------------------------------------------- */
 
 export const founder = {
   eyebrow: 'FOUNDER',
-  heading: 'Why AXON exists.',
-  /**
-   * The founder's name, background and story are not supplied. Do not invent
-   * them, and do not infer a profession, a city or a credential from anything
-   * elsewhere in the repository.
-   */
-  name: P("founder's name"),
-  role: P("founder's role or one-line description, for example 'Founder, AXON'"),
-  pullQuote: P(
-    'one line from the founder, in their own words, about why they started AXON. This is set large in the display serif, so it wants to be short',
-  ),
+  heading: 'It started with what he could not find.',
+  opening:
+    'AXON did not begin with a product range. It began with one person’s bathroom cabinet full of products that never felt quite right.',
   body: [
-    P(
-      'first paragraph of the founder story: what the founder was dealing with, and what was frustrating about the routines available. Written in the founder\'s own words and approved by them',
-    ),
-    P(
-      'second paragraph: what they decided to make instead, and why one step rather than a range. Keep this to what the product does cosmetically. It must not describe treating a skin condition',
-    ),
+    'The founder is a doctor with sensitive, dry skin. His face could still feel uncomfortable and often look red, and none of the routines he worked through changed that in a way that felt worth the effort.',
+    'What frustrated him was not only the skin. It was the shape of the category. Six steps, a vocabulary you have to learn, and very little of it spoken to men in a way that did not turn skincare into a performance.',
+    'So the brief became narrow on purpose. One product he would genuinely want to use every day, developed for skin like his, simple enough that using it never becomes a decision.',
+    'That work is now underway with a Korean cosmetic formulation laboratory. The formula is not finished, and it is being revised, which is why this site shows the development rather than a launch.',
   ],
-  portraitAlt: P('description of the founder portrait, for screen readers'),
-  portraitCaption: 'Founder portrait to be commissioned.',
+  /** Set in the serif. The founder speaks once, in his own register. */
+  pull: 'One product he would actually want to use every day.',
+  /**
+   * No founder photograph has been supplied, and inventing one, casting a stock
+   * model, or drawing a silhouette would all be worse than not having it. The
+   * portrait frame renders as a designed plate until the real photograph lands.
+   * See CONTENT-TODO.md.
+   */
+  portrait: {
+    src: null as string | null,
+    alt: '',
+    /** Consumer-facing, and true. */
+    caption: 'Founder portrait to come.',
+    /** The annotations that stand in the frame in the meantime. */
+    plate: [
+      { key: 'Founder', value: 'A doctor with sensitive, dry skin' },
+      { key: 'Based', value: 'Australia' },
+      { key: 'Working with', value: 'A Korean cosmetic formulation laboratory' },
+    ],
+  },
   film: {
-    heading: 'The founder story',
-    duration: P('film runtime'),
-    playLabel: 'Play the founder story',
-    posterAlt: P('description of the founder film poster frame, for screen readers'),
-    pendingHeading: 'Film not yet shot',
-    pendingBody:
-      'The founder story film has not been produced. Once it exists, drop the file in and this becomes a click-to-play player with captions.',
+    heading: 'The founder film',
+    status: 'Founder film in production',
+    body: 'A short film on why AXON exists, and what a one-step routine actually has to do. It will be published here when it is finished.',
+    /** Nothing to play yet, so the poster is not a fake play button. */
+    src: null as string | null,
   },
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Early access                                                               */
+/* 4. Formulation loop                                                        */
+/* -------------------------------------------------------------------------- */
+
+export const formulation = {
+  eyebrow: 'THE LOOP',
+  heading: 'The formula is not finished. That is the point.',
+  intro:
+    'Each version is used in daily life, documented and returned to the laboratory for refinement.',
+  /** Five beats, in order. The sequence label is one word per step. */
+  steps: [
+    {
+      id: 'sample',
+      label: 'Sample',
+      title: 'A version arrives',
+      body: 'The laboratory sends a new version of the formula, made to the current brief.',
+    },
+    {
+      id: 'use',
+      label: 'Use',
+      title: 'It goes into a normal routine',
+      body: 'The founder uses it himself, the way anyone would use it. Every morning, on his own skin, in real conditions.',
+    },
+    {
+      id: 'note',
+      label: 'Note',
+      title: 'Texture, finish, feel, usability',
+      body: 'How it spreads. How it sits after ten minutes. Whether it is comfortable all day, and whether he wants to reach for it again tomorrow.',
+    },
+    {
+      id: 'refine',
+      label: 'Refine',
+      title: 'The notes go back',
+      body: 'Those observations return to the laboratory, and the formulators adjust the formula against them.',
+    },
+    {
+      id: 'repeat',
+      label: 'Repeat',
+      title: 'And again',
+      body: 'A revised version comes back, and the loop starts over. It ends when the product is right, not when the calendar says so.',
+    },
+  ],
+  stage: {
+    label: 'Current stage',
+    value: 'Formula refinement',
+  },
+  /** An honest limit on what personal use is and is not. */
+  disclaimer:
+    'This is one person using samples in daily life and describing how they feel to use. It is product development, not a clinical study, and nothing here is presented as evidence of a result.',
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* 5. Product theatre                                                         */
+/* -------------------------------------------------------------------------- */
+
+export const theatre = {
+  eyebrow: 'AXON 01',
+  /** Three messages, revealed against a visible change in the product. */
+  messages: [
+    { id: 'one-step', title: 'One daily step', note: 'Applied after cleansing. Nothing layered on top required.' },
+    {
+      id: 'sensitive',
+      title: 'Developed for sensitive, dry skin',
+      note: 'The brief the formulators are working to.',
+    },
+    {
+      id: 'refining',
+      title: 'The formula is still being refined',
+      note: 'Version by version, until it is right.',
+    },
+  ],
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* 6. Product experience                                                      */
+/* -------------------------------------------------------------------------- */
+
+export const product = {
+  eyebrow: 'THE BRIEF',
+  heading: 'One product. Considered from every angle.',
+  intro:
+    'A single daily moisturiser, developed to do its job and then get out of your way. This is the brief the formulators are working to.',
+  points: [
+    {
+      index: '01',
+      title: 'Light enough for every day',
+      body: 'It has to be something you would use each morning without thinking about it, not a product you save for a good night’s sleep.',
+    },
+    {
+      index: '02',
+      title: 'Comfortable on sensitive, dry skin',
+      body: 'Developed to moisturise and to help skin feel comfortable and soft through the day. That is the target it is being measured against.',
+    },
+    {
+      index: '03',
+      title: 'Simple enough to become automatic',
+      body: 'One moisturising step after cleansing. No sequence to learn and nothing that only works if you also bought the other four.',
+    },
+    {
+      index: '04',
+      title: 'Honest about the details',
+      body: 'Texture, finish and the full formulation will be published here once they are confirmed, in plain English.',
+    },
+  ],
+  /**
+   * The ingredient table stays hidden until real information exists. This is a
+   * commitment, not a table of blanks.
+   */
+  ingredientPromise:
+    'Every ingredient will be published in plain English when the formula is final.',
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* 7. Ritual                                                                  */
+/* -------------------------------------------------------------------------- */
+
+export const ritual = {
+  eyebrow: 'THE ROUTINE',
+  steps: [
+    { id: 'cleanse', title: 'Cleanse', note: 'However you already do it.' },
+    { id: 'axon', title: 'AXON', note: 'One step, over the face.' },
+    { id: 'done', title: 'Done', note: 'There is no step three.' },
+  ],
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* 8. Development progress                                                    */
+/* -------------------------------------------------------------------------- */
+
+export type StageStatus = 'complete' | 'active' | 'upcoming';
+
+export const development = {
+  eyebrow: 'PROGRESS',
+  heading: 'In development, not pretending to be finished.',
+  intro:
+    'Where AXON 01 actually is today. This updates as each stage moves, and no stage carries a date until that date is certain.',
+  statusLabels: {
+    complete: 'Complete',
+    active: 'In progress',
+    upcoming: 'Upcoming',
+  } satisfies Record<StageStatus, string>,
+  stages: [
+    {
+      id: 'concept',
+      title: 'Concept',
+      status: 'complete' as StageStatus,
+      body: 'One moisturiser rather than a range, developed for sensitive, dry skin.',
+    },
+    {
+      id: 'brief',
+      title: 'Formulation brief',
+      status: 'complete' as StageStatus,
+      body: 'The written brief handed to the laboratory: texture, finish, and what the product has to feel like in daily use.',
+    },
+    {
+      id: 'refinement',
+      title: 'Formula refinement',
+      status: 'active' as StageStatus,
+      body: 'Versions arriving, being used daily, documented and returned for revision.',
+    },
+    {
+      id: 'stability',
+      title: 'Stability and compatibility work',
+      status: 'upcoming' as StageStatus,
+      body: 'How the formula holds up over time, and how it behaves in its packaging.',
+    },
+    {
+      id: 'packaging',
+      title: 'Packaging',
+      status: 'upcoming' as StageStatus,
+      body: 'The pack shown on this site is a design study. The final packaging is not decided.',
+    },
+    {
+      id: 'launch',
+      title: 'Launch preparation',
+      status: 'upcoming' as StageStatus,
+      body: 'First release in Australia, to the early-access list before anyone else.',
+    },
+  ],
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* 9. Early access                                                            */
 /* -------------------------------------------------------------------------- */
 
 export const earlyAccess = {
   eyebrow: 'EARLY ACCESS',
-  heading: 'Be first, and help shape it.',
+  heading: 'Follow the formula before the launch.',
   intro:
-    'The early-access list is small on purpose. It is where the product gets decided, not just announced.',
-  benefits: [
-    {
-      index: '01',
-      title: 'First access at launch',
-      body: 'The list is emailed before the product is available to anyone else.',
-    },
-    {
-      index: '02',
-      title: 'Founding-member pricing',
-      body: P(
-        'the founding-member offer, for example a discount or a fixed price for the first order. Client to confirm the exact offer before this is published',
-      ),
-    },
-    {
-      index: '03',
-      title: 'A say in the final product',
-      body: 'A short survey while the formulation is still open, on texture, finish and what you want left out.',
-    },
+    'Get meaningful development updates, opportunities to share feedback, and first notice when AXON 01 is ready.',
+  /** Three things the list actually gets. Nothing here is an unconfirmed offer. */
+  points: [
+    'Development updates as each stage moves, written by the founder.',
+    'A say in the product while the formula is still open, on texture, finish and feel.',
+    'First notice when AXON 01 is ready in Australia.',
   ],
-  /**
-   * Renders only when a real, verified number is supplied. Leave as null.
-   * A hardcoded count is fabricated social proof.
-   */
-  signupCount: null as number | null,
-  signupCountNote: P('signup count. Hidden until a real number is available'),
-  signupCountTemplate: (count: number) => `${count.toLocaleString('en-AU')} people on the list`,
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -310,9 +385,10 @@ export const earlyAccess = {
 export const emailForm = {
   label: 'Email address',
   placeholder: 'your@email.com',
-  button: 'Join the early-access list',
-  buttonBusy: 'Joining...',
-  smallPrint: 'No spam. Occasional updates as we develop. Unsubscribe anytime.',
+  button: 'Join the development list',
+  buttonHero: 'Join early access',
+  buttonBusy: 'Joining',
+  smallPrint: 'Occasional development updates. No spam. Unsubscribe anytime.',
   errors: {
     empty: 'Enter your email address so we know where to send updates.',
     invalid: 'That does not look like an email address. Check it and try again.',
@@ -321,63 +397,49 @@ export const emailForm = {
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* FAQ                                                                        */
+/* 10. FAQ                                                                    */
 /* -------------------------------------------------------------------------- */
 
 /**
- * Answers are provisional on purpose. "We are still finalising X" is honest,
- * on-brand for a build-in-public project, and safer than a fabricated answer.
+ * Every answer is either true today or an honest "not confirmed yet". No
+ * question is answered with a fabricated fact, and no question the client has
+ * not decided (fragrance, animal testing, manufacturing, price, date) is
+ * answered as though it has been.
  */
 export const faq = {
   eyebrow: 'FAQ',
-  heading: 'The questions we actually get.',
+  heading: 'The questions worth answering now.',
   items: [
     {
-      q: 'When is it launching?',
-      a: "We haven't set a date. The formulation has to be finished and stability tested first, and we would rather be late than ship something we are not happy with. The early-access list hears the date before it is announced anywhere else.",
+      q: 'What is AXON 01?',
+      a: 'A one-step daily face moisturiser, currently in development. One product, used after cleansing, developed to moisturise and to help skin feel comfortable through the day.',
     },
     {
-      q: 'What does "one step" actually mean?',
-      a: 'It means one product after cleansing, rather than a serum, an essence, a moisturiser and whatever else. AXON is being developed to moisturise and hydrate in a single application, so the rest of the routine is optional rather than assumed.',
+      q: 'What does one step actually mean?',
+      a: 'One product after you cleanse, rather than a serum, an essence, a moisturiser and whatever else. The rest of a routine becomes optional instead of assumed.',
     },
     {
-      q: 'Is it suitable for sensitive skin?',
-      a: 'Sensitive, dry skin is who we are developing it for, and it is the priority the formulators are working to. We will publish the full ingredient list before launch so you can check it against anything you personally react to. If you have a diagnosed skin condition, talk to your doctor or pharmacist rather than relying on a website.',
+      q: 'Who is it being developed for?',
+      a: 'People with sensitive, dry skin who want a lighter, simpler routine. It is being developed by a founder with that skin, for daily use rather than for a special occasion.',
     },
     {
-      q: 'Will it be fragrance-free?',
-      a: P(
-        'the fragrance position. This is one of the most common questions for sensitive-skin products and needs a definite answer before launch. Client to confirm',
-      ),
+      q: 'Where is development up to?',
+      a: 'Formula refinement. Versions come from a Korean cosmetic formulation laboratory, get used in daily life, and go back with notes on texture, finish and comfort. Stability work, packaging and launch preparation come after that.',
     },
     {
-      q: 'Where will it ship?',
-      a: 'Australia first. We are launching here because it is where we are, and because getting one market right matters more than being everywhere. Other countries will depend on demand and on the regulatory work each one needs.',
+      q: 'Are the ingredients final?',
+      a: 'Not yet. The formula is still being revised, so publishing an ingredient list now would mean publishing one that changes. Every ingredient will be listed here in plain English once the formula is final.',
     },
     {
-      q: 'How much will it cost?',
-      a: P(
-        'the price or price range. Do not publish a number until it is confirmed, and remember the early-access list has been promised founding-member pricing',
-      ),
+      q: 'When will you share launch information?',
+      a: 'When it is certain. There is no launch date to announce, and putting a provisional one on a website is how a development project starts making promises it has not earned. The early-access list hears first.',
     },
     {
-      q: 'Is it tested on animals?',
-      a: P(
-        'the animal testing position. Australia bans cosmetic animal testing under the Industrial Chemicals Act, so this can almost certainly be answered plainly, but the client should confirm it applies across their whole supply chain before it is published',
-      ),
+      q: 'Where will it launch first?',
+      a: 'Australia. Getting one market right matters more than being in several, and it is where AXON is being developed.',
     },
   ],
 } as const;
-
-/* -------------------------------------------------------------------------- */
-/* Trust row                                                                  */
-/* -------------------------------------------------------------------------- */
-
-export const trust = [
-  { label: 'Made in Australia', pending: P('confirm where the product is manufactured and filled before publishing this') },
-  { label: 'Every ingredient listed', pending: null },
-  { label: 'Not tested on animals', pending: P('confirm before publishing') },
-] as const;
 
 /* -------------------------------------------------------------------------- */
 /* Footer                                                                     */
@@ -386,6 +448,7 @@ export const trust = [
 export const footer = {
   heading: 'One step. Then get on with your day.',
   blurb: 'A one-step daily face moisturiser, in development in Australia.',
+  note: 'The product shown on this site is a design study. AXON 01 is in development and is not available for sale.',
   social: [{ label: 'Instagram', href: 'https://www.instagram.com/axonkosmetica/' }],
   legal: [
     { label: 'Privacy', href: '/privacy' },
@@ -406,13 +469,13 @@ export const thankYou = {
     heading: 'What happens next',
     items: [
       'An occasional email as each development stage lands. Not weekly, not automated.',
-      'A short survey while the formulation is still open, so you can put your view into it.',
-      'First access when AXON goes on sale in Australia.',
+      'A chance to share feedback while the formula is still open.',
+      'First notice when AXON 01 is ready in Australia.',
     ],
   },
   referral: {
     heading: 'Know someone with the same problem?',
-    body: 'Share your link. If they join, we will know it came from you.',
+    body: 'Share the site with them.',
     copyLabel: 'Copy link',
     copiedLabel: 'Copied',
     shareLabel: 'Share',
