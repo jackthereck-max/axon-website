@@ -1,74 +1,82 @@
 /* AXON design tokens.
-   Quiet Signal: the site opens in darkness and resolves into mineral light. */
+   Warm apothecary dark. Every colour, size, space and easing used anywhere on
+   the site is declared here. Components reference these names, never raw values.
+
+   Contrast, measured against the two surfaces (WCAG 2.1, 4.5:1 body / 3:1 large
+   and UI):
+
+     --text on --base            16.45:1
+     --text on --surface         15.43:1
+     --text-muted on --base       7.13:1
+     --text-muted on --surface    6.69:1
+     --accent on --base           5.54:1
+     --accent on --surface        5.20:1
+     --base on --accent           5.54:1   filled buttons: ink label on clay
+
+   The one pair that fails is --text on --accent (2.97:1). Never put the warm
+   off-white on the clay. Filled controls use --base for their label. */
 
 :root {
-  /* --- Palette ---------------------------------------------------------- */
-  --ink: #090b0d;
-  --graphite: #171b1f;
-  --mineral: #eceae5;
-  --porcelain: #f7f6f2;
-  --alloy: #a7afb7;
-  --signal: #6f9eff;
-  --warmth: #b8796f;
+  /* --- Palette ----------------------------------------------------------- */
+  --base: #14110f;
+  --surface: #1c1815;
+  /* One step above surface, for insets inside an already-elevated card. */
+  --surface-high: #241f1b;
+  --text: #f4efe9;
+  --text-muted: #a79e94;
+  --accent: #c4785c;
+  /* Clay at reduced intensity, for large fills and washes that carry no text. */
+  --accent-quiet: rgb(196 120 92 / 0.14);
+  --accent-hover: #d38a6d;
 
-  /* Derived steps. Kept few on purpose, and each one is a contrast decision:
-     the raw palette is beautiful and several of its members cannot legally
-     carry text, so these are the readable equivalents.
+  --hairline: rgb(244 239 233 / 0.1);
+  --hairline-strong: rgb(244 239 233 / 0.22);
 
-       --alloy-dim  secondary text on mineral/porcelain  5.2:1 on #ECEAE5
-       --alloy-mid  secondary text on ink/graphite       5.1:1 on #090B0D
-       --signal-dim signal blue that can carry text      5.3:1 on #ECEAE5 */
-  --ink-raised: #101417;
-  --graphite-soft: #21262b;
-  --alloy-dim: #5a6169;
-  --alloy-mid: #7c848c;
-  --mineral-shade: #dedbd4;
-  --signal-dim: #2f5bb7;
-
-  /* --- Semantic: dark surfaces (default) --------------------------------- */
-  --surface: var(--ink);
-  --surface-raised: var(--graphite);
-  --text: var(--porcelain);
-  /* #a7afb7 on #090b0d is 8.1:1. Safe for body text. */
-  --text-muted: var(--alloy);
-  /* Hairlines only. Never used for text. */
-  --line: rgb(167 175 183 / 0.18);
-  --line-strong: rgb(167 175 183 / 0.34);
-  --accent: var(--signal);
-  --accent-text: var(--signal);
+  /* Status, used by the development timeline only. Hue carries no meaning on
+     its own here: each state also carries a text label. */
+  --status-done: #8a9a7b;
+  --status-active: var(--accent);
+  --status-upcoming: var(--text-muted);
 
   /* --- Typography -------------------------------------------------------- */
-  --font-sans:
-    'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, -apple-system,
-    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-serif: 'Newsreader Variable', 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-body:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
 
-  /* Fluid scale, 360px to 1440px viewport. Conservative maximums so the
-     hero word never outgrows a narrow screen. */
-  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
-  --step-0: clamp(0.9375rem, 0.9rem + 0.19vw, 1.0625rem);
-  --step-1: clamp(1.0625rem, 0.99rem + 0.33vw, 1.25rem);
-  --step-2: clamp(1.25rem, 1.11rem + 0.63vw, 1.625rem);
-  --step-3: clamp(1.5rem, 1.24rem + 1.17vw, 2.25rem);
-  --step-4: clamp(1.875rem, 1.4rem + 2.1vw, 3.125rem);
-  --step-5: clamp(2.25rem, 1.4rem + 3.78vw, 4.5rem);
-  --step-6: clamp(2.625rem, 1.32rem + 5.8vw, 6rem);
+  /* Fluid scale, 360px to 1440px viewport. */
+  --text-xs: clamp(0.75rem, 0.73rem + 0.09vw, 0.8125rem);
+  --text-sm: clamp(0.8125rem, 0.79rem + 0.13vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.97rem + 0.16vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.24rem + 0.6vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.8rem + 2vw, 3.75rem);
+  --text-display: clamp(2.75rem, 7vw, 6rem);
 
-  --leading-tight: 1.04;
-  --leading-snug: 1.18;
-  --leading-body: 1.55;
-  --leading-loose: 1.7;
+  --leading-display: 0.98;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+  --leading-loose: 1.75;
 
-  --tracking-display: -0.028em;
+  --tracking-display: -0.03em;
   --tracking-tight: -0.015em;
   --tracking-normal: 0;
-  --tracking-wide: 0.08em;
-  --tracking-wordmark: 0.22em;
-  --tracking-eyebrow: 0.16em;
+  --tracking-wide: 0.06em;
+  --tracking-caps: 0.14em;
+  --tracking-wordmark: 0.24em;
 
+  --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+
+  /* Fraunces variable axes. Large display sizes take a low weight and a high
+     optical size, which is where the brand character lives. */
+  --fraunces-display: 'opsz' 144, 'SOFT' 0, 'WONK' 1;
+  --fraunces-heading: 'opsz' 72, 'SOFT' 0, 'WONK' 1;
+  --fraunces-small: 'opsz' 24, 'SOFT' 0, 'WONK' 0;
 
   /* --- Space ------------------------------------------------------------- */
   --space-3xs: 0.25rem;
@@ -80,71 +88,42 @@
   --space-xl: 3.5rem;
   --space-2xl: 5rem;
   --space-3xl: 7.5rem;
-  --section-y: clamp(4.5rem, 3rem + 7vw, 10rem);
+  /* Big vertical rhythm: 96px at 360px wide, 176px from 1440px up. */
+  --section-y: clamp(6rem, 3.6rem + 10.7vw, 11rem);
 
   /* --- Layout ------------------------------------------------------------ */
+  --shell-max: 80rem; /* 1280px */
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);
+  --grid-columns: 12;
+  --grid-gap: clamp(1.25rem, 0.9rem + 1.6vw, 2.5rem);
   --measure: 62ch;
-  --measure-tight: 44ch;
-  --shell-max: 82.5rem;
-  --gutter: clamp(1.25rem, 0.9rem + 1.8vw, 3.5rem);
-  --radius-s: 2px;
-  --radius-m: 4px;
+  --measure-tight: 46ch;
+
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --radius-l: 14px;
   --radius-pill: 999px;
   --tap: 44px;
 
   /* --- Motion ------------------------------------------------------------ */
-  /* Long deceleration, no overshoot. Nothing here bounces. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 180ms;
-  --dur-base: 320ms;
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
   --dur-slow: 520ms;
-  --dur-reveal: 620ms;
-  --dur-film: 900ms;
+  --dur-reveal: 600ms;
 
   /* --- Elevation --------------------------------------------------------- */
-  --shadow-soft: 0 1px 2px rgb(9 11 13 / 0.06), 0 8px 24px rgb(9 11 13 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(9 11 13 / 0.08), 0 18px 48px rgb(9 11 13 / 0.1);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.35), 0 22px 60px rgb(0 0 0 / 0.4);
 
-  --z-canvas: 0;
+  /* --- Stacking ---------------------------------------------------------- */
   --z-content: 10;
+  --z-grain: 40;
   --z-header: 60;
   --z-menu: 70;
-  --z-modal: 80;
-  --z-intro: 90;
-
-  color-scheme: dark;
-}
-
-/* Mineral light sections. Applied per section, not per page, so the site can
-   travel from darkness into light without a theme switch. */
-.on-light {
-  --surface: var(--mineral);
-  --surface-raised: var(--porcelain);
-  --text: var(--ink);
-  /* The palette alloy is far too light to carry text on mineral, so light
-     sections use the dimmed step for every muted string. */
-  --text-muted: var(--alloy-dim);
-  --line: rgb(23 27 31 / 0.14);
-  --line-strong: rgb(23 27 31 / 0.28);
-  /* Signal blue at full brightness fails AA on mineral, so light sections use
-     the dimmed step for anything that carries meaning. */
-  --accent: var(--signal);
-  --accent-text: var(--signal-dim);
-
-  color-scheme: light;
-}
-
-.on-dark {
-  --surface: var(--ink);
-  --surface-raised: var(--graphite);
-  --text: var(--porcelain);
-  --text-muted: var(--alloy);
-  --line: rgb(167 175 183 / 0.18);
-  --line-strong: rgb(167 175 183 / 0.34);
-  --accent: var(--signal);
-  --accent-text: var(--signal);
+  --z-skip: 200;
 
   color-scheme: dark;
 }

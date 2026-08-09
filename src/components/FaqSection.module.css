@@ -1,0 +1,101 @@
+.layout {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 4rem);
+  align-items: start;
+}
+
+.heading {
+  margin-top: var(--space-m);
+}
+
+.list {
+  display: grid;
+  min-width: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.question {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  width: 100%;
+  min-height: var(--tap);
+  padding-block: var(--space-m);
+  text-align: left;
+  color: var(--text);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.trigger:hover {
+  color: var(--accent);
+}
+
+.questionText {
+  font-family: var(--font-display);
+  font-variation-settings: var(--fraunces-small);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* A plus that becomes a minus. Two rules, one of which rotates. */
+.marker {
+  position: relative;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+}
+
+.marker span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--accent);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.marker span:last-child {
+  transform: rotate(90deg);
+}
+
+.marker[data-open='true'] span:last-child {
+  transform: rotate(0deg);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.answer {
+  padding-bottom: var(--space-m);
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-loose);
+}
+
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  }
+
+  .head {
+    position: sticky;
+    top: 7rem;
+  }
+}

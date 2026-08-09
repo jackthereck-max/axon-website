@@ -1,25 +1,17 @@
 import styles from './Wordmark.module.css';
 
 interface Props {
-  /** Renders as an h1-free brand mark by default. */
   as?: 'span' | 'div';
   size?: 'sm' | 'md' | 'lg';
 }
 
 /**
- * The AXON wordmark.
+ * The AXON wordmark: letterspaced uppercase Fraunces.
  *
- * Carefully spaced uppercase sans. The counter of the O carries one narrow
- * alloy cut, which is the only piece of custom drawing in the mark. The X is
- * left alone: it is a letter, not a neuron.
+ * Wide tracking on a high-contrast serif is the oldest apothecary signal there
+ * is, which is exactly the association this brand wants and the reason the mark
+ * is not set in the body sans.
  */
 export function Wordmark({ as: Tag = 'span', size = 'md' }: Props) {
-  return (
-    <Tag className={`${styles.mark} ${styles[size]}`} aria-label="AXON">
-      <span aria-hidden="true">
-        A<span className={styles.x}>X</span>
-        <span className={styles.o}>O</span>N
-      </span>
-    </Tag>
-  );
+  return <Tag className={`${styles.mark} ${styles[size]}`}>AXON</Tag>;
 }

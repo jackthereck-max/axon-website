@@ -1,0 +1,112 @@
+.form {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  padding: var(--space-3xs);
+  background: rgb(244 239 233 / 0.04);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-l);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.row:focus-within {
+  border-color: var(--accent);
+}
+
+.field {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-xs) var(--space-s);
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: var(--text-base);
+  border-radius: var(--radius-m);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* The field sits inside a container that already shows focus, and doubling the
+   ring reads as an error state. The container's accent border is the focus
+   indicator, and it meets the 3:1 non-text requirement on both surfaces. */
+.input:focus-visible {
+  outline: none;
+}
+
+.button {
+  flex: 0 0 auto;
+  min-height: var(--tap);
+  padding: var(--space-xs) var(--space-l);
+  background: var(--accent);
+  /* Ink on clay is 5.54:1. The warm off-white on clay is 2.97:1 and must not
+     be used here. */
+  color: var(--base);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  border-radius: var(--radius-m);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.error {
+  margin-top: var(--space-2xs);
+  color: var(--accent-hover);
+  font-size: var(--text-sm);
+}
+
+.smallPrint {
+  margin-top: var(--space-xs);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+
+/* Large: the early-access section, where the form is the point of the page. */
+.large .row {
+  padding: var(--space-3xs);
+}
+
+.large .input {
+  min-height: 3.5rem;
+  font-size: var(--text-lg);
+}
+
+.large .button {
+  min-height: 3.5rem;
+  font-size: var(--text-base);
+}
+
+@media (max-width: 30rem) {
+  .row {
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

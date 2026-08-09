@@ -1,0 +1,189 @@
+.wrap {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  /* Reserved by aspect ratio so the pack can never shift the layout as it
+     paints, which is what keeps CLS at zero here. */
+  aspect-ratio: 4 / 5;
+  max-width: 26rem;
+}
+
+.hero .stage {
+  max-width: 22rem;
+}
+
+.feature .stage {
+  max-width: 28rem;
+}
+
+/* A warm pool of light behind the pack, so it sits in an environment rather
+   than floating on a flat panel. */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 8% 4% 6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgb(196 120 92 / 0.16),
+    rgb(196 120 92 / 0.05) 45%,
+    transparent 70%
+  );
+  filter: blur(18px);
+}
+
+.float {
+  position: relative;
+  height: 78%;
+  aspect-ratio: 3 / 5;
+  animation: pack-float 9s var(--ease-in-out) infinite;
+  will-change: transform;
+}
+
+@keyframes pack-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -1.4%, 0);
+  }
+}
+
+.bottle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  /* The label type sizes against the pack, not the viewport, so the pack scales
+     as one object at every breakpoint. */
+  container-type: inline-size;
+}
+
+.cap {
+  width: 46%;
+  height: 15%;
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(
+    100deg,
+    #17130f 0%,
+    #342b23 22%,
+    #4a3d33 42%,
+    #2a221c 62%,
+    #14100d 100%
+  );
+  box-shadow: inset 0 -1px 2px rgb(0 0 0 / 0.6);
+}
+
+.collar {
+  width: 40%;
+  height: 2.2%;
+  background: linear-gradient(100deg, #6b5b4d, #a4907d 42%, #5c4e42 70%, #3d332b);
+  border-radius: 1px;
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px 10px 16px 16px;
+  background: linear-gradient(
+    100deg,
+    #191512 0%,
+    #2b2420 18%,
+    #3a3029 38%,
+    #2c2521 58%,
+    #1d1815 78%,
+    #120f0d 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(244 239 233 / 0.08),
+    inset 0 -18px 26px rgb(0 0 0 / 0.45);
+}
+
+/* One soft specular band down the left shoulder. */
+.gloss {
+  position: absolute;
+  top: 3%;
+  left: 12%;
+  width: 11%;
+  height: 62%;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgb(244 239 233 / 0.14), rgb(244 239 233 / 0));
+  filter: blur(3px);
+}
+
+.label {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  width: 68%;
+  padding: 1.1em 0.6em;
+  background: rgb(244 239 233 / 0.035);
+  border-block: 1px solid rgb(244 239 233 / 0.09);
+  text-align: center;
+}
+
+.labelMark {
+  font-family: var(--font-display);
+  font-variation-settings: var(--fraunces-small);
+  font-size: clamp(0.7rem, 2.6cqw, 0.95rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wordmark);
+  text-indent: var(--tracking-wordmark);
+  color: rgb(244 239 233 / 0.88);
+}
+
+.labelRule {
+  width: 1.6em;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+.labelLine {
+  font-size: clamp(0.55rem, 2cqw, 0.7rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.2em;
+  color: rgb(244 239 233 / 0.7);
+}
+
+.labelFoot {
+  font-size: clamp(0.4rem, 1.5cqw, 0.5rem);
+  letter-spacing: 0.16em;
+  color: rgb(244 239 233 / 0.42);
+}
+
+/* Contact shadow. Sits under the pack and does not float with it, which is what
+   makes the float read as the object lifting rather than the whole scene. */
+.shadow {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42%;
+  height: 3.5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(0 0 0 / 0.68), transparent 70%);
+  filter: blur(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+}

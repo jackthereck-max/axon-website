@@ -4,9 +4,9 @@ import react from '@vitejs/plugin-react';
 /**
  * Search engine visibility is off unless it is explicitly turned on.
  *
- * The prototype is private client work, so `noindex, nofollow` is injected by
- * default. Set `VITE_NOINDEX=false` in the environment to allow indexing, which
- * should happen only once the client approves a public launch.
+ * The site is pre-launch, so `noindex, nofollow` is injected by default. Set
+ * `VITE_NOINDEX=false` to allow indexing, which should happen only at launch.
+ * See the pre-launch checklist in README.md.
  */
 function robotsPlugin(noindex: boolean): Plugin {
   return {
@@ -34,11 +34,10 @@ export default defineConfig({
     target: 'es2022',
     rollupOptions: {
       output: {
-        // The 3D stack must stay out of everything the first paint needs.
-        // React is claimed first and at a higher priority so it cannot be
-        // swept into the three.js chunk, which would make the browser preload
-        // a megabyte of WebGL before the hero text is readable.
-        advancedChunks: {
+        // The motion stack is dynamically imported and must stay out of the
+        // first paint. React is claimed first and at a higher priority so it
+        // cannot be swept into the motion chunk.
+        codeSplitting: {
           groups: [
             {
               name: 'react',
@@ -46,13 +45,8 @@ export default defineConfig({
               priority: 30,
             },
             {
-              name: 'three',
-              test: /[\\/]node_modules[\\/](three|three-stdlib|@react-three|@monogrid|fflate|zustand|suspend-react|its-fine|react-use-measure)[\\/]/,
-              priority: 20,
-            },
-            {
-              name: 'gsap',
-              test: /[\\/]node_modules[\\/]gsap[\\/]/,
+              name: 'motion',
+              test: /[\\/]node_modules[\\/](gsap|lenis)[\\/]/,
               priority: 20,
             },
           ],

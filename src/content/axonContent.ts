@@ -1,58 +1,72 @@
 /**
- * AXON content truth system.
+ * AXON content.
  *
- * Every public statement on the site lives here so it can be reviewed in one
- * file without reading components. Nothing in this file may be published
- * without the status that sits next to it.
+ * Every public sentence on the site lives in this file. Components hold no copy
+ * of their own, so the whole site can be proofread and compliance-checked here
+ * without opening a component.
  *
- *   confirmed        directly supplied and approved by the business
- *   provisional      strategic direction, must be phrased as an intent or goal
- *   requiresEvidence cannot be published until substantiated
- *   placeholder      missing name, credential, asset or policy
+ * ---------------------------------------------------------------------------
+ * Australian cosmetic advertising compliance
+ * ---------------------------------------------------------------------------
+ * AXON is a cosmetic. A therapeutic claim would make it a therapeutic good
+ * requiring ARTG registration, so the copy in this file stays inside cosmetic
+ * language.
  *
- * Rules enforced by `publicClaim()` below:
- *   - `confirmed` renders as unqualified fact
- *   - `provisional` renders, but the copy itself must be written as a goal
- *   - `requiresEvidence` never renders publicly
- *   - `placeholder` renders and is visibly flagged in review mode
+ * Allowed:  moisturise, hydrate, cleanse, protect, keep skin in good condition,
+ *           smooth the appearance of, helps skin look/feel, soften, comfort.
+ *
+ * Banned:   repairs, heals, treats, restores the skin barrier, anti-inflammatory,
+ *           reduces redness or inflammation, regenerates skin cells, treats
+ *           eczema / psoriasis / dermatitis / acne, clinically proven,
+ *           dermatologist recommended.
+ *
+ * Also banned, under ACCC greenwashing enforcement: "clean", "green",
+ * "eco-friendly", "sustainable" and similar, unless substantiated. Nothing here
+ * is substantiated yet, so none of it appears.
+ *
+ * Nothing in this file may state an ingredient, INCI name, test result,
+ * testimonial, review count, press quote, certification, signup number, price
+ * or founder biography as fact. Where real content is required and unknown, use
+ * the PLACEHOLDER pattern below and list it in CONTENT-TODO.md.
  *
  * Australian English throughout. No em dashes in public copy.
  */
 
-export type ClaimStatus = 'confirmed' | 'provisional' | 'requiresEvidence' | 'placeholder';
+/**
+ * Marks copy the client still has to supply.
+ *
+ * Rendered visibly as a placeholder so it can never be mistaken for finished
+ * copy. The text inside must describe what is needed, never invent a
+ * plausible-sounding fact to stand in for it.
+ */
+export const P = (description: string): string => `{{PLACEHOLDER: ${description}}}`;
 
-export interface Claim {
-  readonly copy: string;
-  readonly status: ClaimStatus;
-  /** Internal reviewer note. Never rendered. */
-  readonly note?: string;
-}
+/** True for any string produced by `P`. Used by components to style it. */
+export const isPlaceholder = (value: string): boolean =>
+  value.startsWith('{{PLACEHOLDER:') && value.endsWith('}}');
 
-const claim = <T extends Claim>(value: T): T => value;
+/** The description inside a placeholder token, for display. */
+export const placeholderText = (value: string): string =>
+  value.replace(/^\{\{PLACEHOLDER:\s*/, '').replace(/\}\}$/, '');
 
 /* -------------------------------------------------------------------------- */
-/* Brand                                                                      */
+/* Brand and metadata                                                         */
 /* -------------------------------------------------------------------------- */
 
 export const brand = {
   name: 'AXON',
   productName: 'AXON 01 Daily Face Moisturiser',
   productShortName: 'AXON 01',
-  statusPill: 'IN DEVELOPMENT',
-  conceptLabel: 'CONCEPT WEBSITE',
-  /**
-   * Internal only. Not rendered anywhere in the prototype. The fill size, unit
-   * economics and final market position are not approved.
-   */
-  indicativePriceAud: 49,
+  statusBadge: 'IN DEVELOPMENT',
+  tagline: 'One step. Then get on with your day.',
 } as const;
 
 export const meta = {
-  title: 'AXON | One-step face moisturiser in development',
+  title: 'AXON | A one-step daily face moisturiser, in development',
   description:
-    'Meet AXON, a one-step face moisturiser being developed for sensitive, dry skin and real schedules. Coming soon in Australia.',
-  /** Canonical is deliberately unset. Do not invent a production domain. */
-  canonical: null,
+    'AXON is a one-step daily face moisturiser being developed in Australia for sensitive, dry skin. Join the early-access list for updates as we develop it.',
+  /** No production domain is confirmed. Update before launch. */
+  siteUrl: 'https://axon-skincare.netlify.app',
   ogImage: '/media/og-axon.png',
   locale: 'en_AU',
 } as const;
@@ -66,367 +80,342 @@ export const nav = [
   { label: 'The process', href: '#the-process' },
   { label: 'Founder', href: '#founder' },
   { label: 'Early access', href: '#early-access' },
+  { label: 'FAQ', href: '#faq' },
 ] as const;
 
 /* -------------------------------------------------------------------------- */
-/* Intro film                                                                 */
-/* -------------------------------------------------------------------------- */
-
-export const intro = {
-  wordmark: brand.name,
-  line: claim({
-    copy: 'One step. Then get on with your day.',
-    status: 'provisional',
-    note: 'Working brand line. Not a product performance claim.',
-  }),
-  skip: 'Skip intro',
-  enter: 'Discover',
-  /** Total runtime of the canvas sequence in milliseconds. Brief: 8 to 12s. */
-  durationMs: 9600,
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Section 1: hero                                                            */
+/* Hero                                                                       */
 /* -------------------------------------------------------------------------- */
 
 export const hero = {
-  eyebrow: claim({
-    copy: 'A ONE-STEP FACE MOISTURISER, IN DEVELOPMENT',
-    status: 'confirmed',
-  }),
-  headline: claim({
-    copy: 'One step. Then get on with your day.',
-    status: 'provisional',
-  }),
-  body: claim({
-    copy: 'AXON is being developed for people who want a lighter, simpler way to care for sensitive, dry skin.',
-    status: 'confirmed',
-  }),
-  primaryCta: { label: 'Discover AXON', href: '#the-problem' },
+  eyebrow: 'A ONE-STEP FACE MOISTURISER, IN DEVELOPMENT',
+  headline: brand.tagline,
+  subcopy:
+    'AXON is being developed for people who want a lighter, simpler way to care for sensitive, dry skin.',
   secondaryCta: { label: 'Watch the founder story', href: '#founder' },
-  status: claim({
-    copy: 'Coming soon in Australia',
-    status: 'confirmed',
-    note: 'No date. Do not add a countdown or launch date.',
-  }),
+  statusBadge: brand.statusBadge,
+  statusLine: 'Coming soon in Australia',
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Section 2: the problem is complexity                                       */
+/* Marquee divider                                                            */
 /* -------------------------------------------------------------------------- */
 
-export const problem = {
-  headline: claim({
-    copy: 'Skincare became a full-time job.',
-    status: 'confirmed',
-  }),
-  body: claim({
-    copy: 'More steps. More products. More decisions before the day has even started. AXON began with a different question: what if one daily moisturiser was the step you could keep?',
-    status: 'confirmed',
-    note: 'Category observation only. Names no competitor.',
-  }),
-} as const;
+export const marquee = 'ONE STEP · DAILY · SENSITIVE SKIN ·';
 
 /* -------------------------------------------------------------------------- */
-/* Section 3: intended product experience                                     */
+/* The product                                                                */
 /* -------------------------------------------------------------------------- */
 
-export const brief = {
-  eyebrow: 'THE BRIEF',
-  headline: claim({
-    copy: 'Weightless. Comfortable. Uncomplicated.',
-    status: 'provisional',
-    note: 'Reads as the development brief, not as achieved performance.',
-  }),
-  cards: [
+export const product = {
+  eyebrow: 'THE PRODUCT',
+  heading: 'One product. Considered, not lazy.',
+  intro:
+    'A single daily moisturiser, developed to do its job and then get out of your way. Here is what it is for, who it is for, and what we are deliberately leaving out.',
+  features: [
     {
       index: '01',
-      title: claim({ copy: 'For sensitive, dry skin', status: 'confirmed' }),
-      body: claim({
-        copy: 'This is the formulation priority while development continues.',
-        status: 'confirmed',
-      }),
+      title: 'What it does',
+      body: 'Moisturises and hydrates. The brief is skin that feels comfortable and soft through the day, from one step rather than five.',
     },
     {
       index: '02',
-      title: claim({ copy: 'A finish you can forget', status: 'provisional' }),
-      body: claim({
-        copy: 'The goal is a lightweight, invisible feel that fits under the rest of your day.',
-        status: 'provisional',
-      }),
+      title: "Who it's for",
+      body: 'People with sensitive, dry skin who want fewer steps. If your routine has quietly grown to six products, this is being made for you.',
     },
     {
       index: '03',
-      title: claim({ copy: 'One serious step', status: 'confirmed' }),
-      body: claim({
-        copy: 'Apply after cleansing or showering, morning, evening or whenever desired.',
-        status: 'confirmed',
-      }),
+      title: 'What we left out',
+      body: P(
+        'specific exclusions the formulation will be free from, for example fragrance or essential oils. Client to confirm once the formula is locked, and only list exclusions that are true of the final formulation',
+      ),
     },
   ],
-  disclosure: claim({
-    copy: 'Final ingredients, directions and substantiated benefits will be published after formulation and testing are complete.',
-    status: 'confirmed',
-  }),
+  ingredients: {
+    heading: 'Every ingredient, listed in plain English.',
+    body: 'When the formulation is final, every ingredient will be published here with its INCI name and what it is actually doing. No proprietary blends, no unnamed complexes.',
+    note: 'The formulation is still being finalised. This table is the format the final ingredient list will be published in, not a draft of it.',
+    columns: { inci: 'INCI name', purpose: 'What it does' },
+    /**
+     * Deliberately empty of real data. Rows carry placeholders only. Do not
+     * populate these with plausible cosmetic ingredients: an invented INCI list
+     * is a fabricated factual claim and a labelling compliance risk.
+     */
+    rows: [
+      { inci: P('INCI name 1'), purpose: P('plain-English purpose, client to supply') },
+      { inci: P('INCI name 2'), purpose: P('plain-English purpose, client to supply') },
+      { inci: P('INCI name 3'), purpose: P('plain-English purpose, client to supply') },
+      { inci: P('INCI name 4'), purpose: P('plain-English purpose, client to supply') },
+      { inci: P('INCI name 5'), purpose: P('plain-English purpose, client to supply') },
+    ],
+  },
+  ritual: {
+    heading: 'The one-step ritual.',
+    steps: [
+      { number: '01', title: 'Cleanse', body: 'However you already do it. We are not replacing that.' },
+      {
+        number: '02',
+        title: 'AXON',
+        body: 'A small amount over the face, morning or evening, or both if you want to.',
+      },
+      { number: '03', title: "That's it", body: 'There is no step three. That is the entire point.' },
+    ],
+  },
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Section 4: product object                                                  */
+/* The process                                                                */
 /* -------------------------------------------------------------------------- */
 
-export const productObject = {
-  label: brand.productShortName,
-  headline: claim({ copy: 'The daily face moisturiser', status: 'confirmed' }),
-  specs: [
-    claim({ copy: 'FACE', status: 'confirmed' }),
-    claim({ copy: 'SPF-FREE', status: 'confirmed' }),
-    claim({ copy: 'APPROX. 30 mL', status: 'provisional' }),
-    claim({ copy: 'AIRLESS PUMP CONCEPT', status: 'provisional' }),
-    claim({ copy: 'FORMULA IN DEVELOPMENT', status: 'confirmed' }),
-  ],
-  body: claim({
-    copy: 'The final pack, formula and fragrance position are still being decided. What will not change is the brief: a considered moisturiser for real schedules.',
-    status: 'confirmed',
-  }),
-  dragHint: 'Drag to turn the bottle',
-  dragHintKeyboard: 'Use the left and right arrow keys to turn the bottle',
-  packagingNote: 'CONCEPT PACKAGING. Not a production pack.',
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Section 5: founder                                                         */
-/* -------------------------------------------------------------------------- */
-
-/**
- * Placeholder token. Replace only after written approval of the name, the
- * exact specialist titles and the disclosure wording. Do not invent
- * fellowships, hospitals, universities or laboratory names.
- */
-export const FOUNDER_NAME = '[FOUNDER NAME]';
-
-export const founder = {
-  eyebrow: 'WHY AXON EXISTS',
-  headline: claim({
-    copy: 'I wanted something I would actually keep using.',
-    status: 'placeholder',
-    note: 'Founder quotation. Must be confirmed in the founder’s own words before launch.',
-  }),
-  body: claim({
-    copy: `AXON began with ${FOUNDER_NAME}'s own frustration: persistent redness, uncomfortable skin and routines that did not fit a surgeon's working day. He is leading the product brief and evaluating development samples while formulation specialists in South Korea refine the formula.`,
-    status: 'placeholder',
-    note: 'Name pending written approval. The rest of the sentence is confirmed context.',
-  }),
-  disclosure: claim({
-    copy: `${FOUNDER_NAME} is a registered medical practitioner and a founder/owner of AXON. His personal experience and involvement in product development are not clinical evidence of product efficacy.`,
-    status: 'placeholder',
-    note: 'Final disclosure wording requires professional advice. See compliance gate 5.',
-  }),
-  filmCta: 'Play founder film',
-  filmDuration: '00:54',
-  portraitAlt: 'Portrait of the AXON founder. Placeholder for the commissioned shoot.',
-} as const;
-
-export const founderFilm = {
-  title: 'The founder story',
-  /**
-   * Reviewable storyboard transcript. This is not an attributed final
-   * quotation and must not be presented as one.
-   */
-  transcript: claim({
-    copy: 'I did not set out to start a skincare brand. I was trying product after product, and I still saw redness and irritation in the mirror. Most routines also asked for more time and more steps than I could realistically give them. AXON began with that frustration. We are working with formulation specialists in South Korea and refining each version with a simple goal: one lightweight moisturiser I would actually want to use after a shower and before work. It is still in development. When it is ready, we will show you what is in it, how it was tested and what the evidence supports.',
-    status: 'placeholder',
-    note: 'Draft script for the shoot. Subject to the founder’s own wording and legal review.',
-  }),
-  transcriptHeading: 'Transcript',
-  transcriptNote:
-    'Draft storyboard script for the planned shoot. Not a final attributed quotation.',
-  missingMediaHeading: 'Founder film not yet shot',
-  missingMediaBody:
-    'This is the storyboard for the planned 45 to 60 second film. Replace the placeholder with the commissioned footage listed in ASSET-REPLACEMENT.md.',
-  storyboard: [
-    { time: '00:00', shot: 'Close founder portrait, neutral studio, natural light.' },
-    { time: '00:12', shot: 'Ordinary morning routine after showering. No product branding.' },
-    { time: '00:24', shot: 'Hands handling an unlabelled development sample.' },
-    { time: '00:36', shot: 'Macro formulation and texture footage.' },
-    { time: '00:48', shot: 'Restrained product CGI, resolving to the bottle in light.' },
-  ],
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Section 6: development process                                             */
-/* -------------------------------------------------------------------------- */
+export type MilestoneStatus = 'complete' | 'in-progress' | 'upcoming';
 
 export const process = {
-  eyebrow: 'OPEN DEVELOPMENT',
-  headline: claim({ copy: 'Observe. Refine. Repeat.', status: 'confirmed' }),
-  currentStageLabel: 'CURRENT STAGE',
-  currentStageValue: 'FORMULA REFINEMENT',
-  /** Zero-based index into `stages`. */
-  currentStageIndex: 1,
-  stages: [
+  eyebrow: 'THE PROCESS',
+  heading: "We're building this in the open.",
+  intro:
+    'Most brands appear fully formed and never mention the eighteen months before that. We would rather show the work, including the parts that are not finished.',
+  statusLabels: {
+    complete: 'Complete',
+    'in-progress': 'In progress',
+    upcoming: 'Upcoming',
+  } satisfies Record<MilestoneStatus, string>,
+  milestones: [
     {
-      id: 'define',
-      number: '01',
-      title: claim({ copy: 'Define', status: 'confirmed' }),
-      body: claim({
-        copy: 'A lightweight one-step brief for sensitive, dry skin and long working days.',
-        status: 'confirmed',
-      }),
+      id: 'concept',
+      title: 'Concept',
+      status: 'complete' as MilestoneStatus,
+      date: P('date this stage completed'),
+      body: 'The decision to make one moisturiser rather than a range, and to develop it for sensitive, dry skin.',
     },
     {
-      id: 'formulate',
-      number: '02',
-      title: claim({ copy: 'Formulate', status: 'confirmed' }),
-      body: claim({
-        copy: 'Development with formulation laboratories in South Korea.',
-        status: 'confirmed',
-      }),
+      id: 'brief',
+      title: 'Formulation brief',
+      status: 'complete' as MilestoneStatus,
+      date: P('date this stage completed'),
+      body: 'The written brief handed to the formulators: texture, finish, what the product has to feel like, and what it must not contain.',
     },
     {
-      id: 'verify',
-      number: '03',
-      title: claim({ copy: 'Verify', status: 'confirmed' }),
-      body: claim({
-        copy: 'Final safety, stability, compatibility and consumer/efficacy testing will determine the claims AXON can make.',
-        status: 'confirmed',
-      }),
+      id: 'samples',
+      title: 'Lab samples',
+      status: 'in-progress' as MilestoneStatus,
+      date: P('date this stage started'),
+      body: P(
+        'short note on where sample development currently stands, for example which round of samples is being assessed. Client to supply and update as it changes',
+      ),
+    },
+    {
+      id: 'stability',
+      title: 'Stability testing',
+      status: 'upcoming' as MilestoneStatus,
+      date: P('expected date or quarter'),
+      body: 'Testing how the formulation holds up over time and across temperatures. This determines the shelf life and the packaging.',
+    },
+    {
+      id: 'packaging',
+      title: 'Packaging',
+      status: 'upcoming' as MilestoneStatus,
+      date: P('expected date or quarter'),
+      body: P('short note on packaging decisions still to be made. Client to supply'),
+    },
+    {
+      id: 'launch',
+      title: 'Launch',
+      status: 'upcoming' as MilestoneStatus,
+      date: P('expected launch window. Do not publish a specific date until it is certain'),
+      body: 'First release in Australia, to the early-access list before anyone else.',
     },
   ],
+  closing: "Join the list and you'll hear about each stage as it happens.",
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Section 7: evidence promise                                                */
+/* Founder                                                                    */
 /* -------------------------------------------------------------------------- */
 
-export const evidence = {
-  headline: claim({ copy: 'No proof by association.', status: 'confirmed' }),
-  body: claim({
-    copy: 'A medical title should not substitute for evidence. Before launch, AXON intends to publish the final ingredient list, clear directions, relevant test methods and only the benefits those results support.',
-    status: 'confirmed',
-  }),
-  tiles: [
-    { title: 'Full INCI list', body: 'Every ingredient, in order, once the formula is locked.' },
-    { title: 'How to use', body: 'Plain directions for the finished product.' },
-    { title: 'Testing summary', body: 'The test methods used and what they did and did not show.' },
-    { title: 'Who made it', body: 'The manufacturer and importer details required at launch.' },
+export const founder = {
+  eyebrow: 'FOUNDER',
+  heading: 'Why AXON exists.',
+  /**
+   * The founder's name, background and story are not supplied. Do not invent
+   * them, and do not infer a profession, a city or a credential from anything
+   * elsewhere in the repository.
+   */
+  name: P("founder's name"),
+  role: P("founder's role or one-line description, for example 'Founder, AXON'"),
+  pullQuote: P(
+    'one line from the founder, in their own words, about why they started AXON. This is set large in the display serif, so it wants to be short',
+  ),
+  body: [
+    P(
+      'first paragraph of the founder story: what the founder was dealing with, and what was frustrating about the routines available. Written in the founder\'s own words and approved by them',
+    ),
+    P(
+      'second paragraph: what they decided to make instead, and why one step rather than a range. Keep this to what the product does cosmetically. It must not describe treating a skin condition',
+    ),
   ],
-  pendingLabel: 'To be published',
+  portraitAlt: P('description of the founder portrait, for screen readers'),
+  portraitCaption: 'Founder portrait to be commissioned.',
+  film: {
+    heading: 'The founder story',
+    duration: P('film runtime'),
+    playLabel: 'Play the founder story',
+    posterAlt: P('description of the founder film poster frame, for screen readers'),
+    pendingHeading: 'Film not yet shot',
+    pendingBody:
+      'The founder story film has not been produced. Once it exists, drop the file in and this becomes a click-to-play player with captions.',
+  },
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Section 8: early access                                                    */
+/* Early access                                                               */
 /* -------------------------------------------------------------------------- */
 
 export const earlyAccess = {
-  headline: claim({ copy: 'Follow the formula, not the hype.', status: 'confirmed' }),
-  body: claim({
-    copy: 'Join early access for development updates and launch information.',
-    status: 'confirmed',
-  }),
-  fieldLabel: 'Email address',
-  placeholder: 'you@example.com',
-  button: 'Keep me informed',
-  consent:
-    'By signing up, you agree to receive AXON product and launch emails. You can unsubscribe at any time. See Privacy.',
-  prototypeNote: 'Demo only. Submissions are not stored.',
-  successHeading: 'You are on the list.',
-  successBody:
-    'In the real build this is where the confirmation would go. Nothing has been sent or stored.',
-  successReset: 'Enter another address',
+  eyebrow: 'EARLY ACCESS',
+  heading: 'Be first, and help shape it.',
+  intro:
+    'The early-access list is small on purpose. It is where the product gets decided, not just announced.',
+  benefits: [
+    {
+      index: '01',
+      title: 'First access at launch',
+      body: 'The list is emailed before the product is available to anyone else.',
+    },
+    {
+      index: '02',
+      title: 'Founding-member pricing',
+      body: P(
+        'the founding-member offer, for example a discount or a fixed price for the first order. Client to confirm the exact offer before this is published',
+      ),
+    },
+    {
+      index: '03',
+      title: 'A say in the final product',
+      body: 'A short survey while the formulation is still open, on texture, finish and what you want left out.',
+    },
+  ],
+  /**
+   * Renders only when a real, verified number is supplied. Leave as null.
+   * A hardcoded count is fabricated social proof.
+   */
+  signupCount: null as number | null,
+  signupCountNote: P('signup count. Hidden until a real number is available'),
+  signupCountTemplate: (count: number) => `${count.toLocaleString('en-AU')} people on the list`,
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* Email capture                                                              */
+/* -------------------------------------------------------------------------- */
+
+export const emailForm = {
+  label: 'Email address',
+  placeholder: 'your@email.com',
+  button: 'Join the early-access list',
+  buttonBusy: 'Joining...',
+  smallPrint: 'No spam. Occasional updates as we develop. Unsubscribe anytime.',
   errors: {
-    empty: 'Enter an email address so we know where to send updates.',
+    empty: 'Enter your email address so we know where to send updates.',
     invalid: 'That does not look like an email address. Check it and try again.',
+    failed: 'Something went wrong sending that. Try again in a moment.',
   },
 } as const;
+
+/* -------------------------------------------------------------------------- */
+/* FAQ                                                                        */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Answers are provisional on purpose. "We are still finalising X" is honest,
+ * on-brand for a build-in-public project, and safer than a fabricated answer.
+ */
+export const faq = {
+  eyebrow: 'FAQ',
+  heading: 'The questions we actually get.',
+  items: [
+    {
+      q: 'When is it launching?',
+      a: "We haven't set a date. The formulation has to be finished and stability tested first, and we would rather be late than ship something we are not happy with. The early-access list hears the date before it is announced anywhere else.",
+    },
+    {
+      q: 'What does "one step" actually mean?',
+      a: 'It means one product after cleansing, rather than a serum, an essence, a moisturiser and whatever else. AXON is being developed to moisturise and hydrate in a single application, so the rest of the routine is optional rather than assumed.',
+    },
+    {
+      q: 'Is it suitable for sensitive skin?',
+      a: 'Sensitive, dry skin is who we are developing it for, and it is the priority the formulators are working to. We will publish the full ingredient list before launch so you can check it against anything you personally react to. If you have a diagnosed skin condition, talk to your doctor or pharmacist rather than relying on a website.',
+    },
+    {
+      q: 'Will it be fragrance-free?',
+      a: P(
+        'the fragrance position. This is one of the most common questions for sensitive-skin products and needs a definite answer before launch. Client to confirm',
+      ),
+    },
+    {
+      q: 'Where will it ship?',
+      a: 'Australia first. We are launching here because it is where we are, and because getting one market right matters more than being everywhere. Other countries will depend on demand and on the regulatory work each one needs.',
+    },
+    {
+      q: 'How much will it cost?',
+      a: P(
+        'the price or price range. Do not publish a number until it is confirmed, and remember the early-access list has been promised founding-member pricing',
+      ),
+    },
+    {
+      q: 'Is it tested on animals?',
+      a: P(
+        'the animal testing position. Australia bans cosmetic animal testing under the Industrial Chemicals Act, so this can almost certainly be answered plainly, but the client should confirm it applies across their whole supply chain before it is published',
+      ),
+    },
+  ],
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* Trust row                                                                  */
+/* -------------------------------------------------------------------------- */
+
+export const trust = [
+  { label: 'Made in Australia', pending: P('confirm where the product is manufactured and filled before publishing this') },
+  { label: 'Every ingredient listed', pending: null },
+  { label: 'Not tested on animals', pending: P('confirm before publishing') },
+] as const;
 
 /* -------------------------------------------------------------------------- */
 /* Footer                                                                     */
 /* -------------------------------------------------------------------------- */
 
 export const footer = {
-  statement: claim({
-    copy: 'In development in Australia with formulation laboratories in South Korea.',
-    status: 'confirmed',
-    note: 'Origin language gate. Never say Australian made.',
-  }),
-  instagram: {
-    label: 'Instagram',
-    href: 'https://www.instagram.com/axonkosmetica/',
-    placeholder: '[INSTAGRAM URL]',
-  },
-  links: [
-    { label: 'Privacy', href: null },
-    { label: 'Terms', href: null },
-    { label: 'Contact', href: null },
+  heading: 'One step. Then get on with your day.',
+  blurb: 'A one-step daily face moisturiser, in development in Australia.',
+  social: [{ label: 'Instagram', href: 'https://www.instagram.com/axonkosmetica/' }],
+  legal: [
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Terms', href: '/terms' },
   ],
   copyright: (year: number) => `© ${year} AXON. All rights reserved.`,
-  conceptLabel: brand.conceptLabel,
-  linkPendingTitle: 'Page not written yet. Placeholder for the approved policy.',
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Claims that must never render                                              */
+/* Thank you page                                                             */
 /* -------------------------------------------------------------------------- */
 
-/**
- * Held here on purpose. These are the statements the brand may want one day and
- * cannot make now. Keeping them visible in the content layer stops them being
- * reinvented in a component. `publicClaim()` refuses to render them.
- */
-export const withheldClaims = {
-  allDayComfort: claim({
-    copy: 'Comfort lasting all workday.',
-    status: 'requiresEvidence',
-    note: 'Needs a consumer use study with predefined endpoints.',
-  }),
-  barrierSupport: claim({
-    copy: 'Supports the skin barrier.',
-    status: 'requiresEvidence',
-    note: 'Needs instrumental TEWL measurement.',
-  }),
-  nonComedogenic: claim({
-    copy: 'Non-comedogenic.',
-    status: 'requiresEvidence',
-    note: 'Needs specific comedogenicity testing. Also a restricted term.',
-  }),
-  sunscreenCompatible: claim({
-    copy: 'Layers under sunscreen without pilling.',
-    status: 'requiresEvidence',
-    note: 'Needs compatibility and pilling evaluation under common AU sunscreens.',
-  }),
+export const thankYou = {
+  title: 'You are on the list | AXON',
+  heading: 'You are on the list.',
+  body: 'That is the whole signup. No confirmation hoops, no welcome sequence you have to escape from.',
+  next: {
+    heading: 'What happens next',
+    items: [
+      'An occasional email as each development stage lands. Not weekly, not automated.',
+      'A short survey while the formulation is still open, so you can put your view into it.',
+      'First access when AXON goes on sale in Australia.',
+    ],
+  },
+  referral: {
+    heading: 'Know someone with the same problem?',
+    body: 'Share your link. If they join, we will know it came from you.',
+    copyLabel: 'Copy link',
+    copiedLabel: 'Copied',
+    shareLabel: 'Share',
+  },
+  back: 'Back to the site',
 } as const;
-
-/* -------------------------------------------------------------------------- */
-/* Render guard                                                               */
-/* -------------------------------------------------------------------------- */
-
-/**
- * The single gate between the content layer and the page.
- *
- * Anything marked `requiresEvidence` returns an empty string so it cannot reach
- * the DOM, and shouts in the dev console. In production it fails quietly rather
- * than breaking the page for a visitor.
- */
-export function publicClaim(value: Claim): string {
-  if (value.status === 'requiresEvidence') {
-    if (import.meta.env.DEV) {
-      console.error(
-        `[axon/content] Blocked a requiresEvidence claim from rendering: "${value.copy}"`,
-      );
-    }
-    return '';
-  }
-  return value.copy;
-}
-
-/** Convenience alias used across components. */
-export const t = publicClaim;
-
-/**
- * Review mode. `?review=1` outlines every placeholder and provisional statement
- * so the client can see what still needs approval. Off by default.
- */
-export function isReviewMode(): boolean {
-  if (typeof window === 'undefined') return false;
-  return new URLSearchParams(window.location.search).has('review');
-}

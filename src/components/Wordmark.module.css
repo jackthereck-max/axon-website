@@ -1,48 +1,25 @@
 .mark {
   display: inline-block;
-  font-family: var(--font-sans);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wordmark);
-  /* Uppercase tracking always leaves a gap after the last letter. Pull it back
-     so the mark optically aligns with anything below it. */
-  margin-right: calc(var(--tracking-wordmark) * -1em);
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-variation-settings: var(--fraunces-small);
+  font-weight: var(--weight-medium);
   line-height: 1;
-  color: currentColor;
-  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wordmark);
+  /* Tracking adds space after the final letter too, which visually shifts the
+     mark left of anything aligned beneath it. */
+  text-indent: var(--tracking-wordmark);
+  color: var(--text);
 }
 
 .sm {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .md {
-  font-size: 1.0625rem;
+  font-size: var(--text-lg);
 }
 
 .lg {
-  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
-}
-
-/* The X sits a fraction tighter than the tracking so AXON reads as one word
-   rather than four letters. */
-.x {
-  letter-spacing: calc(var(--tracking-wordmark) - 0.02em);
-}
-
-/* One narrow cut through the counter of the O. The only custom detail. */
-.o {
-  position: relative;
-}
-
-.o::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0.42em;
-  height: 1px;
-  transform: translate(-50%, -50%);
-  background: currentColor;
-  opacity: 0.75;
+  font-size: var(--text-2xl);
 }

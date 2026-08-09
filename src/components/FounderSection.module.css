@@ -1,172 +1,117 @@
 .section {
-  background: var(--porcelain);
+  position: relative;
 }
 
-.inner {
+.layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(var(--space-xl), 5vw, var(--space-3xl));
+  gap: clamp(2.5rem, 1.5rem + 5vw, 4.5rem);
+  align-items: start;
 }
 
-/* --- Portrait ------------------------------------------------------------- */
+/* --- Portrait ------------------------------------------------------------ */
 
-.portrait {
-  display: grid;
-  gap: var(--space-xs);
-  margin: 0;
+.portraitColumn {
+  min-width: 0;
 }
 
 .portraitFrame {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: var(--radius-m);
-  /* Human warmth, used once and quietly. This is the only place skin tone
-     appears in the palette. */
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-l);
   background:
-    radial-gradient(90% 70% at 30% 25%, rgb(184 121 111 / 0.34), transparent 62%),
-    radial-gradient(80% 80% at 78% 82%, rgb(23 27 31 / 0.16), transparent 60%),
-    linear-gradient(158deg, #e6e1da, #cfc8c0);
+    repeating-linear-gradient(-45deg, rgb(244 239 233 / 0.02) 0 12px, transparent 12px 24px),
+    linear-gradient(160deg, var(--surface-high), var(--surface));
 }
 
-/* Fine tooth, so the placeholder reads as a considered surface. */
-.portraitGrain {
-  position: absolute;
-  inset: 0;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgb(23 27 31 / 0.035) 0 1px,
-    transparent 1px 3px
-  );
-  mix-blend-mode: multiply;
-}
-
-/* One alloy datum line, the same detail as the pack collar. */
-.portraitMark {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 12%;
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgb(23 27 31 / 0.35), transparent);
-}
-
-.portraitNote {
-  font-size: 0.6875rem;
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-/* --- Copy ----------------------------------------------------------------- */
-
-.copy {
+.portraitInner {
   display: grid;
-  gap: var(--space-m);
-  max-width: 38rem;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-l);
 }
 
-/* The one place the editorial serif appears. */
-.quote {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--step-4);
-  font-weight: var(--weight-regular);
-  line-height: 1.16;
-  letter-spacing: -0.012em;
-  text-indent: -0.42em;
+.portraitAlt {
+  max-width: 28ch;
+  text-align: center;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
 }
 
-.quoteMark {
+.portraitCaption {
+  margin-top: var(--space-xs);
   color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* --- Narrative ----------------------------------------------------------- */
+
+.narrative {
+  min-width: 0;
+}
+
+.heading {
+  margin-block: var(--space-m) var(--space-l);
+}
+
+.quote {
+  margin-bottom: var(--space-l);
+  padding-left: var(--space-m);
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-display);
+  font-variation-settings: var(--fraunces-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
 }
 
 .body {
-  margin: 0;
   max-width: var(--measure);
-  font-size: var(--step-0);
+  color: var(--text-muted);
   line-height: var(--leading-loose);
-  color: var(--text-muted);
 }
 
-/* --- Film trigger --------------------------------------------------------- */
-
-.filmTrigger {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-s);
-  justify-self: start;
-  min-height: var(--tap);
-  padding: 0.625rem 1.25rem 0.625rem 0.875rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  color: var(--text);
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+.body > * + * {
+  margin-top: var(--space-s);
 }
 
-.filmTrigger:hover {
-  border-color: var(--text);
-  background: rgb(23 27 31 / 0.04);
-}
-
-.filmIcon {
-  position: relative;
-  width: 26px;
-  height: 26px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--ink);
-}
-
-.filmIcon::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 54%;
-  transform: translate(-50%, -50%);
-  border-style: solid;
-  border-width: 5px 0 5px 8px;
-  border-color: transparent transparent transparent var(--porcelain);
-}
-
-.filmLabel {
-  font-size: var(--step--1);
-  font-weight: var(--weight-medium);
-}
-
-.filmTime {
-  font-size: var(--step--1);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
-/* --- Disclosure ----------------------------------------------------------- */
-
-/* Not hidden in small print. A visible, plain statement of interest. */
-.disclosure {
-  margin: 0;
-  max-width: var(--measure);
+.attribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-s);
+  margin-top: var(--space-l);
   padding-top: var(--space-m);
-  border-top: 1px solid var(--line);
-  font-size: var(--step--1);
-  line-height: var(--leading-loose);
-  color: var(--text-muted);
+  border-top: 1px solid var(--hairline);
 }
 
-@media (max-width: 63.9375rem) {
-  .inner {
-    grid-template-columns: minmax(0, 1fr);
+.name {
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+}
+
+.role {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* --- Film ---------------------------------------------------------------- */
+
+.film {
+  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   }
 
-  .portrait {
-    max-width: 24rem;
-  }
-
-  .copy {
-    max-width: none;
+  .portraitColumn {
+    position: sticky;
+    top: 7rem;
   }
 }

@@ -4,45 +4,83 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>AXON | One-step face moisturiser in development</title>
+    <title>AXON | A one-step daily face moisturiser, in development</title>
     <meta
       name="description"
-      content="Meet AXON, a one-step face moisturiser being developed for sensitive, dry skin and real schedules. Coming soon in Australia."
+      content="AXON is a one-step daily face moisturiser being developed in Australia for sensitive, dry skin. Join the early-access list for updates as we develop it."
     />
+    <link rel="canonical" href="https://axon-skincare.netlify.app/" />
 
-    <!-- Open Graph. The image is a documented placeholder, see ASSET-REPLACEMENT.md.
-         No canonical URL is set because no production domain is confirmed. -->
+    <!-- TODO: remove noindex at launch. Injected by vite.config.ts unless
+         VITE_NOINDEX=false is set. See CONTENT-TODO.md. -->
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AXON" />
     <meta property="og:locale" content="en_AU" />
-    <meta property="og:title" content="AXON | One-step face moisturiser in development" />
+    <meta property="og:url" content="https://axon-skincare.netlify.app/" />
+    <meta property="og:title" content="AXON | A one-step daily face moisturiser, in development" />
     <meta
       property="og:description"
-      content="Meet AXON, a one-step face moisturiser being developed for sensitive, dry skin and real schedules. Coming soon in Australia."
+      content="AXON is a one-step daily face moisturiser being developed in Australia for sensitive, dry skin. Join the early-access list for updates as we develop it."
     />
-    <meta property="og:image" content="/media/og-axon.png" />
+    <meta property="og:image" content="https://axon-skincare.netlify.app/media/og-axon.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AXON. One step. Then get on with your day." />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AXON | A one-step daily face moisturiser, in development" />
+    <meta
+      name="twitter:description"
+      content="AXON is a one-step daily face moisturiser being developed in Australia for sensitive, dry skin."
+    />
+    <meta name="twitter:image" content="https://axon-skincare.netlify.app/media/og-axon.png" />
 
-    <meta name="theme-color" content="#090b0d" />
-
-    <!-- No Product, Offer, Review or AggregateRating structured data. There is no
-         confirmed product, availability, price or review data to describe. -->
-
+    <meta name="theme-color" content="#14110f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- The hero headline is the LCP element, so the display font is preloaded.
+         Inter is not: it is only needed once the body copy paints, and
+         preloading both would have them compete for the same early bandwidth. -->
+    <link
+      rel="preload"
+      href="/fonts/fraunces-latin-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://axon-skincare.netlify.app/#organization",
+            "name": "AXON",
+            "url": "https://axon-skincare.netlify.app/",
+            "description": "AXON develops a one-step daily face moisturiser for sensitive, dry skin. In development in Australia.",
+            "areaServed": { "@type": "Country", "name": "Australia" },
+            "sameAs": ["https://www.instagram.com/axonkosmetica/"]
+          },
+          {
+            "@type": "Product",
+            "@id": "https://axon-skincare.netlify.app/#product",
+            "name": "AXON 01 Daily Face Moisturiser",
+            "category": "Face moisturiser",
+            "description": "A one-step daily face moisturiser being developed for sensitive, dry skin.",
+            "brand": { "@id": "https://axon-skincare.netlify.app/#organization" },
+            "url": "https://axon-skincare.netlify.app/#the-product"
+          }
+        ]
+      }
+    </script>
+    <!-- No Offer, price, availability, Review or AggregateRating is described,
+         because none of that exists. Inventing any of it would be a fabricated
+         claim and would also get the markup penalised. -->
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <div style="padding: 2rem; font-family: system-ui, sans-serif; color: #f7f6f2">
-        <h1 style="letter-spacing: 0.22em">AXON</h1>
-        <p>One step. Then get on with your day.</p>
-        <p>
-          AXON is being developed for people who want a lighter, simpler way to care for sensitive,
-          dry skin. Coming soon in Australia.
-        </p>
-        <p>This prototype needs JavaScript enabled to show the full experience.</p>
-      </div>
-    </noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root"><!--axon-app--></div>
+    <script type="module" src="/src/entry-client.tsx"></script>
   </body>
 </html>

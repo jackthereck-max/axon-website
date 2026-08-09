@@ -1,7 +1,0 @@
-.canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  /* Decorative only. It must never intercept a click or a scroll gesture. */
-  pointer-events: none;
-}

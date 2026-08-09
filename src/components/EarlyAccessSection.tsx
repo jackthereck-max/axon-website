@@ -1,7 +1,7 @@
-import { useId, useRef, useState } from 'react';
-import { Button } from './Button';
-import { SignalField, type SignalFieldHandle } from './SignalField';
-import { earlyAccess, t } from '../content/axonContent';
+import { useRef } from 'react';
+import { EmailForm } from './EmailForm';
+import { Placeholder } from './Placeholder';
+import { earlyAccess } from '../content/axonContent';
 import { useReveal } from '../hooks/useReveal';
 import styles from './EarlyAccessSection.module.css';
 
@@ -10,141 +10,58 @@ interface Props {
 }
 
 /**
- * Deliberately shaped like a real email address, not a strict specification.
- * The prototype validates only enough to give honest feedback.
- */
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-/**
- * Early access.
+ * The conversion section.
  *
- * The form validates, responds and looks finished, and it sends nothing
- * anywhere. There is no endpoint, no storage and no third-party script,
- * because collecting real addresses needs a privacy notice, a consent record
- * and an unsubscribe mechanism that do not exist yet.
+ * Everything above this is a reason to be here. Three concrete things a member
+ * gets, then the form at full size.
+ *
+ * The social proof slot renders only when a real signup count exists. It is
+ * null and must stay null until the number is real: a hardcoded count is a
+ * fabricated claim, and an inflated one on a list this size is obvious anyway.
  */
 export function EarlyAccessSection({ reducedMotion }: Props) {
-  const ref = useRef<HTMLElement>(null);
-  const fieldRef = useRef<SignalFieldHandle>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const inputId = useId();
-  const errorId = `${inputId}-error`;
-
-  const [value, setValue] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState(false);
-
-  useReveal(ref, { reducedMotion, stagger: 0.07 });
-
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    // Nothing leaves the browser. This is the whole point of the prototype.
-    event.preventDefault();
-
-    const trimmed = value.trim();
-
-    if (!trimmed) {
-      setError(earlyAccess.errors.empty);
-      inputRef.current?.focus();
-      return;
-    }
-
-    if (!EMAIL.test(trimmed)) {
-      setError(earlyAccess.errors.invalid);
-      inputRef.current?.focus();
-      return;
-    }
-
-    setError(null);
-    setDone(true);
-    fieldRef.current?.setProgress(1);
-  };
-
-  const reset = () => {
-    setDone(false);
-    setValue('');
-    setError(null);
-    window.requestAnimationFrame(() => inputRef.current?.focus());
-  };
+  const rootRef = useRef<HTMLElement>(null);
+  useReveal(rootRef, { reducedMotion });
 
   return (
-    <section
-      ref={ref}
-      id="early-access"
-      className={`section on-dark ${styles.section}`}
-      data-tone="dark"
-      aria-labelledby="early-access-heading"
-    >
-      <div className={styles.field} aria-hidden="true">
-        <SignalField
-          ref={fieldRef}
-          density="low"
-          initialProgress={0.82}
-          still={reducedMotion}
-        />
-      </div>
+    <section id="early-access" className={`section ${styles.section}`} ref={rootRef}>
+      <div className="shell">
+        <div className={styles.layout}>
+          <div className={styles.intro}>
+            <p className="eyebrow" data-reveal>
+              {earlyAccess.eyebrow}
+            </p>
+            <h2 className={`heading ${styles.heading}`} data-reveal-text>
+              {earlyAccess.heading}
+            </h2>
+            <p className="lede" data-reveal>
+              {earlyAccess.intro}
+            </p>
 
-      <div className={`shell ${styles.inner}`}>
-        <div className={styles.copy}>
-          <h2 id="early-access-heading" className={`heading ${styles.headline}`} data-reveal>
-            {t(earlyAccess.headline)}
-          </h2>
-          <p className={`lede ${styles.body}`} data-reveal>
-            {t(earlyAccess.body)}
-          </p>
-        </div>
-
-        <div className={styles.formArea} data-reveal>
-          {done ? (
-            <div className={styles.success} role="status">
-              <p className={styles.successHeading}>{earlyAccess.successHeading}</p>
-              <p className={styles.successBody}>{earlyAccess.successBody}</p>
-              <Button variant="quiet" onClick={reset}>
-                {earlyAccess.successReset}
-              </Button>
+            <div className={styles.form} data-reveal>
+              <EmailForm source="early-access" size="large" />
             </div>
-          ) : (
-            <form className={styles.form} onSubmit={onSubmit} noValidate>
-              <div className={styles.row}>
-                <div className={styles.fieldGroup}>
-                  <label className={styles.label} htmlFor={inputId}>
-                    {earlyAccess.fieldLabel}
-                  </label>
-                  <input
-                    ref={inputRef}
-                    id={inputId}
-                    className={styles.input}
-                    type="email"
-                    name="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    placeholder={earlyAccess.placeholder}
-                    value={value}
-                    onChange={(event) => {
-                      setValue(event.target.value);
-                      if (error) setError(null);
-                    }}
-                    aria-invalid={error ? true : undefined}
-                    aria-describedby={error ? errorId : undefined}
-                  />
-                </div>
 
-                <Button type="submit">{earlyAccess.button}</Button>
-              </div>
+            {earlyAccess.signupCount !== null ? (
+              <p className={styles.count} data-reveal>
+                {earlyAccess.signupCountTemplate(earlyAccess.signupCount)}
+              </p>
+            ) : null}
+          </div>
 
-              {error ? (
-                <p id={errorId} className={styles.error} role="alert">
-                  {error}
+          <ul className={styles.benefits}>
+            {earlyAccess.benefits.map((benefit) => (
+              <li className={styles.benefit} key={benefit.index} data-reveal>
+                <p className={styles.benefitIndex} aria-hidden="true">
+                  {benefit.index}
                 </p>
-              ) : null}
-
-              <p className={styles.consent}>{earlyAccess.consent}</p>
-            </form>
-          )}
-
-          <p className={styles.prototypeNote}>
-            <span className={styles.noteDot} aria-hidden="true" />
-            {earlyAccess.prototypeNote}
-          </p>
+                <h3 className={styles.benefitTitle}>{benefit.title}</h3>
+                <p className={styles.benefitBody}>
+                  <Placeholder value={benefit.body} />
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

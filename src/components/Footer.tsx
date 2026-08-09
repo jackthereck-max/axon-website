@@ -1,65 +1,73 @@
+import { EmailForm } from './EmailForm';
 import { Wordmark } from './Wordmark';
-import { footer, t } from '../content/axonContent';
+import { footer, nav } from '../content/axonContent';
 import styles from './Footer.module.css';
 
 /**
  * Footer.
  *
- * Policy pages and the Instagram handle have not been supplied, so those links
- * render as marked placeholders rather than as links to nowhere. A dead link is
- * worse than an honest gap.
+ * The third and last email capture, then the housekeeping. The legal links are
+ * real pages, both clearly marked as awaiting review by an Australian lawyer.
  */
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={`${styles.footer} on-dark`} data-tone="dark">
-      <div className={`shell ${styles.inner}`}>
-        <div className={styles.brand}>
-          <Wordmark as="div" size="md" />
-          <p className={styles.statement}>{t(footer.statement)}</p>
+    <footer className={styles.footer}>
+      <div className="shell">
+        <div className={styles.top}>
+          <div className={styles.pitch}>
+            <Wordmark as="div" size="lg" />
+            <p className={styles.heading}>{footer.heading}</p>
+            <p className={styles.blurb}>{footer.blurb}</p>
+          </div>
+
+          <div className={styles.capture}>
+            <EmailForm source="footer" />
+          </div>
         </div>
 
-        <nav className={styles.links} aria-label="Footer">
-          <ul className={styles.linkList}>
-            <li>
-              {footer.instagram.href ? (
+        <div className={styles.middle}>
+          <nav className={styles.nav} aria-label="Footer">
+            <ul className={styles.navList}>
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a className={styles.link} href={item.href}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <ul className={styles.social}>
+            {footer.social.map((item) => (
+              <li key={item.label}>
                 <a
                   className={styles.link}
-                  href={footer.instagram.href}
+                  href={item.href}
                   rel="noreferrer noopener"
                   target="_blank"
                 >
-                  {footer.instagram.label}
+                  {item.label}
                 </a>
-              ) : (
-                <span className={styles.placeholder} title="Client to supply the Instagram URL.">
-                  {footer.instagram.label}
-                  <span className={styles.placeholderTag}>{footer.instagram.placeholder}</span>
-                </span>
-              )}
-            </li>
-
-            {footer.links.map((link) => (
-              <li key={link.label}>
-                {link.href ? (
-                  <a className={styles.link} href={link.href}>
-                    {link.label}
-                  </a>
-                ) : (
-                  <span className={styles.placeholder} title={footer.linkPendingTitle}>
-                    {link.label}
-                    <span className={styles.placeholderTag}>Pending</span>
-                  </span>
-                )}
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
 
         <div className={styles.base}>
           <p className={styles.copyright}>{footer.copyright(year)}</p>
-          <p className={styles.concept}>{footer.conceptLabel}</p>
+
+          <ul className={styles.legal}>
+            {footer.legal.map((item) => (
+              <li key={item.label}>
+                <a className={styles.link} href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

@@ -3,21 +3,18 @@ import { Wordmark } from './Wordmark';
 import { brand, nav } from '../content/axonContent';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useIsCompact } from '../hooks/useMediaQuery';
+import { scrollToAnchor } from '../lib/motion';
 import styles from './Header.module.css';
-
-type Tone = 'dark' | 'light';
 
 /**
  * Global header.
  *
- * Sits transparent over the hero, then takes its colour from whichever section
- * is passing beneath it. A hairline of signal blue tracks reading progress,
- * which is the one place the signal is allowed to be permanently visible.
+ * Sits transparent over the hero and condenses once the visitor scrolls: less
+ * height, a blurred background and a hairline underneath, so the nav stays
+ * legible over content without ever being a solid bar over the hero.
  */
 export function Header() {
-  const [tone, setTone] = useState<Tone>('dark');
-  const [lifted, setLifted] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [condensed, setCondensed] = useState(false);
   const [menuRequested, setMenuRequested] = useState(false);
 
   const isCompact = useIsCompact();
@@ -25,10 +22,9 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // The menu only exists on compact layouts. Deriving this rather than closing
-  // it on resize means a widened window can never leave focus trapped inside a
+  // it on resize means a widened window can never leave focus trapped in a
   // hidden dialog.
   const menuOpen = menuRequested && isCompact;
-
   const closeMenu = useCallback(() => setMenuRequested(false), []);
 
   useFocusTrap(menuRef, {
@@ -37,29 +33,6 @@ export function Header() {
     returnFocusTo: menuButtonRef,
   });
 
-  // Take the header colour from the section currently under it. A one pixel
-  // sliver at the header's lower edge decides, which keeps the switch exactly
-  // where the eye expects it.
-  useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>('[data-tone]');
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const next = entry.target.getAttribute('data-tone');
-            if (next === 'dark' || next === 'light') setTone(next);
-          }
-        }
-      },
-      { rootMargin: '-72px 0px -100% 0px', threshold: 0 },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
   useEffect(() => {
     let frame = 0;
 
@@ -67,32 +40,30 @@ export function Header() {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        const scrolled = window.scrollY;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        setLifted(scrolled > 24);
-        setProgress(max > 0 ? Math.min(scrolled / max, 1) : 0);
+        setCondensed(window.scrollY > 32);
       });
     };
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
+  const onNavClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    closeMenu();
+    scrollToAnchor(href);
+    history.replaceState(null, '', href);
+  };
+
   return (
-    <header
-      className={`${styles.header} ${tone === 'light' ? 'on-light' : 'on-dark'} ${
-        lifted ? styles.lifted : ''
-      }`}
-      data-tone-mode={tone}
-    >
+    <header className={`${styles.header} ${condensed ? styles.condensed : ''}`}>
       <div className={`${styles.bar} shell`}>
-        <a href="#top" className={styles.brand} aria-label="AXON, back to top">
+        <a className={styles.brand} href="#top" aria-label="AXON, back to top">
           <Wordmark />
         </a>
 
@@ -100,7 +71,11 @@ export function Header() {
           <ul className={styles.navList}>
             {nav.map((item) => (
               <li key={item.href}>
-                <a className={styles.navLink} href={item.href}>
+                <a
+                  className={styles.navLink}
+                  href={item.href}
+                  onClick={(event) => onNavClick(event, item.href)}
+                >
                   {item.label}
                 </a>
               </li>
@@ -109,9 +84,9 @@ export function Header() {
         </nav>
 
         <div className={styles.tail}>
-          <p className={styles.pill}>
-            <span className={styles.pillDot} aria-hidden="true" />
-            {brand.statusPill}
+          <p className={styles.badge}>
+            <span className={styles.badgeDot} aria-hidden="true" />
+            {brand.statusBadge}
           </p>
 
           <button
@@ -120,8 +95,6 @@ export function Header() {
             className={styles.menuButton}
             aria-expanded={menuOpen}
             aria-controls="axon-menu"
-            /* Named here as well as labelled, because the visible text is
-               dropped on the narrowest phones to keep the status pill. */
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMenuRequested((open) => !open)}
           >
@@ -129,32 +102,16 @@ export function Header() {
               <span />
               <span />
             </span>
-            <span className={styles.menuLabel}>{menuOpen ? 'Close' : 'Menu'}</span>
           </button>
         </div>
       </div>
 
-      {/* Reading progress. The signal, doing something useful. */}
-      <div
-        className={styles.progress}
-        style={{ transform: `scaleX(${progress})` }}
-        aria-hidden="true"
-      />
-
-      {menuOpen ? (
-        <div
-          className={styles.menuScrim}
-          onClick={closeMenu}
-          role="presentation"
-          data-testid="menu-scrim"
-        />
-      ) : null}
+      {menuOpen ? <div className={styles.scrim} onClick={closeMenu} role="presentation" /> : null}
 
       <div
         id="axon-menu"
         ref={menuRef}
         className={styles.menu}
-        data-open={menuOpen}
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
@@ -164,13 +121,16 @@ export function Header() {
         <ul className={styles.menuList}>
           {nav.map((item) => (
             <li key={item.href}>
-              <a className={styles.menuLink} href={item.href} onClick={closeMenu}>
+              <a
+                className={styles.menuLink}
+                href={item.href}
+                onClick={(event) => onNavClick(event, item.href)}
+              >
                 {item.label}
               </a>
             </li>
           ))}
         </ul>
-        <p className={styles.menuNote}>{brand.statusPill}</p>
       </div>
     </header>
   );

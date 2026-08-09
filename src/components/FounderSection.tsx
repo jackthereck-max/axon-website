@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
-import { FounderFilmModal } from './FounderFilmModal';
-import { founder, t } from '../content/axonContent';
+import { useRef } from 'react';
+import { Placeholder } from './Placeholder';
+import { FounderFilm } from './FounderFilm';
+import { founder } from '../content/axonContent';
 import { useReveal } from '../hooks/useReveal';
 import styles from './FounderSection.module.css';
 
@@ -9,87 +10,73 @@ interface Props {
 }
 
 /**
- * Why AXON exists.
+ * Founder.
  *
- * The founder is central and the claim is not. This section says what he did
- * and why, states his commercial interest plainly, and stops there. A medical
- * title is a reason the project began, not evidence that it works.
+ * Portrait beside the narrative, with one line pulled out and set large in the
+ * display serif. Every word of the story is a placeholder: a founder's
+ * motivation is the one thing on a site like this that absolutely cannot be
+ * written for them.
  */
 export function FounderSection({ reducedMotion }: Props) {
-  const ref = useRef<HTMLElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const [filmOpen, setFilmOpen] = useState(false);
-
-  useReveal(ref, { reducedMotion, stagger: 0.07 });
+  const rootRef = useRef<HTMLElement>(null);
+  useReveal(rootRef, { reducedMotion });
 
   return (
-    <section
-      ref={ref}
-      id="founder"
-      className={`section ${styles.section} on-light`}
-      data-tone="light"
-      aria-labelledby="founder-heading"
-    >
-      <div className={`shell ${styles.inner}`}>
-        <figure className={styles.portrait} data-reveal>
-          {/* No portrait has been shot. Rather than a grey box or a stock
-              doctor, this is a designed frame that states what belongs here. */}
-          <div className={styles.portraitFrame} role="img" aria-label={founder.portraitAlt}>
-            <span className={styles.portraitGrain} aria-hidden="true" />
-            <span className={styles.portraitMark} aria-hidden="true" />
+    <section id="founder" className={`section ${styles.section}`} ref={rootRef}>
+      <div className="shell">
+        <div className={styles.layout}>
+          <div className={styles.portraitColumn} data-reveal>
+            <div className={styles.portraitFrame}>
+              {/* SWAP POINT: replace this frame with a <picture> once the
+                  portrait is shot. Keep the wrapper and the aspect ratio so
+                  nothing shifts. See CONTENT-TODO.md. */}
+              <div className={styles.portraitInner}>
+                <p className={styles.portraitAlt}>
+                  <Placeholder value={founder.portraitAlt} />
+                </p>
+              </div>
+            </div>
+            <p className={styles.portraitCaption}>{founder.portraitCaption}</p>
           </div>
-          <figcaption className={styles.portraitNote}>
-            Founder portrait to be commissioned. See ASSET-REPLACEMENT.md.
-          </figcaption>
-        </figure>
 
-        <div className={styles.copy}>
-          <p className="eyebrow" data-reveal>
-            {founder.eyebrow}
-          </p>
+          <div className={styles.narrative}>
+            <p className="eyebrow" data-reveal>
+              {founder.eyebrow}
+            </p>
 
-          <h2
-            id="founder-heading"
-            className={styles.quote}
-            data-reveal
-            data-claim={founder.headline.status}
-          >
-            <span aria-hidden="true" className={styles.quoteMark}>
-              “
-            </span>
-            {t(founder.headline)}
-            <span aria-hidden="true" className={styles.quoteMark}>
-              ”
-            </span>
-          </h2>
+            <h2 className={`heading ${styles.heading}`} data-reveal-text>
+              {founder.heading}
+            </h2>
 
-          <p className={styles.body} data-reveal data-claim={founder.body.status}>
-            {t(founder.body)}
-          </p>
+            <blockquote className={styles.quote} data-reveal>
+              <p>
+                <Placeholder value={founder.pullQuote} />
+              </p>
+            </blockquote>
 
-          <button
-            ref={triggerRef}
-            type="button"
-            className={styles.filmTrigger}
-            onClick={() => setFilmOpen(true)}
-            data-reveal
-          >
-            <span className={styles.filmIcon} aria-hidden="true" />
-            <span className={styles.filmLabel}>{founder.filmCta}</span>
-            <span className={styles.filmTime}>{founder.filmDuration}</span>
-          </button>
+            <div className={styles.body} data-reveal>
+              {founder.body.map((paragraph, index) => (
+                <p key={index}>
+                  <Placeholder value={paragraph} />
+                </p>
+              ))}
+            </div>
 
-          <p className={styles.disclosure} data-reveal data-claim={founder.disclosure.status}>
-            {t(founder.disclosure)}
-          </p>
+            <p className={styles.attribution} data-reveal>
+              <span className={styles.name}>
+                <Placeholder value={founder.name} />
+              </span>
+              <span className={styles.role}>
+                <Placeholder value={founder.role} />
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div className={styles.film} data-reveal>
+          <FounderFilm />
         </div>
       </div>
-
-      <FounderFilmModal
-        open={filmOpen}
-        onClose={() => setFilmOpen(false)}
-        returnFocusTo={triggerRef}
-      />
     </section>
   );
 }

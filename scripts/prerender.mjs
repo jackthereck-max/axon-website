@@ -1,0 +1,42 @@
+import { readFile, writeFile, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+
+/**
+ * Renders the homepage to static HTML at build time.
+ *
+ * This is the whole reason the site works with JavaScript disabled: the copy,
+ * the structure and all three email forms exist in the file Netlify serves, and
+ * React hydrates that markup rather than creating it. It also means Netlify's
+ * form detector can find the form at deploy time, and that the largest
+ * contentful paint does not wait on a JavaScript bundle.
+ *
+ * Runs after both Vite builds. See the `build` script in package.json.
+ */
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const distIndex = resolve(root, 'dist/index.html');
+const serverDir = resolve(root, 'dist/server');
+const PLACEHOLDER = '<!--axon-app-->';
+
+const { render } = await import(
+  new URL(`file://${resolve(serverDir, 'entry-server.js')}`).href
+);
+
+const template = await readFile(distIndex, 'utf8');
+
+if (!template.includes(PLACEHOLDER)) {
+  throw new Error(
+    `Could not find ${PLACEHOLDER} in dist/index.html. The prerender target has moved.`,
+  );
+}
+
+const html = template.replace(PLACEHOLDER, render());
+await writeFile(distIndex, html, 'utf8');
+
+// The server bundle is a build artefact only. Leaving it in dist would publish
+// it to the CDN for no reason.
+await rm(serverDir, { recursive: true, force: true });
+
+const kb = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
+console.log(`prerender: dist/index.html written with the app inlined (${kb} KB)`);

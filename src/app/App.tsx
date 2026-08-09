@@ -1,47 +1,51 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { GrainOverlay } from '../components/GrainOverlay';
 import { Header } from '../components/Header';
-import { IntroFilm } from '../components/IntroFilm';
 import { Hero } from '../components/Hero';
-import { ProblemSection } from '../components/ProblemSection';
-import { ProductBriefSection } from '../components/ProductBriefSection';
-import { ProductObjectSection } from '../components/ProductObjectSection';
+import { Marquee } from '../components/Marquee';
+import { ProductSection } from '../components/ProductSection';
+import { ProcessSection } from '../components/ProcessSection';
 import { FounderSection } from '../components/FounderSection';
-import { DevelopmentTimeline } from '../components/DevelopmentTimeline';
-import { EvidencePromiseSection } from '../components/EvidencePromiseSection';
 import { EarlyAccessSection } from '../components/EarlyAccessSection';
+import { FaqSection } from '../components/FaqSection';
+import { TrustRow } from '../components/TrustRow';
 import { Footer } from '../components/Footer';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { useFirstVisit } from '../hooks/useFirstVisit';
-import { isReviewMode } from '../content/axonContent';
-import { refreshAfterFonts } from '../lib/motion';
+import { startSmoothScroll } from '../lib/motion';
 
 /**
- * AXON, one page.
+ * AXON, one scrolling page.
  *
- * The order is the argument: a category that got noisy, one brief, one object,
- * the person who started it, the process he is actually in, what will be
- * published before any claim is made, and only then a way to stay in touch.
+ * The order answers the visitor's questions as they occur: what is this and
+ * can I sign up, what exactly is the product, is it real and how far along,
+ * who is behind it, what do I get for joining, and the things I am still
+ * unsure about.
+ *
+ * There is no page-load gate. The hero, its copy and the email field are in the
+ * served HTML and are usable before a single line of our JavaScript runs.
  */
 export default function App() {
   const reducedMotion = useReducedMotion();
-  const { shouldPlayIntro, markIntroSeen } = useFirstVisit(reducedMotion);
-  const [review] = useState(isReviewMode);
 
-  // A visitor who turns reduced motion on mid-sequence should be let out of it.
+  // Smooth scroll is an enhancement and nothing depends on it. Under reduced
+  // motion Lenis is never started at all, so the browser's own scrolling is
+  // left completely alone.
   useEffect(() => {
-    if (reducedMotion && shouldPlayIntro) markIntroSeen();
-  }, [reducedMotion, shouldPlayIntro, markIntroSeen]);
+    if (reducedMotion) return;
 
-  useEffect(() => {
-    document.documentElement.dataset.review = String(review);
-    refreshAfterFonts();
-  }, [review]);
+    let stop: (() => void) | undefined;
+    let cancelled = false;
 
-  const onIntroFinish = useCallback(() => {
-    markIntroSeen();
-    // Land at the top of the hero rather than wherever the browser restored to.
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [markIntroSeen]);
+    void startSmoothScroll().then((teardown) => {
+      if (cancelled) teardown();
+      else stop = teardown;
+    });
+
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, [reducedMotion]);
 
   return (
     <>
@@ -49,19 +53,19 @@ export default function App() {
         Skip to content
       </a>
 
+      <GrainOverlay />
       <Header />
 
-      {shouldPlayIntro ? <IntroFilm onFinish={onIntroFinish} /> : null}
-
       <main id="main">
-        <Hero reducedMotion={reducedMotion} ready={!shouldPlayIntro} />
-        <ProblemSection reducedMotion={reducedMotion} />
-        <ProductBriefSection reducedMotion={reducedMotion} />
-        <ProductObjectSection reducedMotion={reducedMotion} />
+        <Hero reducedMotion={reducedMotion} />
+        <Marquee />
+        <ProductSection reducedMotion={reducedMotion} />
+        <ProcessSection reducedMotion={reducedMotion} />
         <FounderSection reducedMotion={reducedMotion} />
-        <DevelopmentTimeline reducedMotion={reducedMotion} />
-        <EvidencePromiseSection reducedMotion={reducedMotion} />
+        <Marquee />
         <EarlyAccessSection reducedMotion={reducedMotion} />
+        <FaqSection reducedMotion={reducedMotion} />
+        <TrustRow />
       </main>
 
       <Footer />
